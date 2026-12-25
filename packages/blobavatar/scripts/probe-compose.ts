@@ -33,7 +33,7 @@ import {
   sleepy,
   smug,
   surprised,
-  thinking,
+  thinking, laughing, shocked, suspicious, dizzy, determined, pleading,
   unsure,
   wink,
   type Expression,
@@ -150,6 +150,12 @@ const POSES: [string, Expression | undefined][] = [
   ["shy", shy],
   ["sick", sick],
   ["thinking", thinking],
+  ["laughing", laughing],
+  ["shocked", shocked],
+  ["suspicious", suspicious],
+  ["dizzy", dizzy],
+  ["determined", determined],
+  ["pleading", pleading],
 ];
 
 /**

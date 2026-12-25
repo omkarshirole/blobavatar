@@ -3,6 +3,7 @@ import { Blobavatar } from '@blobavatar/angular';
 import { BlobavatarGaze } from '@blobavatar/angular/gaze';
 import {
   happy, idle, love, mad, sad, scared, shy, sick, sleepy, smug, surprised, thinking, unsure, wink,
+  laughing, shocked, suspicious, dizzy, determined, pleading,
 } from 'blobavatar/expression';
 import type { Animate, Expression } from '@blobavatar/angular';
 
@@ -108,6 +109,7 @@ export class AppComponent {
 
   expressions: [string, Expression][] = Object.entries({
     idle, happy, sad, mad, surprised, wink, sleepy, smug, unsure, scared, love, shy, sick, thinking,
+    laughing, shocked, suspicious, dizzy, determined, pleading,
   });
   expression = signal<Expression>(idle);
 }

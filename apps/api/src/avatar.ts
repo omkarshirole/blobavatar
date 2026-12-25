@@ -128,6 +128,8 @@ Parameters (all optional, named as the library names them):
               edge and renders as 0, so ink is 0.999
   expression  idle | happy | sad | mad | surprised | wink | sleepy
               | smug | unsure | scared | love | shy | sick | thinking
+              | laughing | shocked | suspicious
+              | dizzy | determined | pleading
   title       accessible name, 128 characters or fewer
   gen         1 | 2 — which shape vocabulary to render under, see below
 

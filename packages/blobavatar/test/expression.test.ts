@@ -14,7 +14,7 @@ import {
   sleepy,
   smug,
   surprised,
-  thinking,
+  thinking, laughing, shocked, suspicious, dizzy, determined, pleading,
   unsure,
   wink,
   type Expression,
@@ -50,6 +50,12 @@ const NAMED: [string, Expression][] = [
   ["shy", shy],
   ["sick", sick],
   ["thinking", thinking],
+  ["laughing", laughing],
+  ["shocked", shocked],
+  ["suspicious", suspicious],
+  ["dizzy", dizzy],
+  ["determined", determined],
+  ["pleading", pleading],
 ];
 const ALL: [string, Expression][] = [["idle", idle], ...NAMED];
 

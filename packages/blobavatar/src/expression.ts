@@ -664,3 +664,72 @@ export const thinking: Expression = {
   vars: poseVars,
   bake: bakePose,
 };
+
+// Six more, on channels that already existed. Each names its nearest neighbour
+// and the three channels that keep the two apart.
+
+/** Steep arches on a body that bounces. From `happy`: tilt, `shake`, `bdy`. */
+export const laughing: Expression = {
+  p: {
+    esx: 1.55, esy: 0.3, tilt: 32, edy: -1.8, edx: 1.1,
+    esx2: 0.05, esy2: 0.04, tilt2: -4, edy2: 0,
+    lock: 1, heat: 0, shake: 0.3, rock: 0, bdy: -3,
+  },
+  vars: poseVars,
+  bake: bakePose,
+};
+
+/** Eyes shrunk to dots and flung apart. From `shy`: `edx`, `edy`, `heat`. */
+export const shocked: Expression = {
+  p: {
+    esx: 0.72, esy: 0.32, tilt: 0, edy: -1.6, edx: 2.6,
+    esx2: 0.06, esy2: 0.03, tilt2: 0, edy2: 0,
+    lock: 1, heat: 0, shake: 0, rock: 0, bdy: -2.4,
+  },
+  vars: poseVars,
+  bake: bakePose,
+};
+
+/** Two unequal slits, narrowed inward. From `sleepy`: tilt, `esy2`, `edy`. */
+export const suspicious: Expression = {
+  p: {
+    esx: 1.6, esy: 0.17, tilt: -13, edy: 0.3, edx: 0.4,
+    esx2: -0.2, esy2: 0.2, tilt2: 6, edy2: 0,
+    lock: 1, heat: 0, shake: 0, rock: 0, bdy: 0.4,
+  },
+  vars: poseVars,
+  bake: bakePose,
+};
+
+/** Two sizes, leaning opposite ways. From `unsure`: both tilts and `esy2`. */
+export const dizzy: Expression = {
+  p: {
+    esx: 0.95, esy: 0.42, tilt: -26, edy: 1.6, edx: 0.9,
+    esx2: 0.4, esy2: 0.28, tilt2: 52, edy2: 0,
+    lock: 1, heat: 0, shake: 0, rock: 0, bdy: 0.6,
+  },
+  vars: poseVars,
+  bake: bakePose,
+};
+
+/** Tall eyes leaning in, close together. From `scared`: tilt, `edy`, `shake`. */
+export const determined: Expression = {
+  p: {
+    esx: 1.12, esy: 0.74, tilt: 20, edy: 0.9, edx: 0.2,
+    esx2: 0, esy2: 0.03, tilt2: -3, edy2: 0,
+    lock: 1, heat: 0, shake: 0, rock: 0, bdy: 1,
+  },
+  vars: poseVars,
+  bake: bakePose,
+};
+
+/** Big, round and looking up from below. From `surprised`: `edy`, `bdy`, `esx`. */
+export const pleading: Expression = {
+  p: {
+    esx: 1.75, esy: 0.92, tilt: -10, edy: 1.7, edx: 1.3,
+    esx2: 0.06, esy2: 0.05, tilt2: 3, edy2: 0,
+    lock: 1, heat: 0, shake: 0, rock: 0, bdy: 2,
+  },
+  vars: poseVars,
+  bake: bakePose,
+};

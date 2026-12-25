@@ -49,7 +49,9 @@ query names one directly.
 
 **Shape**:
 A silhouette in the vocabulary: round, organic, boxy, nub, cloud, sun, capsule,
-triangle, hexagon, or droplet. How often a shape appears belongs to the
+triangle, hexagon, or droplet — and six **picked shapes** (heart, star, flower,
+diamond, bear, ghost) whose bands sit above 1, where no hash reaches, so adding
+one moves nobody's blobavatar. How often a shape appears belongs to the
 generation, not to the shape.
 _Avoid_: variant, form.
 

@@ -1,6 +1,6 @@
 # blobavatar
 
-Deterministic geometric blobavatars from any string. No dependencies, ~4.4 KB gzipped.
+Deterministic geometric blobavatars from any string. No dependencies, ~4.7 KB gzipped.
 
 ```ts
 import { blobavatar } from "blobavatar";
@@ -90,7 +90,7 @@ so the same handle is the same creature everywhere it appears — with nothing
 stored, no upload, and no request if you render in-process.
 
 - **In an app you control** — install the package for your framework and render
-  from the name you already have. No network, no cache to warm, ~4.4 KB.
+  from the name you already have. No network, no cache to warm, ~4.7 KB.
 - **Where an avatar has to be a URL** — an `<img src>`, an email, a Slack or
   GitHub profile field, an OG image, anything rendered by software you do not
   control: call `https://your-worker.workers.dev/avatar/<name>`. No key, no account. See
@@ -112,7 +112,21 @@ you send is kept.
 A soft body and two capsule eyes, drawn from ten silhouettes: `round`,
 `organic`, `boxy`, `nub`, `cloud`, `sun`, `capsule`, `triangle`, `hexagon` and
 `droplet`. They are weighted so rounds and pebbles are everyday and the louder
-shapes remain a find. Transparent backdrop by default; the body is the blobavatar.
+shapes remain a find.
+
+Six more are yours to pick and never come from a name alone. Pass the position as
+`traits.shape`:
+
+| shape | `traits.shape` |
+| --- | --- |
+| `heart` | `1.05` |
+| `star` | `1.15` |
+| `flower` | `1.25` |
+| `diamond` | `1.35` |
+| `bear` | `1.45` |
+| `ghost` | `1.55` |
+
+Transparent backdrop by default; the body is the blobavatar.
 
 The main entry also carries the palette and trait utilities. If all you do is
 render, import the renderer on its own and save about a kilobyte:
@@ -134,7 +148,7 @@ drawn from a sequential stream, so adding a trait in a later minor cannot
 disturb existing blobavatars. Adding a shape or a tone _would_ — those move
 together, as a **generation**.
 
-Adding a silhouette is not additive: the shape thresholds partition [0, 1), so
+Adding a silhouette that names can draw is not additive: the shape thresholds partition [0, 1), so
 a new one has to take its share from the existing ones and every name in the
 moved region gets a different creature. New shapes therefore arrive only in a
 new package major. Upgrading `blobavatar@1` → `@2` is the opt-in; applications that
@@ -175,7 +189,7 @@ collisions.
 | `contrast`        | `true`  | Enforce the contrast floors.                                            |
 | `title`           | —       | Adds a `<title>` for screen readers.                                    |
 | `animate`         | —       | `"hover"` or `"always"`. See below — it changes how the blobavatar renders. |
-| `expression`      | `idle`  | One of fourteen poses, imported as a value. See below.                  |
+| `expression`      | `idle`  | One of twenty poses, imported as a value. See below.                  |
 
 ## Configuring
 
@@ -481,6 +495,12 @@ it was wearing.
 | `shy`       | small, low, converged, pale blush                            |
 | `sick`      | wide bars slumped into a `/ \`, green-tinted, faint tremor   |
 | `thinking`  | eyes at two heights, trading places — a loader with a face   |
+| `laughing`  | steep arches on a body that shakes                           |
+| `shocked`   | eyes shrunk to dots and flung apart                          |
+| `suspicious` | two unequal slits, narrowed inward                          |
+| `dizzy`     | one eye bigger, the pair leaning opposite ways               |
+| `determined` | eyes leaning in, close together                             |
+| `pleading`  | big and round, looking up from below                         |
 
 Expressions are **imported as values, not named as strings**, so you ship the
 ones you use and nothing else:

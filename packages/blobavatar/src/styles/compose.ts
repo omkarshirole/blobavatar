@@ -60,7 +60,7 @@ export const faceFit: Fit = (t, b, face) => {
   ];
 };
 
-/** `[shape, upper edge of its band in [0, 1)]`, in order. */
+/** `[shape, upper edge of its band]`, in order. Bands past 1 are never hashed into. */
 export type Band = readonly [Shape, number];
 
 export function compose(bands: Band[], fit: Fit) {

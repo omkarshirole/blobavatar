@@ -205,7 +205,7 @@ export function Docs() {
           markup; the framework packages are thin components over it and pin the
           core to an exact major, because the two are one release.
         </P>
-        <Code>{`bun add blobavatar                # the generator, ~4.4 KB gzipped
+        <Code>{`bun add blobavatar                # the generator, ~4.7 KB gzipped
 bun add @blobavatar/react         # also /vue, /svelte, /solid, /preact, /react-native
 bunx @blobavatar/cli omkar        # write one to a file`}</Code>
         <Code>{`import { Blobavatar } from "@blobavatar/react";

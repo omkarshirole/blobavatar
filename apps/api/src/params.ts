@@ -2,7 +2,7 @@ import type { ErrorCode } from "./errors";
 import type { BlobavatarOptions } from "blobavatar/blob";
 import type { Expression } from "blobavatar/expression";
 import {
-  happy, idle, love, mad, sad, scared, shy, sick, sleepy, smug, surprised, thinking,
+  happy, idle, love, mad, sad, scared, shy, sick, sleepy, smug, surprised, thinking, laughing, shocked, suspicious, dizzy, determined, pleading,
   unsure, wink,
 } from "blobavatar/expression";
 
@@ -35,7 +35,7 @@ export class BadRequest extends Error {
  */
 export const EXPRESSIONS: Record<string, Expression> = {
   idle, happy, sad, mad, surprised, wink, sleepy, smug, unsure, scared, love, shy, sick,
-  thinking,
+  thinking, laughing, shocked, suspicious, dizzy, determined, pleading,
 };
 
 /**

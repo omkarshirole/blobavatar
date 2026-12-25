@@ -13,7 +13,7 @@ import {
   sleepy,
   smug,
   surprised,
-  thinking,
+  thinking, laughing, shocked, suspicious, dizzy, determined, pleading,
   unsure,
   wink,
   type Expression,
@@ -101,6 +101,12 @@ const EXPRESSIONS = [
   { name: "shy", value: shy },
   { name: "sick", value: sick },
   { name: "thinking", value: thinking },
+  { name: "laughing", value: laughing },
+  { name: "shocked", value: shocked },
+  { name: "suspicious", value: suspicious },
+  { name: "dizzy", value: dizzy },
+  { name: "determined", value: determined },
+  { name: "pleading", value: pleading },
 ] as const;
 
 type ExpressionOption = (typeof EXPRESSIONS)[number];

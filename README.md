@@ -1,6 +1,6 @@
 # blobavatar
 
-Deterministic geometric blobavatars from any string. No dependencies, ~4.4 KB
+Deterministic geometric blobavatars from any string. No dependencies, ~4.7 KB
 gzipped.
 
 ![A field of forty-odd blobavatars, no two alike, each generated from an ordinary handle like omkar, tove or kasper](./docs/media/crowd.png)
@@ -247,6 +247,10 @@ position the hash would otherwise have produced:
 
 // Always a sun with wide eyes — colour and everything else still per name.
 blobavatar(user.email, { traits: { shape: 0.95, "eye.ratio": 0 } });
+
+// Past 1 are six shapes no name draws by itself: heart 1.05, star 1.15,
+// flower 1.25, diamond 1.35, bear 1.45, ghost 1.55.
+blobavatar(user.email, { traits: { shape: 1.05 } });
 ```
 
 Keys you leave out still come from the name — lock the two things that carry
@@ -255,7 +259,7 @@ name stops mattering, which is how you build one fixed blobavatar.
 
 Every value those options take, and what each one draws:
 
-![The ten silhouettes from round and organic through capsule, triangle, hexagon and droplet; the eight hue stops from 12 to 320 degrees; the fourteen expressions from idle through happy, sad and mad to love, shy, sick and thinking; the four backgrounds none, squircle, circle and square](./docs/media/sheet.png)
+![The ten silhouettes names draw, from round and organic through capsule and triangle, and six you pick: heart, star, flower, diamond, bear and ghost; the eight hue stops from 12 to 320 degrees; the twenty expressions from idle through happy, sad and mad to laughing, dizzy and pleading; the four backgrounds none, squircle, circle and square](./docs/media/sheet.png)
 
 ### Animation and expressions
 

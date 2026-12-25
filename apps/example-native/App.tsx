@@ -91,7 +91,7 @@ import {
   sad,
   sleepy,
   surprised,
-  thinking,
+  thinking, laughing, shocked, suspicious, dizzy, determined, pleading,
   wink,
   type Expression,
 } from "blobavatar/expression";
@@ -131,6 +131,12 @@ const SHAPES: [string, number][] = [
   ["hexagon", 0.933],
   ["sun", 0.965],
   ["triangle", 0.99],
+  ["heart", 1.05],
+  ["star", 1.15],
+  ["flower", 1.25],
+  ["diamond", 1.35],
+  ["bear", 1.45],
+  ["ghost", 1.55],
 ];
 
 /**
@@ -147,6 +153,12 @@ const MORPHS: [string, Expression | undefined][] = [
   ["wink", wink],
   ["sleepy", sleepy],
   ["thinking", thinking],
+  ["laughing", laughing],
+  ["shocked", shocked],
+  ["suspicious", suspicious],
+  ["dizzy", dizzy],
+  ["determined", determined],
+  ["pleading", pleading],
 ];
 
 /**

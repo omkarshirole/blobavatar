@@ -167,6 +167,7 @@ describe("path emission", () => {
  * with the actual geometry rather than with a shared approximation.
  */
 describe("blob", () => {
+  const PICKED = ["heart", "star", "flower", "diamond", "bear", "ghost"];
   const layouts = SEEDS.map(s => style.layout(traits(s)) as Layout);
 
   /** The rounded polygon's cut points, which the drawn outline strictly contains. */
@@ -226,6 +227,9 @@ describe("blob", () => {
     if (l.shape === "triangle" || l.shape === "hexagon")
       return inConvex(px, py, cutHull(b as typeof b & { sides: number; round: number }));
     if (l.shape === "capsule") return toSpine(px, py, l) <= b.ry;
+    // The picked shapes claim no more than their own face, and `checkDrawn` holds
+    // that claim against the outline.
+    if (PICKED.includes(l.shape)) return inside(px, py, { ...l.face, n: 2 }) < 1;
     const shrink =
       l.shape === "organic" || l.shape === "cloud" ? Math.min(...b.radii) * 0.95 : 1;
     // Squareness is understated and tilt is not: a boxy body is squarer than
@@ -392,8 +396,8 @@ describe("blob", () => {
       for (const k of BLOB_KEYS) MAPS.push({ ...all, [k]: 0 }, { ...all, [k]: 0.999999 });
     }
     // Every shape band crossed with those extremes, since one `shape` value per
-    // map would otherwise leave eight of the ten silhouettes untested here.
-    for (const at of [0.1, 0.35, 0.55, 0.65, 0.75, 0.82, 0.89, 0.93, 0.96, 0.99]) {
+    // map would otherwise leave most silhouettes untested here.
+    for (const at of [0.1, 0.35, 0.55, 0.65, 0.75, 0.82, 0.89, 0.93, 0.96, 0.99, 1.05, 1.15, 1.25, 1.35, 1.45, 1.55]) {
       for (const v of [0, 0.5, 0.999999]) {
         const all: Record<string, number> = {};
         for (const k of BLOB_KEYS) all[k] = v;
@@ -408,6 +412,15 @@ describe("blob", () => {
         m[k] = s / 4294967296;
       }
       MAPS.push(m);
+    }
+
+    // And the picked shapes over real seeds, which no hash would ever give them.
+    for (const at of [1.05, 1.15, 1.25, 1.35, 1.45, 1.55]) {
+      for (let i = 0; i < 40; i++) {
+        const m: Record<string, number> = {};
+        for (const k of BLOB_KEYS) m[k] = traits(`seed-${i}`)(k);
+        MAPS.push({ ...m, shape: at });
+      }
     }
 
     const cfg = MAPS.map(m => style.layout(traits("cfg", true, m)) as Layout);

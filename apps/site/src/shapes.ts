@@ -10,11 +10,17 @@ export type Shape =
   | "droplet"
   | "hexagon"
   | "sun"
-  | "triangle";
+  | "triangle"
+  | "heart"
+  | "star"
+  | "flower"
+  | "diamond"
+  | "bear"
+  | "ghost";
 
 export interface ShapeOption {
   name: Shape;
-  /** The position in [0, 1) that selects it. */
+  /** The position that selects it. Past 1 are the ones no name draws. */
   at: number;
 }
 
@@ -30,4 +36,10 @@ export const SHAPES: ShapeOption[] = [
   { name: "hexagon", at: 0.933 },
   { name: "sun", at: 0.965 },
   { name: "triangle", at: 0.99 },
+  { name: "heart", at: 1.05 },
+  { name: "star", at: 1.15 },
+  { name: "flower", at: 1.25 },
+  { name: "diamond", at: 1.35 },
+  { name: "bear", at: 1.45 },
+  { name: "ghost", at: 1.55 },
 ];

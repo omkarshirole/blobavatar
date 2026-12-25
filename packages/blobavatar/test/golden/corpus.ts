@@ -9,7 +9,7 @@
 import { blobavatar } from "../../src/blobavatar";
 import { layout } from "../../src/blob";
 import {
-  happy, idle, love, mad, sad, scared, shy, sick, sleepy, smug, surprised, thinking, unsure,
+  happy, idle, love, mad, sad, scared, shy, sick, sleepy, smug, surprised, thinking, laughing, shocked, suspicious, dizzy, determined, pleading, unsure,
   wink,
 } from "../../src/expression";
 import type { BlobavatarOptions } from "../../src/render";
@@ -51,7 +51,7 @@ const OPTION_CASES: [string, BlobavatarOptions][] = [
   ["normalize:false", { normalize: false }],
   ...Object.entries({
     idle, happy, sad, mad, surprised, wink, sleepy, smug, unsure, scared, love, shy, sick,
-    thinking,
+    thinking, laughing, shocked, suspicious, dizzy, determined, pleading,
   }).map(([name, e]) => [`expression:${name}`, { expression: e }] as [string, BlobavatarOptions]),
 ];
 
@@ -67,6 +67,12 @@ const SHAPES: [string, number][] = [
   ["hexagon", 0.933],
   ["sun", 0.965],
   ["triangle", 0.99],
+  ["heart", 1.05],
+  ["star", 1.15],
+  ["flower", 1.25],
+  ["diamond", 1.35],
+  ["bear", 1.45],
+  ["ghost", 1.55],
 ];
 
 export function markup(): [string, string][] {

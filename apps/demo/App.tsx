@@ -77,6 +77,7 @@ const SPHERE_DIFF = 0.45;
 const SHAPES = [
   "all", "round", "organic", "boxy", "capsule", "nub",
   "cloud", "droplet", "hexagon", "sun", "triangle",
+  "heart", "star", "flower", "diamond", "bear", "ghost",
 ] as const;
 
 /**

@@ -161,7 +161,7 @@ export const PAGES: Page[] = [
     entry: "./pages/index.tsx",
     title: "blobavatar — deterministic geometric blobavatars",
     description:
-      "Deterministic geometric blobavatars from any string. No dependencies, about 3.7 KB.",
+      "Deterministic geometric blobavatars from any string. No dependencies, about 4.7 KB.",
     ogTitle: "blobavatar",
     // The identity, on the page an agent or a crawler reaches first.
     schema: [APPLICATION, MAINTAINER],

@@ -108,20 +108,20 @@ const BASE_AXES: Axis[] = [
   { key: "tone", label: "tone", group: "color", kind: "tone" },
   { key: "hue", label: "hue", group: "color", kind: "slider" },
 
-  { key: "sun.n", label: "petals", group: "decoration", kind: "slider", when: ["sun"], bands: 4 },
+  { key: "sun.n", label: "petals", group: "decoration", kind: "slider", when: ["sun", "flower"], bands: 4 },
   { key: "sun.dist", label: "petal distance", group: "decoration", kind: "slider", when: ["sun"] },
   { key: "sun.r", label: "petal size", group: "decoration", kind: "slider", when: ["sun"] },
-  { key: "sun.rot", label: "petal rotation", group: "decoration", kind: "slider", when: ["sun"] },
+  { key: "sun.rot", label: "petal rotation", group: "decoration", kind: "slider", when: ["sun", "flower"] },
 
   { key: "cloud.n", label: "lobes", group: "decoration", kind: "slider", when: ["cloud"], bands: 3 },
 
   { key: "nub.n", label: "nubs", group: "decoration", kind: "slider", when: ["nub"], bands: 2 },
   { key: "nub.a0", label: "nub angle", group: "decoration", kind: "slider", when: ["nub"] },
-  { key: "nub.r0", label: "nub size", group: "decoration", kind: "slider", when: ["nub"] },
+  { key: "nub.r0", label: "nub size", group: "decoration", kind: "slider", when: ["nub", "bear"] },
 ];
 
 export const AXES: Axis[] = BASE_AXES.map(a =>
-  a.key === "body.rot" ? { ...a, when: ["boxy", "triangle", "hexagon"] as Shape[] } : a,
+  a.key === "body.rot" ? { ...a, when: ["boxy", "triangle", "hexagon", "star"] as Shape[] } : a,
 ).concat([
     // `capsule.squat` sits in `body` rather than in `decoration`: it is how tall
     // the body is, not something attached to it.
@@ -131,7 +131,7 @@ export const AXES: Axis[] = BASE_AXES.map(a =>
       label: "corner rounding",
       group: "body",
       kind: "slider",
-      when: ["triangle", "hexagon"],
+      when: ["triangle", "hexagon", "diamond"],
     },
     // One knob, because the taper is tangent to the body: how high the apex
     // reaches is also how wide its base is and how sharp its point comes out.

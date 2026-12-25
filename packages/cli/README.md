@@ -36,7 +36,7 @@ two places they deliberately differ.
 | `--background` | `squircle` · `circle` · `square` · `none` | `none` | `none` is transparent — the library's own default. |
 | `--hue` | number `0`–`360` | — | Locks the hue in degrees; the name keeps driving everything else. A full turn lands on `360`, which is admitted. |
 | `--tone` | number `0`–`1` | — | Locks the tone as a position across the swatch set, pale to ink. The swatches are banded with half-open edges, so an exact `1` sits on the top edge and renders as `--tone 0` — reach for ink with `0.999`. |
-| `--expression` | `idle` · `happy` · `sad` · `mad` · `surprised` · `wink` · `sleepy` · `smug` · `unsure` · `scared` · `love` · `shy` · `sick` · `thinking` | `idle` | A static pose. |
+| `--expression` | `idle` · `happy` · `sad` · `mad` · `surprised` · `wink` · `sleepy` · `smug` · `unsure` · `scared` · `love` · `shy` · `sick` · `thinking` · `laughing` · `shocked` · `suspicious` · `dizzy` · `determined` · `pleading` | `idle` | A static pose. |
 | `--gen` | `1` · `2` | `2` | Pins a generation — one frozen seed→look mapping. Pinned output never changes; see below. |
 | `--title` | text, ≤ 128 chars | — | The accessible name carried in the markup. |
 | `--no-normalize` | — | — | Keeps the name's case and spacing. Names are otherwise normalized (NFC, trimmed, lowercased) so `Omkar` and `omkar` are one blobavatar; for case-sensitive ids that normalization silently collides distinct ids — this flag is the fix. A URL has no spelling of this: it is the one flag the endpoint does not share. |

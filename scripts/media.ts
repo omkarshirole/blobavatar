@@ -33,7 +33,7 @@ import {
   shy,
   sick,
   sleepy,
-  thinking,
+  thinking, laughing, shocked, suspicious, dizzy, determined, pleading,
   smug,
   surprised,
   unsure,
@@ -312,8 +312,8 @@ type Cell = { label: string; name: string; opts?: BlobavatarOptions };
 type Row = { cells: Cell[]; size: number };
 
 /**
- * Shape is a pinned trait, not a prop, so these are positions in [0, 1) — the
- * midpoints of the bands `shapeOf` splits that range into. Midpoints because
+ * Shape is a pinned trait, not a prop, so these are positions — the
+ * midpoints of the bands `styles/blob.ts` lists. Midpoints because
  * the bands are frozen per major but their boundaries are where a retune lands.
  */
 const SHAPES = [
@@ -327,17 +327,23 @@ const SHAPES = [
   { label: "hexagon", at: 0.933 },
   { label: "sun", at: 0.965 },
   { label: "triangle", at: 0.99 },
+  { label: "heart", at: 1.05 },
+  { label: "star", at: 1.15 },
+  { label: "flower", at: 1.25 },
+  { label: "diamond", at: 1.35 },
+  { label: "bear", at: 1.45 },
+  { label: "ghost", at: 1.55 },
 ] as const;
 
-/** Ten cells at this size overrun the sheet, so the roster is split in two. */
-const SHAPE_ROWS = [SHAPES.slice(0, 5), SHAPES.slice(5)];
+/** Cells at this size overrun the sheet, so the roster is split in rows. */
+const SHAPE_ROWS = [SHAPES.slice(0, 5), SHAPES.slice(5, 10), SHAPES.slice(10)];
 
 /** Eight stops around the wheel, the same set the site's hue picker offers. */
 const HUES = [12, 40, 78, 140, 190, 225, 275, 320];
 
 /**
- * The whole roster, in the order `expression-spec.md` introduces it. Fourteen
- * cells at this size are wider than the sheet, so the row is split in two —
+ * The whole roster, in the order `expression-spec.md` introduces it. Twenty
+ * cells at this size are wider than the sheet, so the row is split —
  * `EXPRESSION_ROWS` is where that break lives, not a claim about the poses.
  *
  * `thinking` is the one cell that is lying by omission: the sheet is a still,
@@ -361,9 +367,15 @@ const EXPRESSIONS: { label: string; value?: Expression }[] = [
   { label: "shy", value: shy },
   { label: "sick", value: sick },
   { label: "thinking", value: thinking },
+  { label: "laughing", value: laughing },
+  { label: "shocked", value: shocked },
+  { label: "suspicious", value: suspicious },
+  { label: "dizzy", value: dizzy },
+  { label: "determined", value: determined },
+  { label: "pleading", value: pleading },
 ];
 
-const EXPRESSION_ROWS = [EXPRESSIONS.slice(0, 7), EXPRESSIONS.slice(7)];
+const EXPRESSION_ROWS = [EXPRESSIONS.slice(0, 7), EXPRESSIONS.slice(7, 14), EXPRESSIONS.slice(14)];
 
 const BACKGROUNDS = ["none", "squircle", "circle", "square"] as const;
 

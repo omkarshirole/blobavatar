@@ -16,7 +16,9 @@ export type { TraitOverrides } from "./traits";
  */
 export type Shape =
   | "round" | "boxy" | "organic" | "cloud" | "sun" | "nub"
-  | "capsule" | "triangle" | "hexagon" | "droplet";
+  | "capsule" | "triangle" | "hexagon" | "droplet"
+  // Picked through `traits.shape`, never drawn from a name alone.
+  | "heart" | "star" | "flower" | "diamond" | "bear" | "ghost";
 
 /**
  * The renderer alone, without the colour and trait utilities the barrel also

@@ -102,8 +102,10 @@ export function traits(
     // The clamp is inlined rather than named because a helper survives
     // minification as a binding, and this is the one branch every trait read in
     // the library goes through. It runs over a list's chosen element too, so a
-    // bad number is clamped wherever it was written.
-    return o === undefined ? stream(state, key) : o > 0 ? (o < 1 ? o : 0.999999) : 0;
+    // bad number is clamped wherever it was written. `shape` alone runs on past
+    // 1, to the silhouettes no hash reaches; exactly 1 keeps meaning the last
+    // hashed one.
+    return o === undefined ? stream(state, key) : o > 0 ? (o < 1 || (key === "shape" && o > 1 && o < 2) ? o : 0.999999) : 0;
   }) as Traits;
 
   t.num = (key, min, max) => min + t(key) * (max - min);

@@ -42,9 +42,10 @@ test("expressions resolve to the library's values, not to strings", () => {
   expect(opts("expression=happy").expression).toBe(happy);
 });
 
-test("the roster is exactly the fourteen poses", () => {
+test("the roster is exactly the twenty poses", () => {
   const roster = ["idle", "happy", "sad", "mad", "surprised", "wink", "sleepy",
-    "smug", "unsure", "scared", "love", "shy", "sick", "thinking"];
+    "smug", "unsure", "scared", "love", "shy", "sick", "thinking",
+    "laughing", "shocked", "suspicious", "dizzy", "determined", "pleading"];
   for (const pose of roster) expect(opts(`expression=${pose}`).expression).toBeDefined();
   // The expression module also exports its machinery; none of it is a pose.
   bad(() => opts("expression=poseVars"));

@@ -1,9 +1,9 @@
 import { SiteNav } from "./SiteNav";
 
 const FACTS = [
-  ["~4.4 KB", "gzipped, blob only"],
+  ["~4.7 KB", "gzipped, blob only"],
   ["0", "dependencies"],
-  ["10", "silhouettes"],
+  ["16", "silhouettes"],
   ["4.5:1", "contrast, every hue"],
 ];
 

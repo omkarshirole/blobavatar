@@ -63,7 +63,9 @@ Options:
   --hue <n>           lock the hue, degrees 0-360
   --tone <n>          lock the tone, 0-1 across the swatch set
   --expression <v>    idle | happy | sad | mad | surprised | wink | sleepy |
-                      smug | unsure | scared | love | shy | sick | thinking
+                      smug | unsure | scared | love | shy | sick | thinking |
+                      laughing | shocked | suspicious | dizzy |
+                      determined | pleading
   --gen <n>           pin a generation, 1 or 2 (default 2)
   --title <text>      accessible name carried in the markup
   --no-normalize      keep the name's case/spacing (for case-sensitive ids)

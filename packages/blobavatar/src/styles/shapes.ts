@@ -15,7 +15,7 @@
  * value — `{ ...round, core: 0.86 }` reads better and defeats tree-shaking
  * completely, measured at ~920 B for a single shape. See ADR-0007.
  *
- * These are Blobavatar 2's ten silhouettes. `test/geometry.test.ts` asserts the
+ * The first ten are what names draw; the last six are picked by hand. `test/geometry.test.ts` asserts the
  * eye cluster stays inside the body and the body inside the frame for all of
  * them.
  */
@@ -169,4 +169,75 @@ export const triangle: Shape = {
     b.round = t.num("poly.round", 0.24, 0.5);
   },
   face: b => ({ cx: b.cx, cy: b.cy + b.ry * 0.1, rx: b.rx * 0.54, ry: b.ry * 0.36 }),
+};
+
+// ---------------------------------------------------------------------------
+// The picked shapes. Their bands sit above 1, where no hash reaches, so they
+// are chosen through `traits.shape` and no name ever moves to one on its own.
+
+/** Radii read clockwise from the top: a notch, two lobes, a point. */
+export const heart: Shape = {
+  name: "heart", core: 1, path: spline,
+  body: (_t, b) => {
+    b.rot = -90;
+    b.cy -= 1;
+    b.radii = [0.62, 1.04, 1.2, 1.06, 0.9, 0.9, 1.1, 0.9, 0.9, 1.06, 1.2, 1.04];
+  },
+  face: b => ({ cx: b.cx, cy: b.cy + b.ry * 0.06, rx: b.rx * 0.82, ry: b.ry * 0.56 }),
+};
+
+export const star: Shape = {
+  name: "star", core: 1.12, path: spline, face: shrunk(0.72),
+  body: (t, b) => {
+    b.rot = -90 + t.num("body.rot", -8, 8);
+    b.radii = [1, 0.74, 1, 0.74, 1, 0.74, 1, 0.74, 1, 0.74];
+  },
+};
+
+/** `sun` with fewer, fatter petals that meet. */
+export const flower: Shape = {
+  name: "flower", core: 0.72,
+  decorate: (t, b, out) => {
+    const count = t.int("sun.n", 5, 7);
+    const off = t.num("sun.rot", 0, 2 * Math.PI);
+    for (let i = 0; i < count; i++) {
+      const a = off + (2 * Math.PI * i) / count;
+      out.petals.push({
+        cx: b.cx + Math.cos(a) * b.rx * 0.8, cy: b.cy + Math.sin(a) * b.rx * 0.8, r: b.rx * 0.48,
+      });
+    }
+  },
+};
+
+/** `hexagon` with four sides, standing on a corner. */
+export const diamond: Shape = {
+  name: "diamond", core: 1.16, path: poly, face: shrunk(0.62),
+  body: (t, b) => {
+    b.sides = 4;
+    b.round = t.num("poly.round", 0.24, 0.5);
+  },
+};
+
+/** `round` with two ears. */
+export const bear: Shape = {
+  name: "bear", core: 0.92, face: shrunk(0.94),
+  body: (_t, b) => { b.cy += 3; },
+  decorate: (t, b, out) => {
+    const r = b.rx * t.num("nub.r0", 0.3, 0.4);
+    for (const s of [-1, 1]) out.petals.push({ cx: b.cx + s * b.rx * 0.72, cy: b.cy - b.ry * 0.74, r });
+  },
+};
+
+/** A dome, a straight run, and a scalloped hem. */
+export const ghost: Shape = {
+  name: "ghost", core: 0.88,
+  body: (_t, b) => { b.ry = b.rx; },
+  face: b => ({ cx: b.cx, cy: b.cy - b.ry * 0.08, rx: b.rx * 0.9, ry: b.ry * 0.8 }),
+  decorate: (_t, b, out) => {
+    out.petals.push({ cx: b.cx, cy: b.cy - b.ry * 0.1, r: b.rx });
+    for (const s of [-1, 0, 1]) {
+      out.petals.push({ cx: b.cx + (s * b.rx * 2) / 3, cy: b.cy + b.ry * 0.8, r: b.rx / 3 });
+    }
+  },
+  path: b => box(b.cx, b.cy + b.ry * 0.35, b.rx, b.ry * 0.45),
 };

@@ -46,7 +46,7 @@ import {
   sleepy,
   smug,
   surprised,
-  thinking,
+  thinking, laughing, shocked, suspicious, dizzy, determined, pleading,
   unsure,
   wink,
 } from "blobavatar/expression";
@@ -201,6 +201,12 @@ const POSES = [
   ["love", love],
   ["sick", sick],
   ["thinking", thinking],
+  ["laughing", laughing],
+  ["shocked", shocked],
+  ["suspicious", suspicious],
+  ["dizzy", dizzy],
+  ["determined", determined],
+  ["pleading", pleading],
 ] as const;
 
 const SEEDS = ["alain", "ada", "grace", "linus", "seed-7", "seed-42"];
