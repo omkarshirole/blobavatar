@@ -431,6 +431,16 @@ bun run media  # redraw the README images (needs Chrome + ImageMagick)
 anything, since `shape` and the `name`/`seed` split mean specific and
 easily-confused things here. Architectural decisions live in [`docs/adr/`](./docs/adr/).
 
+## Contribute
+
+Everyone is welcome to build this with us:
+
+- **Found a bug or have an idea?** [Open an issue](https://github.com/omkarshirole/blobavatar/issues/new).
+- **Want to change something?** Fork the repo, run `bun install` and
+  `bun run check`, and open a pull request. For anything larger than a fix, open
+  an issue first.
+- **Want to support the work?** [Sponsor it on GitHub](https://github.com/sponsors/omkarshirole).
+
 ## Credit and license
 
 blobavatar is maintained by [Omkar Shirole](https://github.com/omkarshirole). It

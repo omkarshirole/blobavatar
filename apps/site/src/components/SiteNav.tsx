@@ -24,6 +24,8 @@ export const SITE_LINKS: [string, string][] = [
   ["/contact", "Contact"],
   ["/privacy", "Privacy"],
   ["https://github.com/omkarshirole/blobavatar", "GitHub"],
+  ["https://github.com/omkarshirole/blobavatar#contribute", "Contribute"],
+  ["https://github.com/sponsors/omkarshirole", "Sponsor"],
   // The two machine-readable descriptions of this site, linked so that
   // something reading the HTML can find them without guessing at well-known
   // paths.
