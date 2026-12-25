@@ -54,7 +54,8 @@ jobs:
 
       - name: Analyze example
         working-directory: packages/flutter/example
-        run: flutter analyze
+        # Flutter 3.47 deprecates material.dart for a package 3.27 cannot resolve.
+        run: flutter analyze --no-fatal-infos
 
       - name: Test example
         working-directory: packages/flutter/example
