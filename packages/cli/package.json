@@ -1,6 +1,6 @@
 {
   "name": "@blobavatar/cli",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "description": "Deterministic geometric blobavatars from any string, in your terminal.",
   "type": "module",
   "bin": { "blobavatar": "./dist/blobavatar.mjs" },

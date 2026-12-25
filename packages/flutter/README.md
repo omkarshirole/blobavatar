@@ -3,7 +3,7 @@
 Deterministic geometric blobavatars from any string. This is the
 Dart/Flutter port of [blobavatar](https://omkarshirole.github.io/blobavatar), with the same
 frozen generation-2 seed-to-look contract. It does not have the picked shapes
-(heart, star, flower, diamond, bear, ghost) or the six expressions added in 2.9.
+(heart, star, flower, diamond, bear, ghost, cat, bunny, apple) or the six expressions added in 2.9.
 
 The same name and options always produce the same avatar. The port renders
 directly with Dart and Flutter Canvas primitives; it does not wrap browser SVG

@@ -1,6 +1,6 @@
 # blobavatar
 
-Deterministic geometric blobavatars from any string. No dependencies, ~4.7 KB gzipped.
+Deterministic geometric blobavatars from any string. No dependencies, ~4.9 KB gzipped.
 
 ```ts
 import { blobavatar } from "blobavatar";
@@ -9,7 +9,7 @@ blobavatar("omkar@example.com"); // => '<svg xmlns="..." viewBox="0 0 100 100">�
 ```
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz
 ```
 
 ```tsx
@@ -34,7 +34,7 @@ compiled by its own framework rather than re-using React's, so its runtime
 behaves as that framework's users expect.
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-native-2.9.0.tgz
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-native-2.10.0.tgz
 npx expo install react-native-svg          # or bun add react-native-svg
 ```
 
@@ -90,7 +90,7 @@ so the same handle is the same creature everywhere it appears — with nothing
 stored, no upload, and no request if you render in-process.
 
 - **In an app you control** — install the package for your framework and render
-  from the name you already have. No network, no cache to warm, ~4.7 KB.
+  from the name you already have. No network, no cache to warm, ~4.9 KB.
 - **Where an avatar has to be a URL** — an `<img src>`, an email, a Slack or
   GitHub profile field, an OG image, anything rendered by software you do not
   control: call `https://your-worker.workers.dev/avatar/<name>`. No key, no account. See
@@ -125,6 +125,9 @@ Six more are yours to pick and never come from a name alone. Pass the position a
 | `diamond` | `1.35` |
 | `bear` | `1.45` |
 | `ghost` | `1.55` |
+| `cat` | `1.65` |
+| `bunny` | `1.75` |
+| `apple` | `1.85` |
 
 Transparent backdrop by default; the body is the blobavatar.
 

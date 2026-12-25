@@ -4,7 +4,7 @@ Deterministic geometric blobavatars from any string, in your terminal. No JS
 project required — designers, CI pipelines, shell scripts, database seeds:
 
 ```sh
-npx https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-cli-2.9.0.tgz omkar > omkar.svg    # or: npx https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-cli-2.9.0.tgz omkar
+npx https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-cli-2.10.0.tgz omkar > omkar.svg    # or: npx https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-cli-2.10.0.tgz omkar
 ```
 
 Installed globally, it answers to just `blobavatar`:

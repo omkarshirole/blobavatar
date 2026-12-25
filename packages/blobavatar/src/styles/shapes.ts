@@ -15,11 +15,11 @@
  * value — `{ ...round, core: 0.86 }` reads better and defeats tree-shaking
  * completely, measured at ~920 B for a single shape. See ADR-0007.
  *
- * The first ten are what names draw; the last six are picked by hand. `test/geometry.test.ts` asserts the
- * eye cluster stays inside the body and the body inside the frame for all of
- * them.
+ * The first ten are what names draw; the last nine are picked by hand.
+ * `test/geometry.test.ts` asserts the eye cluster stays inside the body and the
+ * body inside the frame for all of them.
  */
-import { blobPath, box, polygon, taper } from "../shape";
+import { blobPath, box, polygon, superellipse, taper } from "../shape";
 import type { Traits } from "../traits";
 
 export interface Body {
@@ -240,4 +240,48 @@ export const ghost: Shape = {
     }
   },
   path: b => box(b.cx, b.cy + b.ry * 0.35, b.rx, b.ry * 0.45),
+};
+
+/** `bear` with its ears cut to points. */
+export const cat: Shape = {
+  name: "cat", core: 0.94, face: shrunk(0.94),
+  body: (_t, b) => { b.cy += 4; b.ry *= 0.92; },
+  decorate: (t, b, out) => {
+    const r = b.rx * t.num("nub.r0", 0.52, 0.6);
+    for (const s of [-1, 1]) {
+      out.extra.push(polygon({
+        cx: b.cx + s * b.rx * 0.6, cy: b.cy - b.ry * 0.72, rx: r, ry: r, sides: 3, round: 0.25, rot: s * 22,
+      }));
+    }
+  },
+};
+
+/** A round head under two long ears. */
+export const bunny: Shape = {
+  name: "bunny", core: 0.74,
+  body: (_t, b) => { b.cy += b.ry * 0.42; },
+  decorate: (t, b, out) => {
+    const lean = t.num("body.rot", 6, 14);
+    for (const s of [-1, 1]) {
+      out.extra.push(superellipse({
+        cx: b.cx + s * b.rx * 0.5, cy: b.cy - b.ry * 1.1, rx: b.rx * 0.25, ry: b.ry * 0.78, n: 2, rot: s * lean,
+      }));
+    }
+  },
+};
+
+/** A dipped, slightly tapered fruit with a leaf. Radii read clockwise from the top. */
+export const apple: Shape = {
+  name: "apple", core: 0.9, path: spline,
+  body: (_t, b) => {
+    b.rot = -90;
+    b.cy += 5;
+    b.radii = [0.8, 1.02, 1.1, 1.06, 1, 0.98, 0.9, 0.98, 1, 1.06, 1.1, 1.02];
+  },
+  face: shrunk(0.84),
+  decorate: (_t, b, out) => {
+    out.extra.push(superellipse({
+      cx: b.cx + b.rx * 0.2, cy: b.cy - b.ry * 1.04, rx: b.rx * 0.36, ry: b.ry * 0.15, n: 2, rot: -40,
+    }));
+  },
 };

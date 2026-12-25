@@ -1,6 +1,6 @@
 {
   "name": "@blobavatar/react",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "description": "React adapter for blobavatar \u2014 deterministic geometric avatars.",
   "type": "module",
   "sideEffects": [

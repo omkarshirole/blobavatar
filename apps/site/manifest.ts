@@ -32,9 +32,8 @@ export type Page = {
   route: string;
   /** Module the document loads, relative to the site root. */
   entry: string;
-  title: string;
   description: string;
-  /** `og:title`. Separate from `title`, which carries the tagline a card should not. */
+  /** `og:title`. The tab itself says only "blobavatar" on every page. */
   ogTitle: string;
   /** `og:description`, when the card wants a shorter line than the meta tag. */
   ogDescription?: string;
@@ -159,9 +158,8 @@ export const PAGES: Page[] = [
     name: "index",
     route: "/",
     entry: "./pages/index.tsx",
-    title: "blobavatar — deterministic geometric blobavatars",
     description:
-      "Deterministic geometric blobavatars from any string. No dependencies, about 4.7 KB.",
+      "Deterministic geometric blobavatars from any string. No dependencies, about 4.9 KB.",
     ogTitle: "blobavatar",
     // The identity, on the page an agent or a crawler reaches first.
     schema: [APPLICATION, MAINTAINER],
@@ -191,7 +189,6 @@ export const PAGES: Page[] = [
     name: "wall",
     route: "/wall",
     entry: "./pages/wall.tsx",
-    title: "blobavatar wall — preview",
     description: "Development preview of the blobavatar wall, against fixture data.",
     ogTitle: "blobavatar wall",
     // Not in the sitemap: a fixture-backed development surface is not a page
@@ -203,7 +200,6 @@ export const PAGES: Page[] = [
     name: "editor",
     route: "/editor",
     entry: "./pages/editor.tsx",
-    title: "blobavatar editor — tune one and take the code",
     description:
       "Tune a blobavatar by hand — silhouette, body, eyes, colour — and copy the trait overrides that reproduce it.",
     ogTitle: "blobavatar editor",
@@ -260,7 +256,6 @@ export const PAGES: Page[] = [
     name: "components",
     route: "/components",
     entry: "./pages/components.tsx",
-    title: "blobavatar components — avatar UI for shadcn",
     description:
       "Ready-made interface built on blobavatar: a presence avatar with unread and thinking states, an agent list, a user table and a group chat. Each one installs with the shadcn CLI.",
     ogTitle: "blobavatar components",
@@ -313,7 +308,6 @@ export const PAGES: Page[] = [
     name: "docs",
     route: "/docs",
     entry: "./pages/docs.tsx",
-    title: "blobavatar docs — the avatar API and packages",
     description:
       "How to call the blobavatar avatar endpoint, what parameters it takes, how errors come back, and which package to install. No key, no account.",
     ogTitle: "blobavatar docs",
@@ -353,7 +347,6 @@ export const PAGES: Page[] = [
     name: "about",
     route: "/about",
     entry: "./pages/about.tsx",
-    title: "About blobavatar — deterministic avatars, MIT licensed",
     description:
       "What blobavatar is, what it guarantees about determinism, stability and contrast, and who maintains it.",
     ogTitle: "About blobavatar",
@@ -379,7 +372,6 @@ export const PAGES: Page[] = [
     name: "contact",
     route: "/contact",
     entry: "./pages/contact.tsx",
-    title: "Contact blobavatar",
     description:
       "How to reach blobavatar: issues and pull requests on GitHub, and private reports for security.",
     ogTitle: "Contact blobavatar",
@@ -405,7 +397,6 @@ export const PAGES: Page[] = [
     name: "privacy",
     route: "/privacy",
     entry: "./pages/privacy.tsx",
-    title: "Privacy — what blobavatar stores",
     description:
       "blobavatar has no accounts and no profiles. What the site and the wall store: only what your own browser keeps.",
     ogTitle: "Privacy at blobavatar",
@@ -448,7 +439,6 @@ export const PAGES: Page[] = [
     name: "404",
     route: "/404",
     entry: "./pages/404.tsx",
-    title: "Not found — blobavatar",
     description:
       "No page at this URL. Every page on the site, and the three machine-readable files that describe it.",
     ogTitle: "Not found",

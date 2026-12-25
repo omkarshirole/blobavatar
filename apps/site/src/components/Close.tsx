@@ -1,9 +1,9 @@
 import { SiteFooter } from "./SiteNav";
 
 const FACTS = [
-  ["4.7 KB", "gzipped, everything it needs to draw"],
+  ["4.9 KB", "gzipped, everything it needs to draw"],
   ["0", "dependencies"],
-  ["16", "shapes, 20 expressions"],
+  ["19", "shapes, 20 expressions"],
   ["4.5:1", "eye contrast at every hue"],
 ];
 

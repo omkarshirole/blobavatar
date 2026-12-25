@@ -4,7 +4,7 @@ Vue 3 adapter for [blobavatar](https://github.com/omkarshirole/blobavatar) — d
 geometric avatars generated from any string.
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-vue-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-vue-2.10.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz
 ```
 
 `blobavatar` is a peer dependency: the adapter carries no renderer of its own.
@@ -108,8 +108,8 @@ two are the same component rather than two copies and cannot drift. That subpath
 is deprecated and is removed in v3 — there is no hurry, and no risk in waiting.
 
 ```sh
-npx https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-codemod-0.1.0.tgz .
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-vue-2.9.0.tgz
+npx https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-codemod-0.1.0.tgz .
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-vue-2.10.0.tgz
 ```
 
 The codemod rewrites every `blobavatar/vue` specifier it finds, in imports,

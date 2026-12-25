@@ -11,7 +11,7 @@
   },
   "//dependencies": "Both generations come from npm package majors: the current `blobavatar` normally links to this workspace, while `blobavatar-v1` aliases the frozen v1 release for `?gen=1`. A clone made by the Deploy to Cloudflare button installs this directory alone, so workspace protocols would be unresolvable.",
   "dependencies": {
-    "blobavatar": "^2.9.0",
+    "blobavatar": "^2.10.0",
     "blobavatar-v1": "npm:blobatar@^1.0.0"
   },
   "devDependencies": {

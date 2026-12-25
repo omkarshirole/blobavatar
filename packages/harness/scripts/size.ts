@@ -92,7 +92,7 @@ const ENTRIES: {
     // Raised from 5480 by 65 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
     name: "@blobavatar/react",
-    budget: 5900,
+    budget: 6300,
     external: ["react"],
     source: `import { Blobavatar } from "@blobavatar/react";
              globalThis.x = Blobavatar;`,
@@ -121,7 +121,7 @@ const ENTRIES: {
     // Raised from 5480 by 65 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
     name: "blobavatar/react",
-    budget: 5900,
+    budget: 6300,
     external: ["react"],
     source: `import { Blobavatar } from "blobavatar/react";
              globalThis.x = Blobavatar;`,
@@ -144,7 +144,7 @@ const ENTRIES: {
     // Raised from 5680 by 75 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
     name: "@blobavatar/vue",
-    budget: 6110,
+    budget: 6310,
     external: ["vue"],
     ext: "ts",
     source: `import { Blobavatar } from "@blobavatar/vue";
@@ -164,7 +164,7 @@ const ENTRIES: {
     // Raised from 5670 by 80 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
     name: "blobavatar/vue",
-    budget: 6100,
+    budget: 6300,
     external: ["vue"],
     ext: "ts",
     source: `import { Blobavatar } from "blobavatar/vue";
@@ -187,7 +187,7 @@ const ENTRIES: {
     // Raised from 6700 by 85 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
     name: "@blobavatar/solid",
-    budget: 7215,
+    budget: 7475,
     external: ["solid-js", "solid-js/web"],
     ext: "tsx",
     source: `import { Blobavatar } from "@blobavatar/solid";
@@ -205,7 +205,7 @@ const ENTRIES: {
     // Raised from 6300 by 75 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
     name: "@blobavatar/preact",
-    budget: 6800,
+    budget: 7060,
     external: ["preact", "preact/hooks", "preact/jsx-runtime"],
     ext: "tsx",
     source: `import { Blobavatar } from "@blobavatar/preact";
@@ -249,7 +249,7 @@ const ENTRIES: {
     // Raised from 5190 by 50 B for `defs` and `paint`: the core cost alone. This adapter does
     // not take them (no markup to put them in) — see "blob only" in core's `scripts/size.ts`.
     name: "@blobavatar/react-native",
-    budget: 5590,
+    budget: 5790,
     external: ["react", "react/jsx-runtime", "react-native", "react-native-svg"],
     ext: "tsx",
     source: `import { Blobavatar } from "@blobavatar/react-native";
@@ -292,7 +292,7 @@ const ENTRIES: {
     // Raised from 10_370 by 55 B for `defs` and `paint`: the core cost alone. This adapter does
     // not take them (no markup to put them in) — see "blob only" in core's `scripts/size.ts`.
     name: "@blobavatar/react-native animated",
-    budget: 10_785,
+    budget: 10_985,
     // Reanimated and worklets are external for the reason the native modules
     // already here are: they are a JavaScript half bolted to a native half that
     // the consumer's app links once. Their bytes are not this package's to
@@ -337,7 +337,7 @@ const ENTRIES: {
     // Raised from 6290 by 50 B for `defs` and `paint`: the core cost alone. This adapter does
     // not take them (no markup to put them in) — see "blob only" in core's `scripts/size.ts`.
     name: "@blobavatar/react-native morph",
-    budget: 6695,
+    budget: 6895,
     external: ["react", "react/jsx-runtime", "react-native", "react-native-svg"],
     ext: "tsx",
     source: `import { MorphingBlobavatar } from "@blobavatar/react-native";

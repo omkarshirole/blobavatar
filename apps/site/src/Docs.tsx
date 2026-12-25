@@ -206,7 +206,7 @@ export function Docs() {
           markup; the framework packages are thin components over it and pin the
           core to an exact major, because the two are one release.
         </P>
-        <Code>{`# the generator, ~4.7 KB gzipped
+        <Code>{`# the generator, ~4.9 KB gzipped
 bun add ${tarball("blobavatar")}
 
 # a component; swap react for vue, svelte, solid, preact or react-native

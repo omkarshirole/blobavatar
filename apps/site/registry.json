@@ -14,8 +14,8 @@
       ],
       "//dependencies": "Files on this version's GitHub release, because the names are not on npm. `scripts/sync-version.ts` moves them on a version bump.",
       "dependencies": [
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz",
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz"
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
       ],
       "registryDependencies": [
         "avatar"
@@ -38,8 +38,8 @@
         "avatar"
       ],
       "dependencies": [
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz",
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz"
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
       ],
       "//docs": "The thinking state is the only part of any item here that needs a stylesheet, and it fails silently without one: the face is correct and simply holds still. Said in `docs` rather than only in the file's header comment because the CLI prints this after installing, which is the moment it is actionable.",
       "docs": "Every face animates. Import the library's stylesheet once, anywhere in your app: `import \"blobavatar/motion.css\"`.",
@@ -48,6 +48,71 @@
           "path": "registry/presence-avatar.tsx",
           "type": "registry:ui",
           "target": "components/ui/presence-avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar-stack",
+      "type": "registry:ui",
+      "title": "Avatar stack",
+      "description": "Overlapping blobavatars for a group of people, with everyone past the first few as a count.",
+      "author": "Omkar Shirole <https://omkarshirole.github.io/blobavatar>",
+      "categories": [
+        "avatar"
+      ],
+      "dependencies": [
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
+      ],
+      "files": [
+        {
+          "path": "registry/avatar-stack.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "profile-card",
+      "type": "registry:ui",
+      "title": "Profile card",
+      "description": "A person as a card: a cover in their own colour, their blobavatar, bio, stats, and a follow button the face reacts to.",
+      "author": "Omkar Shirole <https://omkarshirole.github.io/blobavatar>",
+      "categories": [
+        "avatar"
+      ],
+      "dependencies": [
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
+      ],
+      "docs": "The face animates. Import the library's stylesheet once, anywhere in your app: `import \"blobavatar/motion.css\"`.",
+      "files": [
+        {
+          "path": "registry/profile-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/profile-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar-picker",
+      "type": "registry:ui",
+      "title": "Avatar picker",
+      "description": "Lets someone change the shape, colour and expression of their blobavatar, and hands back three small values to save.",
+      "author": "Omkar Shirole <https://omkarshirole.github.io/blobavatar>",
+      "categories": [
+        "avatar"
+      ],
+      "dependencies": [
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
+      ],
+      "docs": "The face animates. Import the library's stylesheet once, anywhere in your app: `import \"blobavatar/motion.css\"`.",
+      "files": [
+        {
+          "path": "registry/avatar-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-picker.tsx"
         }
       ]
     },
@@ -61,8 +126,8 @@
         "sidebar"
       ],
       "dependencies": [
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz",
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz"
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
       ],
       "//registryDependencies": "`sidebar` is shadcn's own, by bare name, so it resolves against whatever registry the installing project has configured as its default. The other is a full URL rather than `@blobavatar/presence-avatar`: the namespace form only resolves in a project that has run `shadcn registry add @blobavatar=...`, and the README also hands out `omkarshirole/blobavatar/agent-list`, which registers nothing. A URL resolves under both.",
       "registryDependencies": [
@@ -88,8 +153,8 @@
         "table"
       ],
       "dependencies": [
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz",
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz"
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
       ],
       "files": [
         {
@@ -109,8 +174,8 @@
         "chat"
       ],
       "dependencies": [
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz",
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz"
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
       ],
       "docs": "The avatars react on hover. Import the library's stylesheet once, anywhere in your app: `import \"blobavatar/motion.css\"`.",
       "files": [
@@ -132,8 +197,8 @@
         "avatar"
       ],
       "dependencies": [
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz",
-        "https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz"
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
       ],
       "registryDependencies": [
         "input"

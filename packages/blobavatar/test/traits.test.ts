@@ -196,6 +196,9 @@ describe("configuring a blobavatar", () => {
       [1.35, "diamond"],
       [1.45, "bear"],
       [1.55, "ghost"],
+      [1.65, "cat"],
+      [1.75, "bunny"],
+      [1.85, "apple"],
     ] as const;
     for (const [v, shape] of bands) {
       expect(blobLayout(SEED, { traits: { shape: v } }).shape).toBe(shape);
@@ -205,7 +208,7 @@ describe("configuring a blobavatar", () => {
   test("only `shape` runs past 1, and only up to 2", () => {
     const at = (v: number) => blobLayout(SEED, { traits: { shape: v } }).shape;
     expect([1, 2, 5].map(at)).toEqual(["triangle", "triangle", "triangle"]);
-    expect(at(1.99)).toBe("ghost");
+    expect(at(1.99)).toBe("apple");
     expect(traits(SEED, true, { "eye.gap": 1.5 })("eye.gap")).toBe(0.999999);
   });
 

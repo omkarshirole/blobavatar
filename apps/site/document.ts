@@ -150,7 +150,7 @@ export function render(page: Page): string {
       \`/favicon.svg\` is a resolve error, not a passthrough.
     -->
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>${attr(page.title)}</title>
+    <title>blobavatar</title>
     <meta name="description" content="${attr(page.description)}" />
     ${indexing(page)}
 

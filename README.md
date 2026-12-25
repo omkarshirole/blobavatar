@@ -1,12 +1,12 @@
 # blobavatar
 
-Deterministic geometric blobavatars from any string. No dependencies, ~4.7 KB
+Deterministic geometric blobavatars from any string. No dependencies, ~4.9 KB
 gzipped.
 
 ![A field of forty-odd blobavatars, no two alike, each generated from an ordinary handle like hana, tove or kasper](./docs/media/crowd.png)
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz    # npm / pnpm / yarn all work too
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz    # npm / pnpm / yarn all work too
 ```
 
 ## Usage
@@ -19,7 +19,7 @@ renders the same blobavatar.
 ### React
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz
 ```
 
 ```tsx
@@ -34,7 +34,7 @@ element, so `className`, `alt` and the rest behave as you would expect.
 ### Vue
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-vue-2.9.0.tgz
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-vue-2.10.0.tgz
 ```
 
 ```html
@@ -54,7 +54,7 @@ and the rest behave as you would expect.
 ### Svelte
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-svelte-2.9.0.tgz
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-svelte-2.10.0.tgz
 ```
 
 ```svelte
@@ -75,7 +75,7 @@ execute. See [ADR-0010](./docs/adr/0010-svelte-ships-source.md).
 ### Solid and Preact
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-solid-2.9.0.tgz     # or @blobavatar/preact
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-solid-2.10.0.tgz     # or @blobavatar/preact
 ```
 
 ```tsx
@@ -91,7 +91,7 @@ so `solid-js` reactivity and Preact's runtime both behave as they should.
 ### React Native and Expo
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-native-2.9.0.tgz
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-native-2.10.0.tgz
 npx expo install react-native-svg          # or bun add react-native-svg
 ```
 
@@ -195,11 +195,14 @@ as ordinary dependencies — a copied-in generator would be pinned to whichever
 generation you took it from, and the whole point is that a name renders the same
 picture everywhere.
 
-Five more items are interface built out of that avatar, each one a composition
+Eight more items are interface built out of that avatar, each one a composition
 you own after installing it:
 
 ```sh
 npx shadcn@latest add @blobavatar/presence-avatar
+npx shadcn@latest add @blobavatar/avatar-stack
+npx shadcn@latest add @blobavatar/profile-card
+npx shadcn@latest add @blobavatar/avatar-picker
 npx shadcn@latest add @blobavatar/agent-list
 npx shadcn@latest add @blobavatar/user-table
 npx shadcn@latest add @blobavatar/password-field
@@ -207,12 +210,16 @@ npx shadcn@latest add @blobavatar/group-chat
 ```
 
 `presence-avatar` is a face with a presence dot and an unread badge, animated,
-plus a thinking state that adds a three-dot loading indicator. `agent-list` is the aside an agent runner needs,
+plus a thinking state that adds a three-dot loading indicator. `avatar-stack` is a
+group of people overlapped, with the rest as a count. `profile-card` is a person
+with a cover in their own colour and a follow button the face reacts to.
+`avatar-picker` lets someone change their face's shape, colour and expression.
+`agent-list` is the aside an agent runner needs,
 built on it. `user-table` is a table of people with a static blobavatar per row.
 `password-field` is a password input with a face that watches the caret while
 you type and goes sleepy when you reveal what you typed, which is the one item
 built on `blobavatar/gaze`. `group-chat` is a thread with consecutive messages
-grouped under one face. All five are rendered, with the command that installs
+grouped under one face. All eight are rendered, with the command that installs
 each, at [omkarshirole.github.io/blobavatar/components](https://omkarshirole.github.io/blobavatar/components).
 
 ### Anywhere else
@@ -248,8 +255,9 @@ position the hash would otherwise have produced:
 // Always a sun with wide eyes — colour and everything else still per name.
 blobavatar(user.email, { traits: { shape: 0.95, "eye.ratio": 0 } });
 
-// Past 1 are six shapes no name draws by itself: heart 1.05, star 1.15,
-// flower 1.25, diamond 1.35, bear 1.45, ghost 1.55.
+// Past 1 are nine shapes no name draws by itself: heart 1.05, star 1.15,
+// flower 1.25, diamond 1.35, bear 1.45, ghost 1.55,
+// cat 1.65, bunny 1.75, apple 1.85.
 blobavatar(user.email, { traits: { shape: 1.05 } });
 ```
 
@@ -259,7 +267,7 @@ name stops mattering, which is how you build one fixed blobavatar.
 
 Every value those options take, and what each one draws:
 
-![The ten silhouettes names draw, from round and organic through capsule and triangle, and six you pick: heart, star, flower, diamond, bear and ghost; the eight hue stops from 12 to 320 degrees; the twenty expressions from idle through happy, sad and mad to laughing, dizzy and pleading; the four backgrounds none, squircle, circle and square](./docs/media/sheet.png)
+![The ten silhouettes names draw, from round and organic through capsule and triangle, and nine you pick: heart, star, flower, diamond, bear, ghost, cat, bunny and apple; the eight hue stops from 12 to 320 degrees; the twenty expressions from idle through happy, sad and mad to laughing, dizzy and pleading; the four backgrounds none, squircle, circle and square](./docs/media/sheet.png)
 
 ### Animation and expressions
 
@@ -312,8 +320,8 @@ above re-export them. They are deprecated and go in v3. Move whenever it suits
 you:
 
 ```sh
-npx https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-codemod-0.1.0.tgz .
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz   # and/or @blobavatar/vue
+npx https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-codemod-0.1.0.tgz .
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz   # and/or @blobavatar/vue
 ```
 
 `animate` changes the rendering mode: a static blobavatar is a single `<img>`, an
@@ -360,8 +368,8 @@ they arrive as a new **generation** instead:
 | `gen=1` | round, organic, boxy, nub, cloud, sun |
 | `gen=2` | …and capsule, triangle, hexagon, droplet |
 
-Heart, star, flower, diamond, bear and ghost sit outside this: no name draws
-them, you pick one with `traits.shape`, so adding them moved nobody's face.
+Heart, star, flower, diamond, bear, ghost, cat, bunny and apple sit outside this:
+no name draws them, you pick one with `traits.shape`, so adding them moved nobody's face.
 
 An unversioned URL follows the current package major and now renders gen 2.
 Pin `?gen=1` on existing URLs that must keep the original six shapes:

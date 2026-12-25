@@ -78,6 +78,7 @@ const SHAPES = [
   "all", "round", "organic", "boxy", "capsule", "nub",
   "cloud", "droplet", "hexagon", "sun", "triangle",
   "heart", "star", "flower", "diamond", "bear", "ghost",
+  "cat", "bunny", "apple",
 ] as const;
 
 /**

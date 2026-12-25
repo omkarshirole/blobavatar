@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.0
+
+### Minor Changes
+
+- Add three picked shapes: `cat` (1.65), `bunny` (1.75) and `apple` (1.85). They are chosen with `traits.shape` and no name draws one by itself, so nobody's blobavatar changes.
+
 ## 2.9.0
 
 ### Minor Changes

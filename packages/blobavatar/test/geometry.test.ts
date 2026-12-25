@@ -167,7 +167,7 @@ describe("path emission", () => {
  * with the actual geometry rather than with a shared approximation.
  */
 describe("blob", () => {
-  const PICKED = ["heart", "star", "flower", "diamond", "bear", "ghost"];
+  const PICKED = ["heart", "star", "flower", "diamond", "bear", "ghost", "cat", "bunny", "apple"];
   const layouts = SEEDS.map(s => style.layout(traits(s)) as Layout);
 
   /** The rounded polygon's cut points, which the drawn outline strictly contains. */

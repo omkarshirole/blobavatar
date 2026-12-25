@@ -82,7 +82,7 @@
     },
     "packages/angular": {
       "name": "@blobavatar/angular",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "devDependencies": {
         "@angular/common": "^19.0.0",
         "@angular/compiler": "^19.0.0",
@@ -106,7 +106,7 @@
     },
     "packages/blobavatar": {
       "name": "blobavatar",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "devDependencies": {
         "@types/bun": "latest",
         "@types/react": "^19",
@@ -126,7 +126,7 @@
     },
     "packages/cli": {
       "name": "@blobavatar/cli",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "bin": {
         "blobavatar": "./dist/blobavatar.mjs",
       },
@@ -184,7 +184,7 @@
     },
     "packages/preact": {
       "name": "@blobavatar/preact",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "devDependencies": {
         "blobavatar": "workspace:*",
         "preact": "^10.0.0",
@@ -199,7 +199,7 @@
     },
     "packages/react": {
       "name": "@blobavatar/react",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "devDependencies": {
         "@types/react": "^19",
         "blobavatar": "workspace:*",
@@ -215,7 +215,7 @@
     },
     "packages/react-native": {
       "name": "@blobavatar/react-native",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "devDependencies": {
         "@babel/core": "^7.26.0",
         "@babel/preset-react": "^7.26.0",
@@ -245,7 +245,7 @@
     },
     "packages/solid": {
       "name": "@blobavatar/solid",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "devDependencies": {
         "@babel/core": "^7",
         "@babel/preset-typescript": "^7",
@@ -264,7 +264,7 @@
     },
     "packages/svelte": {
       "name": "@blobavatar/svelte",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "devDependencies": {
         "blobavatar": "workspace:*",
         "svelte": "^5.0.0",
@@ -281,7 +281,7 @@
     },
     "packages/vue": {
       "name": "@blobavatar/vue",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "devDependencies": {
         "blobavatar": "workspace:*",
         "vue": "^3.5.0",

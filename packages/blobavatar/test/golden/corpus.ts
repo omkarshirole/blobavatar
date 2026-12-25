@@ -73,6 +73,9 @@ const SHAPES: [string, number][] = [
   ["diamond", 1.35],
   ["bear", 1.45],
   ["ghost", 1.55],
+  ["cat", 1.65],
+  ["bunny", 1.75],
+  ["apple", 1.85],
 ];
 
 export function markup(): [string, string][] {

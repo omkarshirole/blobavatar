@@ -22,11 +22,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { BlobavatarOptions } from "blobavatar";
 import { AgentList, type Agent } from "@/components/ui/agent-list";
+import { AvatarPicker } from "@/components/ui/avatar-picker";
+import { AvatarStack } from "@/components/ui/avatar-stack";
 import { Sidebar, SidebarContent, SidebarProvider } from "@/components/ui/sidebar";
 import { GroupChat, type ChatMessage } from "@/components/ui/group-chat";
 import { Install } from "@/components/ui/install";
 import { PasswordField } from "@/components/ui/password-field";
 import { PresenceAvatar, type PresenceState } from "@/components/ui/presence-avatar";
+import { ProfileCard } from "@/components/ui/profile-card";
 import { UserTable, type User } from "@/components/ui/user-table";
 import { SiteFooter, SiteHeader } from "@/components/SiteNav";
 import { useNearViewport } from "@/lib/near-viewport";
@@ -42,6 +45,9 @@ import { REGISTER_COMMAND, SHOWCASE, addCommand, type ShowcaseItem } from "@/sho
  */
 const DEMOS: Record<ShowcaseItem, () => ReactNode> = {
   "presence-avatar": PresenceAvatarDemo,
+  "avatar-stack": AvatarStackDemo,
+  "profile-card": ProfileCardDemo,
+  "avatar-picker": AvatarPickerDemo,
   "agent-list": AgentListDemo,
   "user-table": UserTableDemo,
   "password-field": PasswordFieldDemo,
@@ -57,7 +63,7 @@ export function Components() {
         Components
       </h1>
       <p className="text-muted mt-5 max-w-2xl text-xl leading-snug">
-        Five pieces of interface built on blobavatar, each one a shadcn registry
+        Eight pieces of interface built on blobavatar, each one a shadcn registry
         item. The generator stays in the packages, so the faces keep their
         guarantee; what gets copied into your project is the composition, which
         is the part you will want to edit.
@@ -262,6 +268,35 @@ function ShowcaseSection({
 const HOUSE: BlobavatarOptions = {
   traits: { shape: [0.11, 0.54, 0.99] }, // round, boxy, triangle
 };
+
+function AvatarStackDemo() {
+  return (
+    <div className="flex justify-center">
+      <AvatarStack names={["laura", "tobias", "svea", "ivan", "noor", "mira"]} extra={12} className="*:size-14" />
+    </div>
+  );
+}
+
+function ProfileCardDemo() {
+  return (
+    <div className="flex justify-center">
+      <ProfileCard
+        name="svea"
+        displayName="Svea Lindqvist"
+        handle="svea"
+        bio="Writes the release notes, and most of the bugs in them."
+        stats={[
+          { label: "Followers", value: "1.2k" },
+          { label: "Following", value: 180 },
+        ]}
+      />
+    </div>
+  );
+}
+
+function AvatarPickerDemo() {
+  return <AvatarPicker name="omkar" defaultValue={{ shape: "cat" }} />;
+}
 
 function PresenceAvatarDemo() {
   /* Annotated rather than `as const`: an inferred tuple of five differently

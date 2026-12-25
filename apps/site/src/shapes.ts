@@ -16,7 +16,10 @@ export type Shape =
   | "flower"
   | "diamond"
   | "bear"
-  | "ghost";
+  | "ghost"
+  | "cat"
+  | "bunny"
+  | "apple";
 
 export interface ShapeOption {
   name: Shape;
@@ -42,4 +45,7 @@ export const SHAPES: ShapeOption[] = [
   { name: "diamond", at: 1.35 },
   { name: "bear", at: 1.45 },
   { name: "ghost", at: 1.55 },
+  { name: "cat", at: 1.65 },
+  { name: "bunny", at: 1.75 },
+  { name: "apple", at: 1.85 },
 ];

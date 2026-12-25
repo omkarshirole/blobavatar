@@ -1,6 +1,6 @@
 import { Blobavatar } from "@blobavatar/react";
+import { AvatarStack } from "@/components/ui/avatar-stack";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Facepile } from "@/components/ui/facepile";
 import { useNearViewport } from "@/lib/near-viewport";
 
 /**
@@ -92,7 +92,7 @@ export function Chat() {
             <span className="font-mono text-sm">
               <span className="text-muted">#</span> release
             </span>
-            <Facepile names={["laura", "tobias", "svea", "ivan"]} extra={12} />
+            <AvatarStack names={["laura", "tobias", "svea", "ivan"]} extra={12} className="*:ring-card *:size-7" />
           </CardHeader>
 
           <CardContent className="flex flex-col gap-5">

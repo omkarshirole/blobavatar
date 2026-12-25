@@ -5,9 +5,9 @@ and `@blobavatar/vue` packages, which is the whole of the v2 → v3 change for
 adapter consumers.
 
 ```sh
-npx https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-codemod-0.1.0.tgz .            # rewrite in place
-npx https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-codemod-0.1.0.tgz . --dry-run  # print what would change
-npx https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-codemod-0.1.0.tgz src app      # or name the paths yourself
+npx https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-codemod-0.1.0.tgz .            # rewrite in place
+npx https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-codemod-0.1.0.tgz . --dry-run  # print what would change
+npx https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-codemod-0.1.0.tgz src app      # or name the paths yourself
 ```
 
 Then add the adapters you use. The codemod deliberately does not install
@@ -16,7 +16,7 @@ package manager, and a codemod that installs things is one you would be right
 to be wary of.
 
 ```sh
-bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz   # and/or @blobavatar/vue
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz   # and/or @blobavatar/vue
 ```
 
 ## What it touches

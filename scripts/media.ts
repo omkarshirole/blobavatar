@@ -333,10 +333,13 @@ const SHAPES = [
   { label: "diamond", at: 1.35 },
   { label: "bear", at: 1.45 },
   { label: "ghost", at: 1.55 },
+  { label: "cat", at: 1.65 },
+  { label: "bunny", at: 1.75 },
+  { label: "apple", at: 1.85 },
 ] as const;
 
 /** Cells at this size overrun the sheet, so the roster is split in rows. */
-const SHAPE_ROWS = [SHAPES.slice(0, 5), SHAPES.slice(5, 10), SHAPES.slice(10)];
+const SHAPE_ROWS = [SHAPES.slice(0, 5), SHAPES.slice(5, 10), SHAPES.slice(10, 15), SHAPES.slice(15)];
 
 /** Eight stops around the wheel, the same set the site's hue picker offers. */
 const HUES = [12, 40, 78, 140, 190, 225, 275, 320];

@@ -1,6 +1,6 @@
 {
   "name": "@blobavatar/preact",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "description": "Preact adapter for blobavatar — deterministic geometric avatars.",
   "type": "module",
   "sideEffects": [

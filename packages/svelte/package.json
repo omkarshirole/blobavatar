@@ -1,6 +1,6 @@
 {
   "name": "@blobavatar/svelte",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "description": "Svelte adapter for blobavatar — deterministic geometric avatars.",
   "type": "module",
   "files": [

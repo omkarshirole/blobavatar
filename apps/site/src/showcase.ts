@@ -20,6 +20,9 @@
  */
 export type ShowcaseItem =
   | "presence-avatar"
+  | "avatar-stack"
+  | "profile-card"
+  | "avatar-picker"
   | "agent-list"
   | "user-table"
   | "group-chat"
@@ -53,6 +56,24 @@ export const SHOWCASE: Showcase[] = [
     title: "Presence avatar",
     blurb:
       "One face, plus the two things a face is usually asked to carry: whether the person is there, and how much is waiting. Every state blinks and breathes; thinking also gets the loading indicator.",
+  },
+  {
+    item: "avatar-stack",
+    title: "Avatar stack",
+    blurb:
+      "The people on a thing, overlapped, with everyone past the first few as a count. Point at a face and it lifts out of the pile.",
+  },
+  {
+    item: "profile-card",
+    title: "Profile card",
+    blurb:
+      "A person as a card. The cover takes its colour from the same name as the face, so nobody has to choose one. Press follow and the face falls for you.",
+  },
+  {
+    item: "avatar-picker",
+    title: "Avatar picker",
+    blurb:
+      "Lets someone change the face their name gave them: shape, colour and expression. What you save is three small values, not a picture.",
   },
   {
     item: "agent-list",

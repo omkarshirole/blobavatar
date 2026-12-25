@@ -41,7 +41,8 @@ for await (const path of new Bun.Glob("packages/*/package.json").scan()) {
   own.set(pkg.name.replace("@", "").replace("/", "-"), pkg.version);
 }
 const LINK = /releases\/download\/v[\d.]+\/([a-z-]+)-[\d.]+\.tgz/g;
-for await (const path of new Bun.Glob("{README.md,packages/*/README.md,apps/site/registry.json}").scan()) {
+// Not one brace pattern: Bun's Glob matches nothing when the braces hold slashes.
+for (const path of ["README.md", "apps/site/registry.json", ...new Bun.Glob("packages/*/README.md").scanSync()]) {
   const text = await Bun.file(path).text();
   const next = text.replace(LINK, (_, name) => `releases/download/v${version}/${name}-${own.get(name)}.tgz`);
   if (next !== text) await Bun.write(path, next);
