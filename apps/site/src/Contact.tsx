@@ -32,8 +32,7 @@ export function Contact() {
           whole of a diagnosis.
         </P>
         <P>
-          Pull requests are welcome and the contribution guide in the repository
-          says what the tests expect. Discussion of anything larger than a fix
+          Pull requests are welcome. Discussion of anything larger than a fix
           is better as an issue first, since the shape roster and the trait
           ranges are frozen per major and a change to either lands in a
           different release than a bug fix would.

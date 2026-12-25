@@ -60,9 +60,7 @@ export function About() {
           blobavatar is maintained by Omkar Shirole, in the open, on GitHub. It is
           based on blobatar by Alain, under the MIT licence. It is a personal open-source project rather than a company or a funded
           product: there is nothing to buy, no plan to upgrade to, and no
-          support contract behind it. Issues and pull requests are how it moves,
-          and the repository's contribution guide and code of conduct say what
-          to expect.
+          support contract behind it. Issues and pull requests are how it moves.
         </P>
         <P>
           This site is static files, so it does not run the avatar endpoint.
