@@ -451,7 +451,6 @@ Everyone is welcome to build this with us:
   larger than a fix, open an issue first.
 - **Have a question, or something you built to show?**
   [Start a discussion](https://github.com/omkarshirole/blobavatar/discussions).
-- **Want to support the work?** [Sponsor it on GitHub](https://github.com/sponsors/omkarshirole).
 
 ## Credit and license
 
