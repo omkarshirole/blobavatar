@@ -27,7 +27,8 @@ class BlobavatarPainter extends CustomPainter {
   final BlobavatarRenderer renderer;
 
   /// Creates a static painter and resolves its renderer immediately.
-  BlobavatarPainter({required this.name, this.options = const BlobavatarOptions()})
+  BlobavatarPainter(
+      {required this.name, this.options = const BlobavatarOptions()})
       : renderer = BlobavatarRenderer(name: name, options: options);
 
   @override

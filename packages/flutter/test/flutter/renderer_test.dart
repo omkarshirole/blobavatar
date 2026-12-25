@@ -70,8 +70,8 @@ void main() {
           BlobavatarRenderer(name: 'alain'), const ui.Size(120, 120));
       final ByteData a2 = await _raster(
           BlobavatarRenderer(name: 'alain'), const ui.Size(120, 120));
-      final ByteData b =
-          await _raster(BlobavatarRenderer(name: 'bob'), const ui.Size(120, 120));
+      final ByteData b = await _raster(
+          BlobavatarRenderer(name: 'bob'), const ui.Size(120, 120));
       expect(_equal(a1, a2), isTrue,
           reason: 'same seed must rasterize identically');
       expect(_equal(a1, b), isFalse, reason: 'different seeds must differ');

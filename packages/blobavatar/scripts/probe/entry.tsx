@@ -277,7 +277,7 @@ async function checkContinuity() {
   function Harness() {
     const [e, set] = useState<typeof happy | undefined>(undefined);
     setExpr = set;
-    return <Blobavatar name="omkar" animate="always" expression={e} size={200} />;
+    return <Blobavatar name="alain00" animate="always" expression={e} size={200} />;
   }
   createRoot(host).render(<Harness />);
   await frame();
@@ -397,7 +397,7 @@ async function checkPacing() {
   function Harness() {
     const [e, set] = useState<typeof happy | undefined>(undefined);
     setExpr = set;
-    return <Blobavatar name="omkar" animate="always" expression={e} size={SIZE} />;
+    return <Blobavatar name="alain00" animate="always" expression={e} size={SIZE} />;
   }
   createRoot(host).render(<Harness />);
   await frame();
@@ -514,8 +514,8 @@ async function checkShake() {
   document.body.appendChild(host);
   createRoot(host).render(
     <>
-      <Blobavatar name="omkar" animate="always" expression={mad} size={SIZE} />
-      <Blobavatar name="omkar" animate="always" expression={happy} size={SIZE} />
+      <Blobavatar name="alain00" animate="always" expression={mad} size={SIZE} />
+      <Blobavatar name="alain00" animate="always" expression={happy} size={SIZE} />
     </>,
   );
   await frame();
@@ -632,7 +632,7 @@ async function checkLive() {
     setExpr = set;
     return (
       <Blobavatar
-        name="omkar"
+        name="alain00"
         animate="always"
         expression={e}
         title="Blobavatar for omkar"
@@ -722,7 +722,7 @@ async function checkDirections() {
   function Harness() {
     const [e, set] = useState<typeof happy | undefined>(undefined);
     setExpr = set;
-    return <Blobavatar name="omkar" animate="always" expression={e} size={SIZE} />;
+    return <Blobavatar name="alain00" animate="always" expression={e} size={SIZE} />;
   }
   createRoot(host).render(<Harness />);
   await frame();
@@ -827,7 +827,7 @@ async function checkBlink() {
     document.body.appendChild(host);
     const root = createRoot(host);
     root.render(
-      <Blobavatar name="omkar" animate="always" expression={e} size={SIZE} />,
+      <Blobavatar name="alain00" animate="always" expression={e} size={SIZE} />,
     );
     await frame();
     await frame();
@@ -925,8 +925,8 @@ async function checkRock() {
   document.body.appendChild(host);
   createRoot(host).render(
     <>
-      <Blobavatar name="omkar" animate="always" expression={thinking} size={SIZE} />
-      <Blobavatar name="omkar" animate="always" expression={happy} size={SIZE} />
+      <Blobavatar name="alain00" animate="always" expression={thinking} size={SIZE} />
+      <Blobavatar name="alain00" animate="always" expression={happy} size={SIZE} />
     </>,
   );
   await frame();
@@ -1051,7 +1051,7 @@ async function checkGaze() {
      synthetic pointer below can be aimed relative to it. */
   host.style.cssText = "position:fixed;left:0;top:0";
   document.body.appendChild(host);
-  createRoot(host).render(<Blobavatar name="omkar" animate="always" size={SIZE} />);
+  createRoot(host).render(<Blobavatar name="alain00" animate="always" size={SIZE} />);
   await frame();
   await frame();
 
@@ -1313,7 +1313,7 @@ async function checkTargets() {
   const host = document.createElement("div");
   host.style.cssText = "position:fixed;left:0;top:0";
   document.body.appendChild(host);
-  createRoot(host).render(<Blobavatar name="omkar" animate="always" size={SIZE} />);
+  createRoot(host).render(<Blobavatar name="alain00" animate="always" size={SIZE} />);
   await frame();
   await frame();
 

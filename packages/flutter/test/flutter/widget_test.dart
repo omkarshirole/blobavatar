@@ -27,17 +27,18 @@ void main() {
       (tester) async {
     expect(binding, isNotNull);
     // Exercise the painter's shouldRepaint contract directly.
-    final BlobavatarPainter a =
-        BlobavatarPainter(name: 'alain', options: const core.BlobavatarOptions());
-    final BlobavatarPainter same =
-        BlobavatarPainter(name: 'alain', options: const core.BlobavatarOptions());
+    final BlobavatarPainter a = BlobavatarPainter(
+        name: 'alain', options: const core.BlobavatarOptions());
+    final BlobavatarPainter same = BlobavatarPainter(
+        name: 'alain', options: const core.BlobavatarOptions());
     final BlobavatarPainter otherName =
         BlobavatarPainter(name: 'bob', options: const core.BlobavatarOptions());
     final BlobavatarPainter otherHue = BlobavatarPainter(
         name: 'alain', options: const core.BlobavatarOptions(hue: 200));
     final BlobavatarPainter otherBg = BlobavatarPainter(
         name: 'alain',
-        options: const core.BlobavatarOptions(background: core.Backdrop.square));
+        options:
+            const core.BlobavatarOptions(background: core.Backdrop.square));
 
     expect(a.shouldRepaint(same), isFalse, reason: 'identical config');
     expect(a.shouldRepaint(otherName), isTrue, reason: 'name change');

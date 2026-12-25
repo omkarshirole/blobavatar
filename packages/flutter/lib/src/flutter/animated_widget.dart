@@ -141,7 +141,8 @@ class _AnimatedBlobavatarState extends State<AnimatedBlobavatar>
   @override
   void didUpdateWidget(covariant AnimatedBlobavatar oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final core.BlobavatarOptions oldBase = _withoutExpression(oldWidget.options);
+    final core.BlobavatarOptions oldBase =
+        _withoutExpression(oldWidget.options);
     final core.BlobavatarOptions newBase = _withoutExpression(widget.options);
     final bool identityChanged =
         oldWidget.name != widget.name || oldBase != newBase;
