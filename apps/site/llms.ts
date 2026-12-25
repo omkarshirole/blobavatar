@@ -15,6 +15,7 @@
 import { dirname, join } from "node:path";
 import { PAGES } from "./manifest";
 import { absolute } from "./origin";
+import { tarball } from "./src/frameworks";
 
 const REPO = "https://github.com/omkarshirole/blobavatar";
 
@@ -75,7 +76,7 @@ export async function writeLlmsTxt() {
     .replace(
       /^(# blobavatar\n\n)(.+)\n/,
       (_, heading, tagline) =>
-        `${heading}> ${tagline}\n\nInstall: \`bun add blobavatar\` (or npm/pnpm/yarn). ` +
+        `${heading}> ${tagline}\n\nInstall: \`bun add ${tarball("blobavatar")}\` (or npm/pnpm/yarn). ` +
         `Source and issues: ${REPO}. MIT.\n`,
     )
     // Relative links resolve against the repo, not against this URL. Left

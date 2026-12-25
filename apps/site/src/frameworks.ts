@@ -11,6 +11,9 @@
  * page, whose first paint the whole build is tuned around, and this module is
  * what it pulls in to know that Svelte exists.
  */
+import { VERSION } from "blobavatar";
+import { REPO } from "../origin";
+
 
 /** The published adapters. `react` first because it is the default tab. */
 export type Framework =
@@ -111,6 +114,10 @@ export const MANAGERS: readonly Manager[] = ["bun", "npm", "pnpm", "shadcn"];
 
 export const isManager = (v: string): v is Manager => MANAGERS.includes(v as Manager);
 
+/** A package as a file on this version's GitHub release: these names are not on npm. */
+export const tarball = (pkg: string) =>
+  `${REPO}/releases/download/v${VERSION}/${pkg.replace("@", "").replace("/", "-")}-${VERSION}.tgz`;
+
 /**
  * The install command.
  *
@@ -121,7 +128,7 @@ export function installFor(id: Framework, pm: Manager = "bun"): string {
   const { pkg, peers } = infoFor(id);
   if (pm === "shadcn") return SHADCN_ADD;
   const verb = pm === "npm" ? "npm i" : `${pm} add`;
-  return [verb, "blobavatar", pkg, ...(peers ?? [])].join(" ");
+  return [verb, tarball("blobavatar"), tarball(pkg), ...(peers ?? [])].join(" ");
 }
 
 /**

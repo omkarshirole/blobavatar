@@ -3,10 +3,10 @@
 Deterministic geometric blobavatars from any string. No dependencies, ~4.7 KB
 gzipped.
 
-![A field of forty-odd blobavatars, no two alike, each generated from an ordinary handle like omkar, tove or kasper](./docs/media/crowd.png)
+![A field of forty-odd blobavatars, no two alike, each generated from an ordinary handle like hana, tove or kasper](./docs/media/crowd.png)
 
 ```sh
-bun add blobavatar    # npm / pnpm / yarn all work too
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz    # npm / pnpm / yarn all work too
 ```
 
 ## Usage
@@ -19,7 +19,7 @@ renders the same blobavatar.
 ### React
 
 ```sh
-bun add blobavatar @blobavatar/react
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz
 ```
 
 ```tsx
@@ -34,7 +34,7 @@ element, so `className`, `alt` and the rest behave as you would expect.
 ### Vue
 
 ```sh
-bun add blobavatar @blobavatar/vue
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-vue-2.9.0.tgz
 ```
 
 ```html
@@ -54,7 +54,7 @@ and the rest behave as you would expect.
 ### Svelte
 
 ```sh
-bun add blobavatar @blobavatar/svelte
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-svelte-2.9.0.tgz
 ```
 
 ```svelte
@@ -75,7 +75,7 @@ execute. See [ADR-0010](./docs/adr/0010-svelte-ships-source.md).
 ### Solid and Preact
 
 ```sh
-bun add blobavatar @blobavatar/solid     # or @blobavatar/preact
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-solid-2.9.0.tgz     # or @blobavatar/preact
 ```
 
 ```tsx
@@ -91,7 +91,7 @@ so `solid-js` reactivity and Preact's runtime both behave as they should.
 ### React Native and Expo
 
 ```sh
-bun add blobavatar @blobavatar/react-native
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-native-2.9.0.tgz
 npx expo install react-native-svg          # or bun add react-native-svg
 ```
 
@@ -135,7 +135,7 @@ same call `aria-hidden` makes on the web.
 ### Flutter and Dart
 
 ```sh
-flutter pub add blobavatar
+flutter pub add 'blobavatar:{"git":{"url":"https://github.com/omkarshirole/blobavatar.git","path":"packages/flutter"}}'
 ```
 
 ```dart
@@ -312,8 +312,8 @@ above re-export them. They are deprecated and go in v3. Move whenever it suits
 you:
 
 ```sh
-bunx blobavatar-codemod .
-bun add @blobavatar/react   # and/or @blobavatar/vue
+npx https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-codemod-0.1.0.tgz .
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz   # and/or @blobavatar/vue
 ```
 
 `animate` changes the rendering mode: a static blobavatar is a single `<img>`, an
@@ -322,7 +322,8 @@ single-blobavatar case. Motion respects `prefers-reduced-motion`.
 
 ## Over HTTP
 
-No install and no build step — a URL that renders one:
+A URL that renders one, once you have [deployed the endpoint](#deploy-your-own).
+Swap `your-worker.workers.dev` for the address you get:
 
 ```html
 <img src="https://your-worker.workers.dev/avatar/omkar?size=48" width="48" height="48" alt="">
@@ -350,14 +351,17 @@ but it is itself derived from the email, so each person still gets one stable
 blobavatar of their own. It will not be the same one `/avatar/<email>` gives:
 pick one scheme per application.
 
-`gen` picks the shape vocabulary. New silhouettes cannot be added without
-reshuffling existing ones — the thresholds partition a single range — so they
-arrive as a new **generation** instead:
+`gen` picks the shape vocabulary. Silhouettes a name can draw cannot be added
+without reshuffling existing ones — the thresholds partition a single range — so
+they arrive as a new **generation** instead:
 
 | | silhouettes |
 | --- | --- |
 | `gen=1` | round, organic, boxy, nub, cloud, sun |
 | `gen=2` | …and capsule, triangle, hexagon, droplet |
+
+Heart, star, flower, diamond, bear and ghost sit outside this: no name draws
+them, you pick one with `traits.shape`, so adding them moved nobody's face.
 
 An unversioned URL follows the current package major and now renders gen 2.
 Pin `?gen=1` on existing URLs that must keep the original six shapes:
@@ -383,9 +387,7 @@ reference this section is a summary of.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/omkarshirole/blobavatar/tree/main/apps/api)
 
-`omkarshirole.github.io/blobavatar/avatar` is free to use, but it is one small Worker rather than
-something you have an agreement with, and it is rate-limited. If avatars are
-load-bearing for you, run the endpoint yourself. The button clones
+There is no hosted endpoint: the site is static, on GitHub Pages. The button clones
 [`apps/api`](./apps/api) into your GitHub or GitLab account and deploys it to
 your Cloudflare account — no configuration, no card, about a minute — and you
 get:
@@ -412,7 +414,7 @@ why every cache between you and it does the actual work.
 | `packages/blobavatar` | The library. [Docs here](./packages/blobavatar/README.md).          |
 | `packages/cli`      | The terminal surface, published as `@blobavatar/cli`.               |
 | `apps/api`          | The HTTP endpoint, deployable on its own. Serves `/avatar/<name>`. |
-| `apps/site`         | The landing page, plus `apps/api` behind omkarshirole.github.io/blobavatar.            |
+| `apps/site`         | The landing page, deployed to GitHub Pages on every push to `main`. |
 | `apps/demo`         | The tuning grid — the internal design tool, not a demo.           |
 
 ```sh
@@ -428,3 +430,12 @@ bun run media  # redraw the README images (needs Chrome + ImageMagick)
 [`CONTEXT.md`](./CONTEXT.md) is the glossary — worth two minutes before changing
 anything, since `shape` and the `name`/`seed` split mean specific and
 easily-confused things here. Architectural decisions live in [`docs/adr/`](./docs/adr/).
+
+## Credit and license
+
+blobavatar is maintained by [Omkar Shirole](https://github.com/omkarshirole). It
+is based on [blobatar](https://github.com/Alain00/blobatar) by Alain; the
+generator, the adapters and most of this documentation started there. The
+Dart/Flutter port was written by 404khai.
+
+[MIT](./LICENSE), like the original.

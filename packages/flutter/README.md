@@ -1,8 +1,9 @@
 # blobavatar for Dart and Flutter
 
-Deterministic geometric blobavatars from any string. This is the official
-Dart/Flutter port of [blobavatar](https://omkarshirole.github.io/blobavatar), maintained in the
-upstream monorepo with the same frozen generation-2 seed-to-look contract.
+Deterministic geometric blobavatars from any string. This is the
+Dart/Flutter port of [blobavatar](https://omkarshirole.github.io/blobavatar), with the same
+frozen generation-2 seed-to-look contract. It does not have the picked shapes
+(heart, star, flower, diamond, bear, ghost) or the six expressions added in 2.9.
 
 The same name and options always produce the same avatar. The port renders
 directly with Dart and Flutter Canvas primitives; it does not wrap browser SVG
@@ -11,7 +12,7 @@ markup or a web view.
 ## Install
 
 ```sh
-flutter pub add blobavatar
+flutter pub add 'blobavatar:{"git":{"url":"https://github.com/omkarshirole/blobavatar.git","path":"packages/flutter"}}'
 ```
 
 The package exposes two libraries:
@@ -231,8 +232,6 @@ BLOBAVATAR_TS_SRC=/path/to/blobavatar-v2.4.0/packages/blobavatar/src \
 
 ## License and Maintenance
 
-MIT licensed, matching the upstream project. Blobavatar was created by Alain;
-the Dart/Flutter implementation is maintained by 404khai with upstream
-approval. The `blobavatar` pub.dev name was approved in
-[Alain00/blobatar#29](https://github.com/Alain00/blobatar/issues/29). Publishing
-remains manual and is not performed by this repository's npm release workflow.
+MIT licensed, matching the upstream project. It is based on
+[blobatar](https://github.com/Alain00/blobatar) by Alain, and this Dart/Flutter
+port was written by 404khai. It is not on pub.dev under this name.

@@ -82,7 +82,7 @@
     },
     "packages/angular": {
       "name": "@blobavatar/angular",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "devDependencies": {
         "@angular/common": "^19.0.0",
         "@angular/compiler": "^19.0.0",
@@ -100,10 +100,13 @@
         "@angular/platform-browser": ">=17.3.0",
         "blobavatar": "2.x",
       },
+      "optionalPeers": [
+        "blobavatar",
+      ],
     },
     "packages/blobavatar": {
       "name": "blobavatar",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "devDependencies": {
         "@types/bun": "latest",
         "@types/react": "^19",
@@ -123,17 +126,17 @@
     },
     "packages/cli": {
       "name": "@blobavatar/cli",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "bin": {
         "blobavatar": "./dist/blobavatar.mjs",
       },
       "dependencies": {
         "@resvg/resvg-js": "^2.6.2",
-        "blobavatar": "2.8.0",
         "blobavatar-v1": "npm:blobatar@^1.0.0",
       },
       "devDependencies": {
         "@types/bun": "latest",
+        "blobavatar": "2.9.0",
       },
     },
     "packages/codemod": {
@@ -181,7 +184,7 @@
     },
     "packages/preact": {
       "name": "@blobavatar/preact",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "devDependencies": {
         "blobavatar": "workspace:*",
         "preact": "^10.0.0",
@@ -190,10 +193,13 @@
         "blobavatar": "2.x",
         "preact": ">=10",
       },
+      "optionalPeers": [
+        "blobavatar",
+      ],
     },
     "packages/react": {
       "name": "@blobavatar/react",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "devDependencies": {
         "@types/react": "^19",
         "blobavatar": "workspace:*",
@@ -203,10 +209,13 @@
         "blobavatar": "2.x",
         "react": ">=18",
       },
+      "optionalPeers": [
+        "blobavatar",
+      ],
     },
     "packages/react-native": {
       "name": "@blobavatar/react-native",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "devDependencies": {
         "@babel/core": "^7.26.0",
         "@babel/preset-react": "^7.26.0",
@@ -229,13 +238,14 @@
         "react-native-worklets": ">=0.5",
       },
       "optionalPeers": [
+        "blobavatar",
         "react-native-reanimated",
         "react-native-worklets",
       ],
     },
     "packages/solid": {
       "name": "@blobavatar/solid",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "devDependencies": {
         "@babel/core": "^7",
         "@babel/preset-typescript": "^7",
@@ -248,10 +258,13 @@
         "blobavatar": "2.x",
         "solid-js": ">=1",
       },
+      "optionalPeers": [
+        "blobavatar",
+      ],
     },
     "packages/svelte": {
       "name": "@blobavatar/svelte",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "devDependencies": {
         "blobavatar": "workspace:*",
         "svelte": "^5.0.0",
@@ -262,10 +275,13 @@
         "blobavatar": "2.x",
         "svelte": ">=5",
       },
+      "optionalPeers": [
+        "blobavatar",
+      ],
     },
     "packages/vue": {
       "name": "@blobavatar/vue",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "devDependencies": {
         "blobavatar": "workspace:*",
         "vue": "^3.5.0",
@@ -274,6 +290,9 @@
         "blobavatar": "2.x",
         "vue": ">=3",
       },
+      "optionalPeers": [
+        "blobavatar",
+      ],
     },
   },
   "packages": {

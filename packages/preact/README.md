@@ -5,7 +5,7 @@ Preact adapter for [blobavatar](https://github.com/omkarshirole/blobavatar) — 
 ## Installation
 
 ```sh
-bun add @blobavatar/preact blobavatar
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-preact-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz
 ```
 
 ## Usage

@@ -334,3 +334,23 @@ for (const page of PAGES) {
 // second copy for a crawler to find.
 for (const css of inlined) await rm(css);
 
+/*
+ * A project site lives under a path (`/blobavatar/`), while every page and
+ * asset is written as root-relative. Rewritten once here rather than through a
+ * helper at each link. Only quoted or `url(`-ed roots that name something in
+ * `dist` are touched, so a regex or a `/avatar` route in the prose is left be.
+ */
+const base = new URL(ORIGIN).pathname.replace(/\/$/, "");
+if (base) {
+  const roots = [...new Bun.Glob("*").scanSync({ cwd: OUT, onlyFiles: false })].flatMap(name =>
+    name.endsWith(".html") ? [name.slice(0, -5)] : [name],
+  );
+  const names = roots.map(name => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  const rooted = new RegExp(`(["'\`(=])/(?=(?:${names})(?:["'\`)/?#>\\s]))`, "g");
+  const home = /(href[=:]\s*["'`])\/(?=["'`?#])/g;
+  for await (const path of new Bun.Glob("**/*.{html,js,css}").scan(OUT)) {
+    const text = await Bun.file(`${OUT}/${path}`).text();
+    await Bun.write(`${OUT}/${path}`, text.replace(rooted, `$1${base}/`).replace(home, `$1${base}/`));
+  }
+  console.log(`  base path                ${base}`);
+}

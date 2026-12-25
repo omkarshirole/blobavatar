@@ -5,7 +5,7 @@ Solid adapter for [blobavatar](https://github.com/omkarshirole/blobavatar) — d
 ## Installation
 
 ```sh
-bun add @blobavatar/solid blobavatar
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-solid-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz
 ```
 
 ## Usage

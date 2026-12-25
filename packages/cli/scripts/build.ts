@@ -12,7 +12,7 @@ const result = await Bun.build({
   target: "node",
   format: "esm",
   naming: "blobavatar.mjs",
-  external: ["blobavatar", "blobavatar/*", "blobavatar-v1", "blobavatar-v1/*", "@resvg/resvg-js"],
+  external: ["blobavatar-v1", "blobavatar-v1/*", "@resvg/resvg-js"],
   banner: "#!/usr/bin/env node",
 });
 

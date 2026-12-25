@@ -7,9 +7,9 @@ for Angular 17.3 and later, SSR-safe.
 ## Installation
 
 ```sh
-npm install @blobavatar/angular blobavatar
+npm install https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-angular-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz
 # or
-bun add @blobavatar/angular blobavatar
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-angular-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz
 ```
 
 `blobavatar` is a peer dependency: the adapter carries no renderer of its own.

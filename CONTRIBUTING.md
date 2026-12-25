@@ -29,7 +29,7 @@ browser — see below.
 
 - `packages/blobavatar` — the library.
 - `packages/cli` — the terminal surface, published as `@blobavatar/cli`.
-- `packages/flutter` — the Dart/Flutter SDK, published separately to pub.dev;
+- `packages/flutter` — the Dart/Flutter SDK;
   its deterministic core is checked against a pinned generation-2 reference
   artifact and its widgets render with native Canvas paths.
 - `apps/site` — the landing page, and the deployable that puts the endpoint on
@@ -67,8 +67,7 @@ budget raised, raise it in the same commit and say in the comment what those
 bytes bought — every existing bump does.
 
 The Flutter SDK is deliberately outside the Bun task graph because it
-reimplements the generation-2 contract and publishes through pub.dev rather
-than npm. Its independent CI job runs formatting, analysis, pure Dart parity
+reimplements the generation-2 contract in Dart. Its independent CI job runs formatting, analysis, pure Dart parity
 tests, Flutter widget tests, example checks, API documentation, and a publish
 dry run on the minimum supported Flutter line and current stable Flutter 3.x.
 Run the same local checks from `packages/flutter` as documented in that
@@ -117,16 +116,13 @@ releases that don't say *that* plainly too.
 
 ## Releasing
 
-Publishing is manual and tag-driven. Bump `packages/blobavatar/package.json`,
-write the changelog entry, tag `vX.Y.Z` and push the tag — `release.yml` refuses
-to publish a tag that disagrees with `package.json`, publishes through npm's
-trusted publisher with provenance, and takes no npm token. Renaming that
-workflow file breaks the trust relationship, so don't.
+Run `bun run version-packages`, which bumps every package and the install links
+that name a version, commit, then tag `vX.Y.Z` and push the tag. `release.yml`
+refuses a tag that disagrees with any package, then attaches every packed
+package to the GitHub release. Those files are what the install commands fetch;
+nothing is published to npm.
 
-omkarshirole.github.io/blobavatar deploys separately, on push to main, and only when the site, the
-endpoint or the library changed. A Worker can be rolled back in seconds; an npm
-version cannot be unpublished after 72 hours. The asymmetry in how they ship is
-the asymmetry in how reversible they are.
+The site deploys separately, to GitHub Pages, on every push to `main`.
 
 ## Conduct
 

@@ -18,6 +18,7 @@ import { IGNORED } from "../../api/src/params";
 import { openapi } from "../../api/src/openapi";
 import { Prose, Section, Subsection, P, Code, Inline, A } from "./components/Prose";
 import { API_ORIGIN, ORIGIN } from "../origin";
+import { tarball } from "./frameworks";
 
 type Parameter = {
   name: string;
@@ -205,9 +206,14 @@ export function Docs() {
           markup; the framework packages are thin components over it and pin the
           core to an exact major, because the two are one release.
         </P>
-        <Code>{`bun add blobavatar                # the generator, ~4.7 KB gzipped
-bun add @blobavatar/react         # also /vue, /svelte, /solid, /preact, /react-native
-bunx @blobavatar/cli omkar        # write one to a file`}</Code>
+        <Code>{`# the generator, ~4.7 KB gzipped
+bun add ${tarball("blobavatar")}
+
+# a component; swap react for vue, svelte, solid, preact or react-native
+bun add ${tarball("@blobavatar/react")}
+
+# write one to a file
+npx ${tarball("@blobavatar/cli")} omkar`}</Code>
         <Code>{`import { Blobavatar } from "@blobavatar/react";
 
 <Blobavatar name={user.email} size={48} />;`}</Code>
@@ -310,7 +316,7 @@ ${ORIGIN}/sitemap.xml     every page here`}</Code>
           storage and nothing account-specific in its configuration, kept that
           way precisely so a fork deploys unchanged. Clone{" "}
           <Inline>apps/api</Inline>, deploy, and it answers on your own
-          hostname — including its own <Inline>/openapi.json</Inline>, which
+          hostname — including its own <Inline>GET /openapi.json</Inline>, which
           names your origin.
         </P>
         <P>

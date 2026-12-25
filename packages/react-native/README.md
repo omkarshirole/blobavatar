@@ -5,7 +5,7 @@ React Native and Expo adapter for [blobavatar](https://github.com/omkarshirole/b
 ## Installation
 
 ```sh
-bun add @blobavatar/react-native blobavatar
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-native-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz
 npx expo install react-native-svg     # or: bun add react-native-svg
 ```
 

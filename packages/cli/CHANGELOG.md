@@ -1,5 +1,13 @@
 # @blobatar/cli
 
+## 2.9.0
+
+### Patch Changes
+
+- Updated dependencies [65a5e02]
+- Updated dependencies [dda25c4]
+  - blobavatar@2.9.0
+
 ## 2.8.0
 
 ### Patch Changes

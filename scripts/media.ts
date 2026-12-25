@@ -545,7 +545,7 @@ const roster = () =>
        color: ${LABEL}; font-size: 13px; text-align: center; letter-spacing: 0.02em;
      }`,
     `${rosterRow("gen 1", "six silhouettes", GEN1, 128, 1)}
-     ${rosterRow("gen 2", "ten \u2014 four of them new", SHAPES.map((s) => s.label), 102, 4)}
+     ${rosterRow("gen 2", "ten \u2014 four of them new", SHAPES.slice(0, 10).map((s) => s.label), 102, 4)}
      <footer>unversioned URLs render gen 2 \u00b7 pin <b style="color:${NEW_LABEL};font-weight:400">?gen=1</b> to keep the original six</footer>`,
   );
 

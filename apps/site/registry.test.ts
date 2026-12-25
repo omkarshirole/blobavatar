@@ -10,7 +10,7 @@
  */
 import { expect, test, describe } from "bun:test";
 import { existsSync } from "node:fs";
-import { MANAGERS, SHADCN_ADD, installFor } from "./src/frameworks";
+import { MANAGERS, SHADCN_ADD, installFor, tarball } from "./src/frameworks";
 
 const registry = await Bun.file(`${import.meta.dir}/registry.json`).json();
 const readme = await Bun.file(`${import.meta.dir}/../../README.md`).text();
@@ -70,6 +70,12 @@ describe("the shadcn registry", () => {
     expect(SHADCN_ADD).toContain(`${registry.homepage}/r/`);
   });
 
+  test("every item installs the same release files the site shows", () => {
+    for (const item of registry.items) {
+      expect(item.dependencies).toEqual(expect.arrayContaining([tarball("blobavatar"), tarball("@blobavatar/react")]));
+    }
+  });
+
   test("the shadcn manager is the only one that changes what you import", () => {
     // The other three differ in the verb and nothing else. If a package manager
     // ever starts rewriting the snippet, that is a bug in `installFor`, not a
@@ -77,7 +83,7 @@ describe("the shadcn registry", () => {
     for (const pm of MANAGERS) {
       const command = installFor("react", pm);
       if (pm === "shadcn") expect(command).toBe(SHADCN_ADD);
-      else expect(command).toContain("blobavatar @blobavatar/react");
+      else expect(command).toEndWith(` ${tarball("blobavatar")} ${tarball("@blobavatar/react")}`);
     }
   });
 });

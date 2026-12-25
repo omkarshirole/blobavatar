@@ -9,7 +9,7 @@ blobavatar("omkar@example.com"); // => '<svg xmlns="..." viewBox="0 0 100 100">â
 ```
 
 ```sh
-bun add blobavatar @blobavatar/react
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-2.9.0.tgz
 ```
 
 ```tsx
@@ -34,7 +34,7 @@ compiled by its own framework rather than re-using React's, so its runtime
 behaves as that framework's users expect.
 
 ```sh
-bun add blobavatar @blobavatar/react-native
+bun add https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-2.9.0.tgz https://github.com/omkarshirole/blobavatar/releases/download/v2.9.0/blobavatar-react-native-2.9.0.tgz
 npx expo install react-native-svg          # or bun add react-native-svg
 ```
 

@@ -376,11 +376,9 @@ means a flag rename cannot have its own major and waits for the library's, and
 that a library patch republishes a CLI whose behavior nobody touched. The trade
 is deliberate: one number across everything called blobavatar is worth more to a
 reader than an accurate minor on one of them.
-It pins the major with a real dependency rather than the adapters' peer range,
-which is the one half of the enforcement above it spells differently: someone
-running `npx @blobavatar/cli` has nothing else installed, so an unmet peer is a
-broken command where for an adapter it is a warning in a project that already
-has the library.
+It bundles core rather than taking the adapters' peer range: someone running the
+CLI has nothing else installed, so an unmet peer is a broken command where for
+an adapter it is a warning in a project that already has the library.
 _Avoid_: synced, pinned. _Pinned_ is what the peer range does, which is the
 other half.
 

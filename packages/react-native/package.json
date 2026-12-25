@@ -1,6 +1,6 @@
 {
   "name": "@blobavatar/react-native",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "React Native and Expo adapter for blobavatar. Deterministic geometric avatars.",
   "type": "module",
   "files": [
@@ -44,6 +44,9 @@
   },
   "//peerDependenciesMeta": "Reanimated and worklets are optional because only `@blobavatar/react-native/animated` imports them. A consumer drawing still or morphing blobavatars installs neither, which is the whole reason the idle layer sits behind a subpath rather than at the package root. They are a pair rather than one dependency: Reanimated 4 moved worklets into their own package, and the Babel plugin that compiles them lives in the second one. The ranges are deliberately wide and are NOT what actually decides whether an install works: `react-native-worklets` ships a JavaScript half and a native half that must match exactly, and on Expo the native half is whatever the SDK compiled into the app binary. A version this manifest happily accepts still throws `Mismatch between JavaScript part and native part` at runtime. `npx expo install` is what resolves that for a consumer, and no peer range can.",
   "peerDependenciesMeta": {
+    "blobavatar": {
+      "optional": true
+    },
     "react-native-reanimated": {
       "optional": true
     },

@@ -1,6 +1,6 @@
 {
   "name": "@blobavatar/react",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "React adapter for blobavatar \u2014 deterministic geometric avatars.",
   "type": "module",
   "sideEffects": [
@@ -39,6 +39,12 @@
   "peerDependencies": {
     "blobavatar": "2.x",
     "react": ">=18"
+  },
+  "//peerDependenciesMeta": "Not optional in use: bun looks a required peer up on npm, where `blobavatar` is not published.",
+  "peerDependenciesMeta": {
+    "blobavatar": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/react": "^19",

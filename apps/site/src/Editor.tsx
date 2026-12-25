@@ -22,7 +22,7 @@ import {
 import { blobLayout, resolved } from "@/editor/resolved";
 import { snippet, type Api, type Motion } from "@/editor/snippet";
 import { Caret, FrameworkMenu } from "@/components/ui/framework-menu";
-import { installFor, isFramework, type Framework } from "@/frameworks";
+import { installFor, isFramework, tarball, type Framework } from "@/frameworks";
 import { NAMES } from "@/names";
 import { cn } from "@/lib/utils";
 import { ExportMenu } from "@/components/editor/export";
@@ -152,7 +152,7 @@ export function Editor() {
     left in place rather than removed so the column does not change height when
     you tab across it.
   */
-  const installCommand = isFramework(api) ? installFor(api) : "bun add blobavatar";
+  const installCommand = isFramework(api) ? installFor(api) : `bun add ${tarball("blobavatar")}`;
 
   return (
     <>

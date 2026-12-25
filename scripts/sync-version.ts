@@ -31,10 +31,18 @@ if (!match) {
   process.exit(1);
 }
 
-if (match[2] === version) {
-  console.log(`VERSION already ${version}`);
-  process.exit(0);
-}
-
 await Bun.write(SOURCE, source.replace(PATTERN, `$1${version}$3`));
 console.log(`VERSION ${match[2]} → ${version}`);
+
+// The install links name a release and a file in it, and both carry versions.
+const own = new Map<string, string>();
+for await (const path of new Bun.Glob("packages/*/package.json").scan()) {
+  const pkg = await Bun.file(path).json();
+  own.set(pkg.name.replace("@", "").replace("/", "-"), pkg.version);
+}
+const LINK = /releases\/download\/v[\d.]+\/([a-z-]+)-[\d.]+\.tgz/g;
+for await (const path of new Bun.Glob("{README.md,packages/*/README.md,apps/site/registry.json}").scan()) {
+  const text = await Bun.file(path).text();
+  const next = text.replace(LINK, (_, name) => `releases/download/v${version}/${name}-${own.get(name)}.tgz`);
+  if (next !== text) await Bun.write(path, next);
+}

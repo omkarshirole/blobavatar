@@ -25,7 +25,7 @@ export function About() {
           function of it.
         </P>
         <P>
-          It ships as a zero-dependency JavaScript package of about 4.4&nbsp;KB
+          It ships as a zero-dependency JavaScript package of about 4.7&nbsp;KB
           gzipped, with thin components for React, Vue, Svelte, Solid, Preact
           and React Native, a CLI, a shadcn registry item, and the HTTP endpoint
           this domain serves. Everything is MIT licensed and developed in the

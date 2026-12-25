@@ -1,6 +1,6 @@
 {
   "name": "@blobavatar/vue",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Vue 3 adapter for blobavatar — deterministic geometric avatars.",
   "type": "module",
   "sideEffects": [
@@ -39,6 +39,12 @@
   "peerDependencies": {
     "blobavatar": "2.x",
     "vue": ">=3"
+  },
+  "//peerDependenciesMeta": "Not optional in use: bun looks a required peer up on npm, where `blobavatar` is not published.",
+  "peerDependenciesMeta": {
+    "blobavatar": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "blobavatar": "workspace:*",

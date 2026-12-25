@@ -1,5 +1,8 @@
 # One Worker serves blobatar.dev
 
+> Kept from upstream, and about upstream's domain. This fork's site is static, on
+> GitHub Pages; the endpoint is deployed on its own from `apps/api`.
+
 The landing page moved from Vercel to Cloudflare Workers, and the avatar
 endpoint moved from `img.blobatar.dev/<name>.svg` to `blobatar.dev/avatar/<name>`
 on the same Worker. `apps/site` is now the single deployable for the domain.

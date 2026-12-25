@@ -223,42 +223,30 @@ describe("the adapters pin core to one major", () => {
       const manifest = require_(`${pkg}/package.json`) as {
         version: string;
         peerDependencies?: Record<string, string>;
+        peerDependenciesMeta?: Record<string, { optional?: boolean }>;
       };
       expect(manifest.peerDependencies?.blobavatar).toBe(`${major}.x`);
+      // Or bun looks for core on npm, where it is not, and the install fails.
+      expect(manifest.peerDependenciesMeta?.blobavatar?.optional).toBe(true);
       // Lockstep: the adapter's own version must be core's version.
       expect(manifest.version).toBe(core.version);
     });
   }
 
-  /*
-   * The CLI is in lockstep too, and is the one member the adapter reasoning
-   * does not cover: it has semantics of its own — flags, output, exit codes —
-   * and still publishes on core's number, because `fixed` in the changesets
-   * config names `@blobavatar/*` as a glob and the scope is the membership. A
-   * rule the glossary states and nothing enforces is the drift this file
-   * exists to refuse, so it is asserted here rather than assumed.
-   *
-   * A real dependency rather than a peer range, and exact rather than a major
-   * range — the two follow from each other. The audience runs
-   * `npx @blobavatar/cli` with nothing else installed, so an unmet peer would be
-   * a broken command, and the install resolves this range fresh every time
-   * rather than reusing a library the project already has. Under lockstep the
-   * exact version is the honest one: `@blobavatar/cli@2.4.0` is the bin that was
-   * built and smoke-tested against `blobavatar@2.4.0`, so that is the pairing it
-   * should hand a caller, rather than whatever `2.x` resolves to that day.
-   *
-   * `changeset version` writes it, which is why it is asserted rather than
-   * assumed: a regular dependency is rewritten to the exact new version on
-   * every release, where the adapters' peer ranges are held at `${major}.x` by
-   * `onlyUpdatePeerDependentsWhenOutOfRange`. Two shapes, deliberately.
+  /**
+   * The CLI is run by `npx` with nothing else installed, and core is not on npm
+   * to be fetched, so the bundle has to carry it.
    */
-  test("@blobavatar/cli depends on core's exact version and publishes it", () => {
-    const manifest = require_("@blobavatar/cli/package.json") as {
+  test("@blobavatar/cli bundles core rather than depending on it", () => {
+    const path = require_.resolve("@blobavatar/cli/package.json");
+    const manifest = JSON.parse(readFileSync(path, "utf8")) as {
       version: string;
       dependencies?: Record<string, string>;
     };
-    expect(manifest.dependencies?.blobavatar).toBe(core.version);
+    expect(manifest.dependencies?.blobavatar).toBeUndefined();
     expect(manifest.version).toBe(core.version);
+    const bin = readFileSync(path.replace("package.json", "dist/blobavatar.mjs"), "utf8");
+    expect(bin).not.toMatch(/from\s*"blobavatar[/"]/);
   });
 });
 
