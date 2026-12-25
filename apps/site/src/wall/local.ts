@@ -33,22 +33,28 @@ export function memorySource(bodies: ChunkBody[]): Source {
 const isBody = (body: any): body is ChunkBody =>
   typeof body?.key === "string" && Array.isArray(body.cells);
 
-/** The same wall, kept in `localStorage` between visits. */
-export function localSource(): Source {
+/** `crowd`, plus what this visitor placed, which alone is kept in `localStorage`. */
+export function localSource(crowd: ChunkBody[] = []): Source {
   let saved: ChunkBody[] = [];
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(SAVED) ?? "[]");
     if (Array.isArray(parsed)) saved = parsed.filter(isBody);
   } catch {
-    // No storage, or a body nothing can read: an empty wall.
+    // No storage, or a body nothing can read: just the crowd.
   }
-  const source = memorySource(saved);
+  const mine = memorySource(saved);
+  const source = memorySource(crowd);
+  for (const { key, cells } of saved) {
+    const [cx, cy] = key.split("_").map(Number) as [number, number];
+    for (const cell of cells) source.claim({ cx, cy }, cell);
+  }
   return {
     ...source,
     claim(chunk, placement) {
       source.claim(chunk, placement);
+      mine.claim(chunk, placement);
       try {
-        localStorage.setItem(SAVED, JSON.stringify([...source.wall().chunks.values()]));
+        localStorage.setItem(SAVED, JSON.stringify([...mine.wall().chunks.values()]));
       } catch {
         // Storage full or blocked: the placement still stands for this visit.
       }

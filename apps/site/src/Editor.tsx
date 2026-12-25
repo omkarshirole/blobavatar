@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Blobavatar } from "@blobavatar/react";
 import { traits as reader, type TraitOverrides } from "blobavatar";
 import { Control } from "@/components/editor/control";
+import { SiteHeader } from "@/components/SiteNav";
 import { ShapePicker, TonePicker } from "@/components/editor/pickers";
 import { Crowd } from "@/components/editor/crowd";
 import { Segmented, SegmentedItem } from "@/components/ui/segmented";
@@ -154,27 +155,10 @@ export function Editor() {
   const installCommand = isFramework(api) ? installFor(api) : "bun add blobavatar";
 
   return (
-    /*
-      A screen tall on a wide layout, and the page itself does not scroll: the
-      preview, the snippet and the panel are one working surface, and a page
-      that scrolls as a whole moves the blobavatar you are tuning off the top of
-      it. The only scroller is the panel — twenty-odd controls will not fit on a
-      laptop and are not meant to, while everything in the left column is sized
-      to what is left over. Narrow keeps the ordinary document scroll, where
-      nothing can be beside anything and a screen-tall shell would just be a
-      window inside a window.
-    */
-    <main className="mx-auto flex max-w-6xl flex-col px-6 pb-24 lg:h-svh lg:overflow-hidden lg:pb-6">
-      <header className="flex items-center justify-between gap-4 py-6">
-        <a
-          href="/"
-          className="text-muted hover:text-ink group flex items-baseline gap-2 text-sm transition-colors"
-        >
-          <span className="group-hover:-translate-x-0.5 inline-block transition-transform">←</span>
-          blobavatar
-        </a>
-        <span className="text-muted font-mono text-xs lowercase">editor</span>
-      </header>
+    <>
+    <SiteHeader />
+    <main className="mx-auto max-w-5xl px-5 pt-10 pb-24">
+      <h1 className="display mb-8 text-4xl">Editor</h1>
 
       {/*
         Three blocks, placed rather than nested, because their order is not the
@@ -192,17 +176,12 @@ export function Editor() {
       */}
       <div
         className={cn(
-          "grid gap-10 lg:min-h-0 lg:flex-1 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-x-14 lg:gap-y-8",
-          // `auto` then `1fr`, and it is load-bearing: the panel spans both rows
-          // and is a screen tall, so with default row sizing that height gets
-          // shared between them and the snippet drifts half a screen below the
-          // blobavatar it describes. Sizing the first row to the preview puts them
-          // back together and gives the slack to the row that has nothing under
-          // it.
-          "lg:grid-rows-[auto_1fr]",
+          "grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-x-12",
         )}
       >
-        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+        {/* `contents` on a phone, so the panel can sit between the preview and the code. */}
+        <div className="contents lg:sticky lg:top-20 lg:flex lg:min-w-0 lg:flex-col lg:gap-8">
+        <div className="min-w-0">
           <Preview
             name={name}
             setName={setName}
@@ -213,35 +192,13 @@ export function Editor() {
           />
         </div>
 
-        {/*
-          `order-3` rather than a different DOM order, so the wide layout — where
-          this reads directly under the blobavatar it describes — keeps focus order
-          matching what is on screen. The cost lands on narrow, where the snippet
-          is announced before the panel it is visually below. Both are one swipe
-          apart either way.
-        */}
-        {/*
-          `min-w-0`, and it is not decoration: a grid item's automatic minimum
-          size is its *content's* width, and the snippet's longest line is a
-          hundred characters of import. Without it the column refuses to be
-          narrower than that line, the page grows wider than the phone it is on,
-          and everything above scrolls sideways — with the `overflow-x-auto` on
-          the code block never getting a chance to do its job.
-        */}
-        {/*
-          `h-full` with `overflow-hidden` on a wide screen: the column takes the
-          height the row gives it rather than the height its content wants, which
-          is what puts the shrinking on the code box below instead of pushing the
-          install line off the bottom of a page that has nowhere to scroll to.
-        */}
         <div
           className={cn(
             "order-3 flex min-w-0 flex-col gap-3",
-            "lg:col-start-1 lg:row-start-2 lg:h-full lg:min-h-0 lg:overflow-hidden",
           )}
         >
-          <div className="text-muted flex items-center justify-between gap-4 text-xs lowercase">
-            <span>your config</span>
+          <div className="text-muted flex items-center justify-between gap-4 text-sm">
+            <span>Your code</span>
             {/*
               Two things on the right, and only one of them is on the strip.
               The tabs are three call sites — the axis is *how do I call this* —
@@ -296,16 +253,7 @@ export function Editor() {
             </div>
           </div>
 
-          {/*
-            The one element in this column that gives. `min-h-0` and nothing
-            else: every other item here refuses to shrink below its text, so the
-            code box is what absorbs a short viewport — scrolling its own
-            overflow instead of pushing the install line off a page that has
-            nowhere to scroll to. Deliberately not `flex-1`: it takes the height
-            its code wants and no more, or a seven-line snippet becomes a
-            half-screen of empty box on a tall display.
-          */}
-          <Snippet code={code} className="lg:min-h-0" />
+          <Snippet code={code} />
 
           <p className="text-muted text-xs leading-relaxed">
             {count === 0
@@ -331,32 +279,27 @@ export function Editor() {
           <Install command={installCommand} className="mt-2 self-start" />
         </div>
 
-        {/*
-          The page's only scroller on a wide screen, so the preview and the
-          snippet stay put while you work down the panel — the whole argument
-          for the two columns is that the thing you are tuning never moves.
-        */}
+        </div>
+
         <div
           className={cn(
-            "border-line bg-raised/60 order-2 flex min-w-0 flex-col gap-6 rounded-2xl border p-5",
-            "lg:col-start-2 lg:row-span-2 lg:row-start-1",
-            "lg:self-stretch lg:min-h-0 lg:overflow-y-auto",
+            "bg-raised order-2 flex min-w-0 flex-col gap-7 rounded-3xl p-5 sm:p-6",
           )}
         >
           <div className="flex items-center justify-between gap-4">
-            <span className="text-muted text-xs lowercase">
-              {count === 0 ? "nothing pinned" : `${count} pinned`}
+            <span className="text-muted text-sm">
+              {count === 0 ? "Nothing pinned" : `${count} pinned`}
             </span>
             <button
               type="button"
               onClick={() => setPinned({})}
               disabled={count === 0}
               className={cn(
-                "text-muted hover:text-ink hover:bg-line/50 rounded-lg px-2.5 py-1 text-xs lowercase",
+                "text-muted hover:text-ink hover:bg-line/50 rounded-full px-3 py-1.5 text-sm",
                 "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-30",
               )}
             >
-              unpin all
+              Unpin all
             </button>
           </div>
 
@@ -382,6 +325,7 @@ export function Editor() {
         </div>
       </div>
     </main>
+    </>
   );
 }
 
@@ -409,8 +353,8 @@ function Preview({
         carries the width, so the rule grows with what you type.
       */}
       <div className="flex w-full items-baseline justify-center gap-3 text-lg">
-        <label htmlFor="editor-name" className="text-muted cursor-text lowercase">
-          name
+        <label htmlFor="editor-name" className="text-muted cursor-text">
+          Name
         </label>
         <span className="border-line hover:border-muted focus-within:border-ink inline-grid border-b border-dashed pb-1 transition-colors duration-200">
           <span
@@ -491,7 +435,7 @@ function Preview({
       />
 
       <div className="flex items-center gap-3">
-        <span className="text-muted text-xs lowercase">motion</span>
+        <span className="text-muted text-sm">Motion</span>
         <Segmented
           type="single"
           value={motion === false ? "none" : motion}
@@ -542,7 +486,7 @@ function GroupBlock({
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-muted border-line border-b pb-2 text-[0.7rem] tracking-wide lowercase">
+      <h2 className="text-ink text-base font-semibold capitalize">
         {group}
       </h2>
 
@@ -562,7 +506,7 @@ function GroupBlock({
               the silhouette, and the name still chooses inside it.
             */}
             {shapes.length > 1 && (
-              <p className="text-muted/60 text-[0.7rem] leading-relaxed lowercase">
+              <p className="text-muted text-xs leading-relaxed">
                 {shapes.length} selected — each name gets one of them, so the
                 controls below cover all {shapes.length}
               </p>
@@ -579,7 +523,7 @@ function GroupBlock({
               about which controls exist.
             */}
             {Array.isArray(pinned.tone) && (
-              <p className="text-muted/60 text-[0.7rem] leading-relaxed lowercase">
+              <p className="text-muted text-xs leading-relaxed">
                 {pinned.tone.length} selected — each name gets one of them
               </p>
             )}
@@ -606,7 +550,7 @@ function GroupBlock({
         decoration sets with the same sentence.
       */}
       {conditions(missing).map(([when, axes]) => (
-        <p key={when} className="text-muted/60 text-[0.7rem] leading-relaxed lowercase">
+        <p key={when} className="text-muted text-xs leading-relaxed">
           {axes.map(a => a.label).join(", ")} — {when} only
           {/*
             A pin outlives the silhouette it was made on: switching from sun to

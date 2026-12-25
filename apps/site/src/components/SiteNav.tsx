@@ -1,3 +1,5 @@
+import { Blobavatar } from "@blobavatar/react";
+
 /**
  * The footer every page ends on.
  *
@@ -29,8 +31,30 @@ export const SITE_LINKS: [string, string][] = [
   ["/openapi.json", "OpenAPI"],
 ];
 
-const link =
-  "text-muted hover:text-ink text-sm underline underline-offset-4 transition-colors";
+const link = "text-muted hover:text-ink text-sm transition-colors";
+
+/** The bar every page starts with: translucent, so the page passes under it. */
+export function SiteHeader() {
+  return (
+    <header className="glass sticky top-0 z-40">
+      <nav aria-label="Main" className="mx-auto flex h-12 max-w-5xl items-center justify-between px-5">
+        <a href="/" className="-my-1 flex items-center gap-2 py-1 text-[0.9375rem] font-semibold tracking-[-0.01em]">
+          <Blobavatar name="omkar" alt="" className="size-6" />
+          blobavatar
+        </a>
+        <div className="flex items-center gap-4 sm:gap-7">
+          {SITE_LINKS.filter(([, label]) => HEADER.includes(label)).map(([href, label]) => (
+            <a key={href} href={href} className={`${link} ${label === "Components" ? "max-sm:hidden" : ""} py-3`}>
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+const HEADER = ["Docs", "Components", "Editor", "GitHub"];
 
 export function SiteNav({ className = "" }: { className?: string }) {
   return (

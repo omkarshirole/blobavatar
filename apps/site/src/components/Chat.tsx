@@ -58,12 +58,12 @@ export function Chat() {
     // Heading and card share one column rather than a wide heading over a
     // narrower centred card — offset left edges read as two sections that
     // happen to be adjacent.
-    <section ref={ref} className="defer-offscreen mx-auto max-w-2xl px-6 py-32">
+    <section ref={ref} className="defer-offscreen mx-auto max-w-2xl px-5 py-28">
       <div className="mb-10 max-w-lg">
-        <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.05] font-medium tracking-[-0.04em]">
+        <h2 className="display text-[clamp(1.875rem,4.5vw,3rem)]">
           Everyone gets a face
         </h2>
-        <p className="text-muted mt-4 text-balance leading-relaxed">
+        <p className="text-muted mt-3 text-lg leading-snug">
           One prop per person, and the string does the rest. The same handle
           always produces the same blobavatar, so whoever you learn in a thread is
           who you recognise in the sidebar.

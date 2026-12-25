@@ -3,13 +3,14 @@ import { Blobavatar } from "@blobavatar/react";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { WallCanvas, type At, type Inspected, type WallApi } from "@/components/WallCanvas";
 import { WallPanel, anchor } from "@/components/WallPanel";
+import { useNearViewport } from "@/lib/near-viewport";
 import { cn } from "@/lib/utils";
 import { ZOOM_STEP } from "@/wall/camera";
 import { FACE_NAMES, faceOf } from "@/wall/expressions";
 import { EMPTY_SEED } from "@/wall/copy";
 import { FIRST, type Cell } from "@/wall/geometry";
 import { createSource, findMine, submit, type Placed } from "@/wall/source";
-import { fixtureSource } from "@/wall/fixture";
+import { fixtureChunks, fixtureSource } from "@/wall/fixture";
 import { LOCAL, localSource } from "@/wall/local";
 
 /**
@@ -59,7 +60,12 @@ export function WallSection() {
     typeof location !== "undefined" && new URLSearchParams(location.search).get("wall") === "fixture";
   // Once. A source holds every chunk this browser has fetched, and rebuilding
   // it on a render would throw the wall away and fetch it again.
-  const source = useMemo(() => (fixture ? fixtureSource() : LOCAL ? localSource() : createSource()), [fixture]);
+  // The crowd is thousands of cells to work out, so it waits until the wall is close.
+  const [section, near] = useNearViewport<HTMLElement>();
+  const source = useMemo(
+    () => (!near ? null : fixture ? fixtureSource() : LOCAL ? localSource(fixtureChunks()) : createSource()),
+    [fixture, near],
+  );
   /** No server behind it, so a placement has nobody to ask. */
   const serverless = fixture || LOCAL;
 
@@ -251,12 +257,13 @@ export function WallSection() {
         past first. The heading keeps its own id; that one names the section for
         a screen reader and is not an address.
       */
+      ref={section}
       id="wall"
       aria-labelledby="wall-heading"
-      className="bg-ground relative h-dvh w-full overflow-clip"
+      className="bg-ground relative mt-28 h-dvh w-full overflow-clip"
     >
       <div ref={frameRef} className="absolute inset-0">
-        <WallCanvas
+        {source && <WallCanvas
           source={source}
           draft={draft}
           mine={mine}
@@ -268,7 +275,7 @@ export function WallSection() {
           onTrack={onTrack}
           onLoaded={setSize}
           onReady={onReady}
-        />
+        />}
       </div>
 
       {/*
@@ -292,25 +299,30 @@ export function WallSection() {
       */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 h-[26rem] w-[38rem] max-w-full"
+        className={cn("pointer-events-none absolute inset-x-0 top-0 h-80", focus?.kind === "place" && "max-md:hidden")}
         style={{
           backgroundImage:
-            "radial-gradient(120% 100% at 0% 0%, var(--color-ground) 0%, var(--color-ground) 34%, rgb(from var(--color-ground) r g b / 0) 78%)",
+            "linear-gradient(var(--color-ground) 55%, rgb(from var(--color-ground) r g b / 0))",
         }}
       />
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 p-6 sm:p-10">
+      <div className={cn(
+          "pointer-events-none absolute inset-x-0 top-12 mx-auto max-w-5xl px-5 pt-8",
+          // On a phone the picked cell sits where the heading is.
+          focus?.kind === "place" && "max-md:hidden",
+        )}>
         <h2
           id="wall-heading"
-          className="max-w-[18ch] text-[clamp(2rem,5vw,3.5rem)] leading-[0.95] font-medium tracking-[-0.05em]"
+          className="max-w-[18ch] display text-[clamp(1.875rem,4.5vw,3rem)]"
         >
           Leave your blobavatar
           <br />
           on the wall
         </h2>
-        <p className="text-muted mt-3 max-w-[34ch] text-sm">
-          Every blobavatar here is a name somebody typed, and nobody chose their colour. Click an
-          empty cell to leave one.{LOCAL && " It stays in this browser."}
+        <p className="text-muted mt-3 max-w-[36ch] text-base leading-snug">
+          {LOCAL
+            ? "A crowd of sample names, no two alike. Click an empty cell to add yours. It stays in this browser."
+            : "Every blobavatar here is a name somebody typed, and nobody chose their colour. Click an empty cell to leave one."}
         </p>
       </div>
 
@@ -332,8 +344,8 @@ export function WallSection() {
             aria-label={control.label}
             onClick={() => api.current?.zoomBy(control.factor)}
             className={cn(
-              "border-line/70 bg-ground/70 text-ink/70 size-9 rounded-full border backdrop-blur",
-              "hover:text-ink hover:border-muted text-lg leading-none transition-colors duration-150",
+              "glass text-ink/80 size-11 rounded-full",
+              "hover:text-ink text-xl leading-none transition-colors duration-150",
             )}
           >
             {control.glyph}
@@ -351,12 +363,12 @@ export function WallSection() {
           type="button"
           onClick={() => api.current?.flyTo(mine)}
           className={cn(
-            "border-line/70 bg-ground/70 text-ink/80 absolute bottom-4 left-4 rounded-full border",
-            "px-4 py-2 text-sm lowercase backdrop-blur transition-colors duration-150",
-            "hover:text-ink hover:border-muted sm:bottom-6 sm:left-6",
+            "glass text-ink/90 absolute bottom-4 left-4 rounded-full",
+            "px-5 py-3 text-sm transition-colors duration-150",
+            "hover:text-ink sm:bottom-6 sm:left-6",
           )}
         >
-          find mine
+          Find mine
         </button>
       )}
 

@@ -1,40 +1,24 @@
-import { SiteNav } from "./SiteNav";
+import { SiteFooter } from "./SiteNav";
 
 const FACTS = [
-  ["~4.7 KB", "gzipped, blob only"],
+  ["4.7 KB", "gzipped, everything it needs to draw"],
   ["0", "dependencies"],
-  ["16", "silhouettes"],
-  ["4.5:1", "contrast, every hue"],
+  ["16", "shapes, 20 expressions"],
+  ["4.5:1", "eye contrast at every hue"],
 ];
 
 export function Close() {
   return (
-    <section className="defer-offscreen mx-auto max-w-5xl px-6 py-32">
-      <div className="border-line grid gap-px border-t sm:grid-cols-4">
+    <section className="defer-offscreen mx-auto max-w-5xl px-5 pt-16 pb-12">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
         {FACTS.map(([value, label]) => (
-          <div key={label} className="py-8">
-            <div className="text-3xl tracking-tight">{value}</div>
-            <div className="text-muted mt-1 text-xs lowercase">{label}</div>
+          <div key={label}>
+            <div className="display text-4xl sm:text-5xl">{value}</div>
+            <div className="text-muted mt-2 max-w-40 text-sm leading-snug">{label}</div>
           </div>
         ))}
       </div>
-
-      {/*
-        No install command here any more — it is in the hero, under the
-        description. Repeating it would mean two copy buttons for one string,
-        and the reason it moved was that this was the only place it appeared.
-
-        The two links that used to be written out here are the first two
-        entries of `SiteNav` now. This was the only exit from the landing page,
-        which meant the documentation, the spec and `llms.txt` were reachable
-        from nowhere at all — a file a machine cannot discover is a file it
-        does not have.
-      */}
-      <SiteNav className="mt-10" />
-
-      <footer className="border-line text-muted mt-32 border-t pt-8 text-xs">
-        MIT licensed. Every blobavatar on this page was generated in your browser.
-      </footer>
+      <SiteFooter />
     </section>
   );
 }

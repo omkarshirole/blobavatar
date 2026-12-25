@@ -12,7 +12,7 @@
  * which includes screen readers and every crawler that builds one.
  */
 import type { ReactNode } from "react";
-import { SiteFooter } from "./SiteNav";
+import { SiteFooter, SiteHeader } from "./SiteNav";
 
 export function Prose({
   title,
@@ -24,23 +24,19 @@ export function Prose({
   children: ReactNode;
 }) {
   return (
-    <main className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
-      <a
-        href="/"
-        className="text-muted hover:text-ink text-sm underline underline-offset-4 transition-colors"
-      >
-        ← blobavatar
-      </a>
-
-      <h1 className="mt-10 text-[clamp(2rem,6vw,3.25rem)] leading-[1.05] font-medium tracking-[-0.04em]">
+    <>
+    <SiteHeader />
+    <main className="mx-auto max-w-2xl px-5 pt-14 pb-12 sm:pt-20">
+      <h1 className="display text-[clamp(2.25rem,6vw,3.5rem)]">
         {title}
       </h1>
-      <p className="text-muted mt-5 text-balance leading-relaxed">{lede}</p>
+      <p className="text-muted mt-5 text-xl leading-snug">{lede}</p>
 
       {children}
 
       <SiteFooter />
     </main>
+    </>
   );
 }
 
@@ -51,7 +47,7 @@ export function Section({ title, id, children }: { title: string; id: string; ch
           at a page — which is the difference between a citation and a guess. */}
       <h2
         id={id}
-        className="scroll-mt-8 text-2xl leading-tight font-medium tracking-[-0.03em]"
+        className="scroll-mt-16 text-2xl leading-tight font-semibold tracking-[-0.015em]"
       >
         {title}
       </h2>
@@ -63,7 +59,7 @@ export function Section({ title, id, children }: { title: string; id: string; ch
 export function Subsection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="mt-8">
-      <h3 className="text-ink text-base font-medium">{title}</h3>
+      <h3 className="text-ink text-base font-semibold">{title}</h3>
       <div className="mt-3 flex flex-col gap-3 leading-relaxed">{children}</div>
     </div>
   );
@@ -77,7 +73,7 @@ export function P({ children }: { children: ReactNode }) {
 /** A block of code, or a URL long enough to want the mono face. */
 export function Code({ children }: { children: ReactNode }) {
   return (
-    <pre className="border-line bg-raised text-ink overflow-x-auto rounded-lg border p-4 font-mono text-[0.8rem] leading-relaxed">
+    <pre className="bg-raised text-ink rounded-2xl p-5 font-mono whitespace-pre-wrap [overflow-wrap:anywhere] text-[0.8rem] leading-relaxed">
       {children}
     </pre>
   );

@@ -15,7 +15,7 @@ function Segmented({
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> & { type: "single" }) {
   return (
     <ToggleGroupPrimitive.Root
-      className={cn("border-line inline-flex items-center gap-px rounded-full border p-px", className)}
+      className={cn("bg-ink/8 inline-flex items-center rounded-full p-0.5", className)}
       {...props}
     />
   );
@@ -28,9 +28,9 @@ function SegmentedItem({
   return (
     <ToggleGroupPrimitive.Item
       className={cn(
-        "text-muted rounded-full px-3.5 py-1.5 text-xs tracking-wide lowercase",
+        "text-muted rounded-full px-4 py-1.5 text-sm",
         "transition-colors duration-150",
-        "hover:text-ink data-[state=on]:bg-ink data-[state=on]:text-ground",
+        "hover:text-ink data-[state=on]:bg-ink/18 data-[state=on]:text-ink",
         className,
       )}
       {...props}

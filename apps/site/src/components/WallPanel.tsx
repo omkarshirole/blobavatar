@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Blobavatar } from "@blobavatar/react";
-import { PoseTile } from "@/components/ui/pose-tile";
+import { Tile } from "@/components/ui/tile";
 import { Turnstile } from "@/components/Turnstile";
 import { cn } from "@/lib/utils";
 import { FACES, FACE_NAMES } from "@/wall/expressions";
@@ -109,8 +109,6 @@ export function WallPanel({
    * every frame, which is the one kind of work a draw loop must not do. */
   const boxRef = useRef<DOMRect | null>(null);
   const lastRef = useRef<At | null>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
-  const selectedRef = useRef<HTMLButtonElement>(null);
 
   /**
    * Wide or narrow, decided once when the panel opens.
@@ -150,18 +148,6 @@ export function WallPanel({
       port.removeEventListener("scroll", measure);
     };
   }, [wide]);
-
-  /*
-   * Keep the chosen face in the strip.
-   *
-   * Fourteen tiles, six of which fit: a pose picked with the keyboard, or one
-   * restored from a previous panel, would otherwise be selected somewhere off
-   * to the right with nothing on screen saying so. `nearest` rather than
-   * `center` so choosing a visible neighbour does not shunt the whole strip.
-   */
-  useEffect(() => {
-    selectedRef.current?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-  }, [face]);
 
   useLayoutEffect(() => {
     const node = panelRef.current;
@@ -332,9 +318,9 @@ export function WallPanel({
           // phone has a few hundred pixels of viewport left, and a panel that
           // is taller than that scrolls *the page* instead — which drags the
           // wall out from under the arrow pointing at it.
-          "max-h-[min(30rem,80svh)] overflow-y-auto overscroll-contain",
-          "md:inset-x-auto md:top-1/2 md:right-12 md:bottom-auto md:max-h-none md:w-[26rem] md:-translate-y-1/2 md:overflow-visible md:rounded-none md:p-0 lg:w-[30rem]",
-          "bg-ground/80 backdrop-blur md:bg-transparent md:backdrop-blur-none",
+          "max-h-[85svh] overflow-y-auto overscroll-contain",
+          "md:inset-x-auto md:top-1/2 md:right-12 md:bottom-auto md:max-h-none md:w-[26rem] md:-translate-y-1/2 md:rounded-3xl md:p-7",
+          "glass",
         )}
         style={keyboard ? { bottom: keyboard } : undefined}
       >
@@ -347,7 +333,7 @@ export function WallPanel({
             `src/wall/copy.ts` — this string is the input to the font's subset,
             not just copy.
           */}
-          <h2 className="text-ink font-hand text-4xl leading-[1.05] text-balance sm:text-5xl md:text-7xl">
+          <h2 className="text-ink font-hand text-4xl leading-[1.05] text-balance sm:text-5xl md:text-6xl">
             {HAND.spot}
           </h2>
 
@@ -418,41 +404,19 @@ export function WallPanel({
         <div>
           <p className="text-ink/80 mb-3 text-base">
             {SAID.feeling}
-            {/* The chosen pose named once, beside the question, rather than
-                fourteen times under the faces. */}
             <span className="text-muted pl-2 font-mono text-sm">{face}</span>
           </p>
-          {/*
-            All fourteen in a strip, as blobavatars of the name being typed rather
-            than as a list of words. This is the only place on the page that
-            shows the library's actual argument — one string, fourteen faces,
-            all of them changing together as you type — so it is the control
-            itself rather than something hidden behind a trigger.
-
-            Horizontally scrollable rather than wrapped: a strip that stays one
-            row tall keeps the panel a fixed height, and a panel that grows as
-            you scroll it would drag the arrow's origin with it.
-          */}
+          {/* Every face at once, worn by the name being typed. */}
           <div
-            ref={stripRef}
             role="group"
             aria-label="All expressions"
-            className={cn(
-              "border-line/70 flex gap-1 overflow-x-auto rounded-2xl border p-1",
-              // No scrollbar — it is chrome around fourteen faces — so the
-              // affordance has to be the fade: the strip dissolves at the edge
-              // it continues past, which is also why the mask is only on the
-              // right until it is scrolled.
-              "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-              "[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]",
-            )}
+            className="grid grid-cols-7 gap-1"
           >
             {FACE_NAMES.map(each => (
-              <PoseTile
+              <Tile
                 key={each}
-                ref={each === face ? selectedRef : undefined}
-                name={each}
-                expression={FACES[each]!}
+                label={each}
+                opts={{ expression: FACES[each]! }}
                 seed={seed}
                 selected={each === face}
                 labelled={false}
@@ -506,7 +470,7 @@ export function WallPanel({
           onClick={onPlace}
           disabled={!name.trim() || sending}
           className={cn(
-            "bg-ink text-ground self-start rounded-full px-5 py-2.5 text-base tracking-wide lowercase",
+            "bg-ink text-ground self-start rounded-full px-6 py-3 text-base font-medium",
             "grid transition-opacity duration-150",
             !name.trim() && "opacity-40",
           )}

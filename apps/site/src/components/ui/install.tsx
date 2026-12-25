@@ -32,9 +32,9 @@ export function Install({ command, className }: { command: string; className?: s
           floating in the middle of the pill. On every single-line command the
           two rules change nothing — there is no second line to align to.
         */
-        "group border-line bg-raised/60 inline-flex items-start gap-3 rounded-xl border text-left",
-        "py-2.5 pr-3 pl-4 font-mono text-sm",
-        "hover:border-muted/50 hover:bg-raised transition-colors duration-150",
+        "group bg-raised inline-flex max-w-full items-start gap-3 rounded-2xl text-left",
+        "py-3 pr-4 pl-4 font-mono text-sm [overflow-wrap:anywhere]",
+        "hover:bg-line transition-colors duration-150",
         className,
       )}
     >

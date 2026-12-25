@@ -31,6 +31,13 @@ test("unreadable storage is an empty wall, not a crash", () => {
   }
 });
 
+test("the crowd is drawn but never saved", () => {
+  const crowd = [{ key: "0_0", version: 1, cells: [{ ...mine, index: 5, seed: "sofia" }] }];
+  localSource(crowd).claim(chunk, mine);
+  expect(localSource(crowd).wall().size).toBe(2);
+  expect(store.get("wall:cells")).not.toContain("sofia");
+});
+
 test("full storage still draws the placement", () => {
   globalThis.localStorage.setItem = () => {
     throw new Error("QuotaExceededError");

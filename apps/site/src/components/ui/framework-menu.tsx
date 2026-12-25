@@ -60,8 +60,8 @@ export function FrameworkMenu({
               }}
               className={cn(
                 "flex items-center justify-between rounded-xl px-3 py-2 text-left",
-                "text-xs lowercase transition-colors duration-150",
-                "hover:bg-line/60 hover:text-ink",
+                "text-sm capitalize transition-colors duration-150",
+                "hover:bg-ink/10 hover:text-ink",
                 f.id === value ? "text-ink" : "text-muted",
               )}
             >

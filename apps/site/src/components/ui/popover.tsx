@@ -25,7 +25,7 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "bg-raised border-line text-ink z-50 rounded-2xl border p-4 shadow-2xl shadow-black/40",
+          "glass text-ink z-50 rounded-2xl p-4 shadow-2xl shadow-black/50",
           // `popover-panel` carries the open/close motion. shadcn reaches for
           // tailwindcss-animate's `animate-in` utilities here; those are a
           // dependency this page does not otherwise need, and the keyframes

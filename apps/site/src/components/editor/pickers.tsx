@@ -32,10 +32,10 @@ const AUTO = "auto";
  * One tile fixes the silhouette; several narrow it and leave the name to choose
  * among them, which is the thing a single position could not say — see
  * `TraitOverrides` in the library. So the tiles toggle rather than select, and
- * `auto` is the empty set instead of an eleventh option beside the ten.
+ * `auto` is the empty set instead of an another option beside them.
  *
- * `auto` is *not* the same as selecting all ten, which is worth knowing before
- * someone tries it: ten selected is an even spread over the roster, while
+ * `auto` is *not* the same as selecting them all, which is worth knowing before
+ * someone tries it: all selected is an even spread over the roster, while
  * `auto` is the library's own bands, and those are deliberately unequal — a
  * round blobavatar is common and a triangle is rare. Both are reasonable things
  * to want and only one of them is the default.
@@ -57,7 +57,7 @@ export function ShapePicker({
   const chosen = value === undefined ? [] : Array.isArray(value) ? value : [value];
 
   return (
-    <div className="grid grid-cols-4 gap-1" role="group" aria-label="Silhouette">
+    <div className="grid grid-cols-5 gap-1" role="group" aria-label="Silhouette">
       <Tile
         label={AUTO}
         name={name}
@@ -108,7 +108,7 @@ function Tile({
       aria-pressed={selected}
       className={cn(
         "relative flex flex-col items-center gap-1 rounded-xl py-2 transition-colors duration-150",
-        selected ? "bg-line/70" : "hover:bg-line/30",
+        selected ? "bg-ink/12" : "hover:bg-ink/6",
       )}
     >
       {/*
@@ -134,7 +134,7 @@ function Tile({
       />
       <span
         className={cn(
-          "font-mono text-[0.6rem] lowercase transition-colors",
+          "text-[0.6875rem] capitalize transition-colors",
           selected ? "text-ink" : "text-muted",
         )}
       >
@@ -194,8 +194,8 @@ function Chip({
       aria-pressed={selected}
       className={cn(
         "border-line inline-flex items-center gap-1.5 rounded-full border py-1 pr-2.5 pl-1.5",
-        "text-[0.65rem] lowercase transition-colors duration-150",
-        selected ? "text-ink bg-line/70" : "text-muted hover:text-ink hover:bg-line/30",
+        "text-xs capitalize transition-colors duration-150",
+        selected ? "text-ink bg-ink/12" : "text-muted hover:text-ink hover:bg-ink/6",
       )}
     >
       <span

@@ -2,11 +2,13 @@ import { Hero } from "@/components/Hero";
 import { WallSection } from "@/components/WallSection";
 import { Chat } from "@/components/Chat";
 import { Close } from "@/components/Close";
+import { SiteHeader } from "@/components/SiteNav";
 import { NuqsAdapter } from "nuqs/adapters/react";
 
 export function App() {
   return (
     <NuqsAdapter>
+      <SiteHeader />
       <main>
         <Hero />
         <WallSection />

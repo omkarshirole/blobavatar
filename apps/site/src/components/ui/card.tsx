@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 export function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("bg-raised/60 border-line rounded-2xl border", className)}
+      className={cn("bg-raised rounded-3xl", className)}
       {...props}
     />
   );

@@ -31,7 +31,7 @@ export const SAID = {
   feeling: "How are you feeling today?",
   /** The submit. Lowercase like every other action on the site, and phrased as
    * leaving something rather than as submitting it. */
-  leave: "leave it here",
+  leave: "Leave it here",
   leaving: "leaving it",
   /** Under the name field, when the wall has never been written to. */
   first: "nobody has ever placed one — yours goes at the origin",

@@ -19,14 +19,7 @@ import {
   type Expression,
 } from "blobavatar/expression";
 import { Segmented, SegmentedItem } from "@/components/ui/segmented";
-import {
-  Popover,
-  PopoverAnchor,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { PoseTile } from "@/components/ui/pose-tile";
-import { ChevronIcon } from "@/components/ui/chevron";
+import { Tile } from "@/components/ui/tile";
 import { Snippet } from "@/components/ui/snippet";
 import { SHAPES, type ShapeOption } from "@/shapes";
 import { Install } from "@/components/ui/install";
@@ -137,23 +130,6 @@ function useControls() {
 }
 
 /**
- * How many of the roster the panel shows without being asked.
- *
- * Four, because the tile grid is four across and a fifth tile would sit alone on
- * a second row — which reads as an accident rather than as a row. The rest live
- * behind the `+N more` row, which counts them itself so the roster can grow
- * without a number going stale here. The split is not arbitrary: these four are the original
- * roster and they span the axis the whole feature turns on (eyes up, eyes flat,
- * eyes small, and the one that spends colour). Someone who opens this panel and
- * reads no further has still seen what an expression *is*.
- *
- * The order is the roster's, not a ranking — `EXPRESSIONS` is the single list, and the
- * panel takes a prefix of it rather than keeping a second one that can drift.
- */
-const SHOWN = 4;
-const MORE = EXPRESSIONS.slice(SHOWN);
-
-/**
  * How long a reaction is held before it releases back to the picked expression.
  *
  * Measured from the click, so it *contains* the morph in rather than following
@@ -163,28 +139,6 @@ const MORE = EXPRESSIONS.slice(SHOWN);
  * never feels blocked.
  */
 const HOLD = 1500;
-
-/**
- * The `lg` breakpoint, read in JS.
- *
- * Which side the tuning panel opens on is a layout decision, and layout
- * decisions belong in CSS — but Radix positions the panel in JS against a
- * measured rect, so there is no class to hand it. Matching the same 1024px
- * the grid switches at keeps the two from disagreeing.
- */
-function useWide() {
-  const [wide, setWide] = useState(true);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const sync = () => setWide(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  return wide;
-}
 
 /**
  * The hero's generator, in whichever framework you are reading.
@@ -318,6 +272,8 @@ export function shadcnSnippet(
   ]);
 }
 
+type Tab = "shape" | "expression" | "style";
+
 export function Hero() {
   const [{ name: seed, background, hue, expression, shape }, setControls] =
     useControls();
@@ -357,15 +313,7 @@ export function Hero() {
    */
   const [burst, setBurst] = useState<Expression | null>(null);
   const release = useRef<ReturnType<typeof setTimeout>>(null);
-  const wide = useWide();
-
-  /**
-   * The nested panel is controlled rather than left to Radix, for one reason:
-   * picking an expression in it has to close it. An uncontrolled popover would stay
-   * open over the face it just changed, which is the one thing the panel is in
-   * the way of.
-   */
-  const [more, setMore] = useState(false);
+  const [tab, setTab] = useState<Tab>("shape");
 
   /**
    * A few names render as themselves instead of as a hash — see `@/eggs`.
@@ -435,10 +383,6 @@ export function Hero() {
   const { ref: face } = useGaze({ travel: 12, lookAt: "pointer" });
 
   const shown = burst ?? expression.value;
-  /** Whether the picked expression is one of the ones the row hides. */
-  const extra = MORE.some((p) => p.name === expression.name);
-  const tuned = background !== "none" || hue !== null || expression.value !== idle || shape !== null;
-
   /**
    * The burst pattern the library documents: an expression is a latched state,
    * so the consumer owns the timer that puts it back. This is that consumer.
@@ -469,728 +413,249 @@ export function Hero() {
     traits: shape ? { shape: shape.at } : undefined,
   };
 
+  const seeded = seed || " ";
+
   return (
-    /*
-      One viewport, two columns. The left column is the toy and the right one is
-      the payoff — you tune a face and read the code that produces it, without
-      the page moving. Below `lg` they stack in that same order, so the snippet
-      lands directly under the thing it describes.
-    */
-    <section className="relative mx-auto flex min-h-svh max-w-6xl flex-col justify-center gap-14 px-6 py-12 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-16">
-      {/*
-        The two places to go, then the two places to look: pages first, marks
-        after, split by a hairline.
-
-        The pages are here because they were reachable only from the footer,
-        which is four sections down. Someone who arrives, tunes a face and
-        wants the components or the editor should not have to scroll past the
-        whole argument to find out they exist.
-
-        Words for the pages and marks for the accounts, deliberately. A GitHub
-        glyph is read faster than the word and an internal page has no glyph
-        anybody knows, so spelling one and drawing the other is what makes the
-        row scan in one pass. It does make this a small navigation bar, which
-        the page did not have before and now earns: it has five pages.
-
-        Absolute to the hero rather than fixed to the viewport, which is
-        unchanged. Pinned to the window it would follow you down three more
-        sections with nothing to belong to; here it scrolls away with the hero,
-        and `right-6` matches the section's own padding so it lands on the same
-        edge as the snippet column below.
-      */}
-      <div className="absolute top-6 right-6 z-10 flex items-center gap-1 lg:top-8">
-        <HeaderLink href="/components">Components</HeaderLink>
-        <HeaderLink href="/editor">Editor</HeaderLink>
-        <span className="bg-line mx-1.5 h-4 w-px" aria-hidden="true" />
-        <SocialLink href="https://github.com/omkarshirole/blobavatar" label="blobavatar on GitHub">
-          <GitHubIcon />
-        </SocialLink>
-      </div>
-
-      <div className="flex flex-col items-center gap-10 lg:items-start">
-        <div className="w-full">
-          <h1 className="text-[clamp(3rem,10vw,7.5rem)] leading-[0.82] font-medium tracking-[-0.055em]">
-            blobavatar
-          </h1>
-
-          <p className="text-muted mt-5 max-w-md text-balance text-base leading-relaxed">
-            Deterministic geometric blobavatars from any string. No dependencies,
-            about 4.4&nbsp;KB.
+    <>
+      <section className="mx-auto max-w-5xl px-5 pt-12">
+        <div className="text-center">
+          <h1 className="display text-[clamp(2.5rem,7vw,4.5rem)]">Every name has a face.</h1>
+          <p className="text-muted mx-auto mt-3 max-w-3xl text-lg leading-snug text-balance sm:text-xl">
+            blobavatar draws a little character from any string. The same name always gets the same one.
           </p>
         </div>
 
-        {/*
-          Question and answer are one unit, so they sit closer to each other
-          than either does to the wordmark above them. Equal gaps read as three
-          unrelated blocks; this reads as a sentence with its reply.
-
-          The popover root spans both, because the panel is anchored to the
-          face rather than to the button that opens it — see the anchor below.
-        */}
-        <Popover>
-          <div className="flex w-full flex-col items-center gap-6 lg:items-start">
-            {/*
-              A sentence, not a form. The question is the label — literally, via
-              `htmlFor`, so clicking it focuses the field — and the field is a
-              dashed blank inside it, sized to whatever you have typed. That is the
-              one line of the page that has to say "this is about you", and a boxed
-              input with a placeholder says "this is about data entry".
-
-              The field is still a real `<input>`: contenteditable would have cost
-              the caret, the mobile keyboard, autofill suppression and undo, and
-              bought nothing a grid cell cannot do.
-            */}
-            <div className="flex w-full max-w-md flex-wrap items-baseline justify-center gap-x-3 gap-y-2 text-xl sm:text-2xl lg:justify-start">
-              {/*
-                An invitation, not an interrogation. "And your name is?"
-                collects a field; this proposes doing something together, and
-                names the thing you get at the end of it — which is also the
-                only place on the page that says a blobavatar is *yours*.
-              */}
-              <label htmlFor="seed" className="text-muted cursor-text tracking-tight">
-                Let’s find your blobavatar
-              </label>
-
-              {/*
-                Two elements in one grid cell: the input, and an invisible copy of
-                what it holds. The copy is what has width, so the blank grows and
-                shrinks with the name instead of reserving a fixed run of dashes.
-                `whitespace-pre` keeps a trailing space measurable — without it the
-                caret walks off the end of the underline.
-              */}
-              <span
-                className={cn(
-                  "inline-grid border-b border-dashed pb-1 transition-colors duration-200",
-                  // The dashed rule is the entire affordance now — there is no box
-                  // and no caret until you are in it — so it has to answer a
-                  // hovering pointer. Three states: at rest, under the pointer,
-                  // and focused.
-                  "border-line hover:border-muted focus-within:border-ink",
-                )}
-              >
-                <span
-                  aria-hidden="true"
-                  className="col-start-1 row-start-1 px-1 whitespace-pre invisible tracking-tight"
-                >
-                  {seed || "someone"}
-                </span>
-                <input
-                  id="seed"
-                  value={seed}
-                  // The nudge is cleared on every keystroke rather than only on
-                  // the ones that change which mark is showing: a flag left set
-                  // from a previous name lands the click reaction on the reveal
-                  // of the next one, and the two transforms fight.
-                  onChange={(e) => {
-                    setControls(
-                      { name: e.target.value },
-                      {
-                        limitUrlUpdates: e.target.value
-                          ? debounce(250)
-                          : undefined,
-                      },
-                    );
-                    setNudge(false);
-                  }}
-                  spellCheck={false}
-                  autoComplete="off"
-                  placeholder="someone"
-                  // `size={1}`, and it is load-bearing. Both elements share one
-                  // grid cell, so the column is as wide as the widest of them —
-                  // and an input's default intrinsic width is about 20 characters,
-                  // which is what would set the width instead of the name. Sized
-                  // to one character it contributes nothing and `w-full` stretches
-                  // it back over the measured copy.
-                  size={1}
-                  className={cn(
-                    "col-start-1 row-start-1 w-full min-w-0 bg-transparent px-1 text-center",
-                    "tracking-tight outline-none",
-                    "placeholder:text-muted/40",
-                  )}
-                />
-              </span>
-
-              <PopoverTrigger
-                  aria-label="Blobavatar options"
-                  className={cn(
-                    "text-muted hover:text-ink hover:bg-line/50 -mb-1 self-center rounded-lg p-1.5",
-                    "transition-colors duration-150",
-                    // Two states worth showing on a control that hides everything
-                    // behind it: open, because the panel is portalled and the
-                    // button would otherwise look untouched while it hangs off
-                    // it; and tuned, because a closed panel is the only place the
-                    // page says that this blobavatar is no longer the default one.
-                    "data-[state=open]:text-ink data-[state=open]:bg-line/50",
-                    tuned && "text-ink",
-                  )}
-                >
-                <SlidersIcon />
-              </PopoverTrigger>
-            </div>
-
-            {/*
-              Below the question, because that is the order it happens in: you are
-              asked, you answer, the face is what comes back. With the blobavatar above
-              the input the page showed you the answer before it had asked, which
-              is what made the column read as three unrelated things stacked.
-
-              `animate="always"` puts this on the inline-SVG path — roughly a dozen
-              DOM nodes instead of one <img>. That is the trade the library
-              documents, and a single hero blobavatar is exactly the case it is meant
-              for.
-
-              A real button, not a click handler on the SVG. The blobavatar keeps its
-              own `role="img"` and name — the expression is decorative and
-              deliberately invisible to assistive tech — so the button is what
-              carries the action, and its label describes what clicking *does*
-              rather than what the face is currently doing.
-
-              It is also the popover's anchor. A panel that positions itself off
-              the little icon has to open *somewhere* relative to a point inside
-              the sentence, and every direction from there crosses the blobavatar at
-              one width or another — which is fatal for a control surface whose
-              whole job is changing what the blobavatar looks like. Anchored to the
-              face instead, "beside it" and "under it" are directions that mean
-              what they say.
-            */}
-            <PopoverAnchor asChild>
-              <button
-                type="button"
-                onClick={egg ? () => setNudge(true) : react}
-                aria-label={egg ? "Nudge" : "React"}
-                className="rounded-full"
-              >
-                {/*
-                  Same slot, same size class, either way — the sentence above it
-                  and the snippet beside it must not move when a mark takes the
-                  face's place, or the egg stops being a surprise and becomes a
-                  layout shift.
-
-                  Keyed on which name matched, so typing your way from one egg to
-                  another remounts and replays the reveal — a different creature
-                  arriving, rather than the same one changing colour.
-                */}
-                {egg ? (
-                  <EggMark
-                    key={egg.id}
-                    egg={egg}
-                    title={seed.trim()}
-                    nudge={nudge}
-                    onSettled={() => setNudge(false)}
-                    className="size-[min(26vmin,13rem)]"
-                  />
-                ) : (
-                  <Blobavatar
-                    ref={face}
-                    name={seed || " "}
-                    animate="always"
-                    {...opts}
-                    title={`Blobavatar for ${seed}`}
-                    // `hero-blobavatar` is a hook for one rule in `styles.css`, which
-                    // gives this blobavatar back the pointer reaction the page turns
-                    // off everywhere else.
-                    className="hero-blobavatar size-[min(26vmin,13rem)]"
-                  />
-                )}
-              </button>
-            </PopoverAnchor>
-
-            {/*
-              Beside the face on a wide screen, where the gap between the columns
-              is empty; under it on a narrow one, where nothing is beside it and
-              the only thing worth covering is the snippet. Both are measured
-              from the blobavatar, so neither lands on top of it.
-            */}
-            <PopoverContent
-              side={wide ? "right" : "bottom"}
-              align={wide ? "start" : "center"}
-              sideOffset={wide ? 28 : 20}
-              collisionPadding={16}
-              // Seven shape tiles made this panel tall enough to outgrow a
-              // short window. Radix measures the space it actually has and
-              // publishes it as a custom property; capping to that turns an
-              // overflow into a scroll instead of a clipped hue row.
-              className="max-h-[var(--radix-popover-content-available-height)] w-80 overflow-y-auto"
+        {/* The face and its controls share one surface, so what you tune is never behind what tunes it. */}
+        <div className="bg-raised mt-9 grid overflow-hidden rounded-[2rem] md:grid-cols-[1fr_1.05fr]">
+          <div className="flex flex-col items-center justify-center gap-6 px-6 py-8 sm:py-10">
+            {/* The blobavatar keeps its own `role="img"`; the button carries the action. */}
+            <button
+              type="button"
+              onClick={egg ? () => setNudge(true) : react}
+              aria-label={egg ? "Nudge" : "React"}
+              className="rounded-full"
             >
-              <div className="flex flex-col gap-5">
-                {/*
-                  Shape next: it is the trait that decides what creature this
-                  is, and every control under it decorates that decision.
+              {egg ? (
+                <EggMark
+                  key={egg.id}
+                  egg={egg}
+                  title={seed.trim()}
+                  nudge={nudge}
+                  onSettled={() => setNudge(false)}
+                  className="size-[min(56vw,16rem)]"
+                />
+              ) : (
+                <Blobavatar
+                  ref={face}
+                  name={seeded}
+                  animate="always"
+                  {...opts}
+                  title={`Blobavatar for ${seed}`}
+                  // The hook for the one rule in `styles.css` that lets it react to a pointer.
+                  className="hero-blobavatar size-[min(56vw,16rem)]"
+                />
+              )}
+            </button>
 
-                  Same argument as the expression row for showing the thing
-                  rather than naming it — "nub" and "droplet" are words for
-                  silhouettes nobody has seen yet. Seeded with the current name,
-                  so the row is your blobavatar wearing each of them.
-                */}
-                <Field label="shape">
-                  <div className="grid grid-cols-4 gap-1" role="group" aria-label="Shape">
-                    {/*
-                      `auto` is a tile rather than a pill because it is a
-                      seventh option of the same kind — it shows the blobavatar
-                      the name produces on its own, which is exactly what
-                      picking it gives you back.
-                    */}
-                    <ShapeTile
-                      label="auto"
+            <div className="w-full max-w-64">
+              <label htmlFor="seed" className="text-muted mb-2 block text-center text-sm">
+                Type a name
+              </label>
+              <input
+                id="seed"
+                value={seed}
+                onChange={(e) => {
+                  setControls(
+                    { name: e.target.value },
+                    { limitUrlUpdates: e.target.value ? debounce(250) : undefined },
+                  );
+                  // Left set, it would land on the next mark's reveal and the two transforms fight.
+                  setNudge(false);
+                }}
+                spellCheck={false}
+                autoComplete="off"
+                placeholder="someone"
+                className={cn(
+                  "bg-ink/8 placeholder:text-muted/60 w-full rounded-xl px-4 py-2.5 text-center text-lg",
+                  "focus:bg-ink/12 transition-colors duration-150",
+                )}
+              />
+            </div>
+          </div>
+
+          <div className="bg-ink/[0.03] flex flex-col gap-4 p-4 sm:p-5">
+            <Segmented
+              type="single"
+              value={tab}
+              onValueChange={(v) => v && setTab(v as Tab)}
+              aria-label="What to change"
+              className="w-full *:flex-1"
+            >
+              <SegmentedItem value="shape">Shape</SegmentedItem>
+              <SegmentedItem value="expression">Expression</SegmentedItem>
+              <SegmentedItem value="style">Style</SegmentedItem>
+            </Segmented>
+
+            {/* Both rosters are four rows of five, and the floor keeps Style from shrinking the card. */}
+            <div className="min-h-[19.5rem]">
+              {tab === "shape" && (
+                <div className="grid grid-cols-5 gap-1" role="group" aria-label="Shape">
+                  <Tile
+                    label="auto"
+                    seed={seed}
+                    opts={{ ...opts, traits: undefined }}
+                    selected={shape === null}
+                    onClick={() => setControls({ shape: null })}
+                  />
+                  {SHAPES.map((s) => (
+                    <Tile
+                      key={s.name}
+                      label={s.name}
                       seed={seed}
-                      opts={{ ...opts, traits: undefined }}
-                      selected={shape === null}
-                      onClick={() => setControls({ shape: null })}
+                      opts={{ ...opts, traits: { shape: s.at } }}
+                      selected={shape?.name === s.name}
+                      onClick={() => setControls({ shape: s })}
                     />
-                    {SHAPES.map((s) => (
-                      <ShapeTile
-                        key={s.name}
-                        label={s.name}
-                        seed={seed}
-                        opts={{ ...opts, traits: { shape: s.at } }}
-                        selected={shape?.name === s.name}
-                        onClick={() => setControls({ shape: s })}
-                      />
-                    ))}
-                  </div>
-                </Field>
+                  ))}
+                </div>
+              )}
 
-                {/*
-                  The expression picker is the same blobavatar wearing each pose,
-                  not a select. A pose is a *look*, and the only honest label
-                  for a look is the look — "mad" on two capsule eyes means
-                  nothing until you have seen it. Seeded identically to the
-                  hero, so the row reads as one creature's range rather than
-                  four strangers.
-                */}
-                <Field label="expression">
-                  <div className="flex flex-col gap-1">
-                    <div className="grid grid-cols-4 gap-1" role="group" aria-label="Expression">
-                      {EXPRESSIONS.slice(0, SHOWN).map((p) => (
-                        <PoseTile
-                          key={p.name}
-                          name={p.name}
-                          expression={p.value}
-                          seed={seed}
-                          opts={opts}
-                          selected={expression.name === p.name}
-                          onClick={() => pick(p)}
+              {tab === "expression" && (
+                <div className="grid grid-cols-5 gap-1" role="group" aria-label="Expression">
+                  {EXPRESSIONS.map((p) => (
+                    <Tile
+                      key={p.name}
+                      label={p.name}
+                      seed={seed}
+                      opts={{ ...opts, expression: p.value }}
+                      selected={expression.name === p.name}
+                      onClick={() => pick(p)}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {tab === "style" && (
+                <div className="flex flex-col gap-7 px-1 pt-3">
+                  <Field label="Background">
+                    <Segmented
+                      type="single"
+                      value={background}
+                      onValueChange={(v) => v && setControls({ background: v as Background })}
+                      aria-label="Background"
+                      className="w-full *:flex-1"
+                    >
+                      {BACKGROUNDS.map((b) => (
+                        <SegmentedItem key={b} value={b} className="px-1 capitalize">
+                          {b}
+                        </SegmentedItem>
+                      ))}
+                    </Segmented>
+                  </Field>
+
+                  <Field label="Hue">
+                    <div className="flex flex-wrap items-center gap-3" role="group" aria-label="Hue">
+                      <button
+                        type="button"
+                        onClick={() => setControls({ hue: null })}
+                        aria-pressed={hue === null}
+                        className={cn(
+                          "rounded-full px-3.5 py-1.5 text-sm transition-colors",
+                          hue === null ? "bg-ink text-ground" : "bg-ink/8 text-muted hover:text-ink",
+                        )}
+                      >
+                        Auto
+                      </button>
+                      {HUES.map((h) => (
+                        <button
+                          key={h}
+                          type="button"
+                          onClick={() => setControls({ hue: h })}
+                          aria-label={`Hue ${h} degrees`}
+                          aria-pressed={hue === h}
+                          style={{ background: `oklch(0.72 0.15 ${h})` }}
+                          className={cn(
+                            "size-8 rounded-full",
+                            hue === h && "ring-ink ring-offset-raised ring-2 ring-offset-3",
+                          )}
                         />
                       ))}
                     </div>
-
-                    {/*
-                      A panel opened from a panel, which is a shape worth being
-                      careful with — nested layers are where dismissal usually
-                      breaks. Radix stacks them, so escape and an outside click
-                      each close the innermost one first and the options panel
-                      survives being browsed. It is deliberately *not* modal:
-                      the hero blobavatar behind both panels is the thing being
-                      tuned, and locking the page away from it while choosing a
-                      face would be the one interaction this page cannot afford.
-
-                      A row rather than a fifth tile: the grid is four across,
-                      and a lone tile on a second row reads as an accident.
-
-                      The label carries the current expression when the selection came
-                      from behind it. Otherwise picking `wink` would leave four
-                      unselected tiles and a `+6 more` that says nothing — the
-                      panel would be the only place on the page that cannot tell
-                      you what it is showing.
-                    */}
-                    <Popover open={more} onOpenChange={setMore}>
-                      <PopoverTrigger
-                        aria-label={`${MORE.length} more expressions`}
-                        className={cn(
-                          "flex items-center justify-center gap-1.5 rounded-xl py-1.5",
-                          "font-mono text-[0.65rem] lowercase transition-colors duration-150",
-                          extra
-                            ? "bg-line/70 text-ink"
-                            : "text-muted hover:bg-line/30 hover:text-ink",
-                        )}
-                      >
-                        {extra ? `${expression.name} · ${MORE.length} more` : `+${MORE.length} more`}
-                        <ChevronIcon down={!wide} />
-                      </PopoverTrigger>
-
-                      {/*
-                        Anchored to the row it opens from, and sided the same way
-                        the options panel is — beside it on a wide screen, under
-                        it on a narrow one. Radix flips either when the viewport
-                        says otherwise, which is what stops a second panel from
-                        walking off the right edge on a 1024px window.
-                      */}
-                      <PopoverContent
-                        side={wide ? "right" : "bottom"}
-                        align={wide ? "start" : "center"}
-                        sideOffset={12}
-                        collisionPadding={16}
-                        className="max-h-[var(--radix-popover-content-available-height)] w-72 overflow-y-auto"
-                      >
-                        <div
-                          className="grid grid-cols-4 gap-1"
-                          role="group"
-                          aria-label="All expressions"
-                        >
-                          {/*
-                            The whole roster, not just the ones behind the row.
-                            A picker that
-                            hides what you already chose makes you close it to
-                            find out whether you chose it.
-                          */}
-                          {EXPRESSIONS.map((p) => (
-                            <PoseTile
-                              key={p.name}
-                              name={p.name}
-                              expression={p.value}
-                              seed={seed}
-                              opts={opts}
-                              selected={expression.name === p.name}
-                              onClick={() => {
-                                pick(p);
-                                setMore(false);
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-                </Field>
-
-                <Field label="background">
-                  <Segmented
-                    type="single"
-                    value={background}
-                    onValueChange={(v) => v && setControls({ background: v as Background })}
-                    aria-label="Background"
-                  >
-                    {/*
-                      Tighter than the default: four options have to fit the
-                      panel's width on one pill, and a pill that wraps stops
-                      being one.
-                    */}
-                    <SegmentedItem value="none" className="px-3">
-                      none
-                    </SegmentedItem>
-                    <SegmentedItem value="squircle" className="px-3">
-                      squircle
-                    </SegmentedItem>
-                    <SegmentedItem value="circle" className="px-3">
-                      circle
-                    </SegmentedItem>
-                    <SegmentedItem value="square" className="px-3">
-                      square
-                    </SegmentedItem>
-                  </Segmented>
-                </Field>
-
-                <Field label="hue">
-                  <div
-                    className="flex flex-wrap items-center gap-1.5"
-                    role="group"
-                    aria-label="Hue"
-                  >
-                    <button
-                      onClick={() => setControls({ hue: null })}
-                      aria-pressed={hue === null}
-                      className={cn(
-                        "border-line rounded-full border px-2.5 py-0.5 text-[0.7rem] lowercase transition-colors",
-                        hue === null
-                          ? "bg-ink text-ground border-ink"
-                          : "text-muted hover:text-ink",
-                      )}
-                    >
-                      auto
-                    </button>
-                    {HUES.map((h) => (
-                      <button
-                        key={h}
-                        onClick={() => setControls({ hue: h })}
-                        aria-label={`Hue ${h} degrees`}
-                        aria-pressed={hue === h}
-                        style={{ background: `oklch(0.72 0.15 ${h})` }}
-                        className={cn(
-                          "size-5 rounded-full transition-transform duration-150",
-                          hue === h
-                            ? "ring-ink ring-offset-raised scale-110 ring-2 ring-offset-2"
-                            : "hover:scale-110",
-                        )}
-                      />
-                    ))}
-                  </div>
-                </Field>
-              </div>
-            </PopoverContent>
+                  </Field>
+                </div>
+              )}
+            </div>
           </div>
-        </Popover>
-      </div>
-
-      {/*
-        The snippet is the whole argument of the page: whatever you just tuned
-        is four lines you can paste. It regenerates on every control, so there
-        is never a step where you have to work out which prop you changed.
-      */}
-      <div className="flex w-full flex-col gap-6">
-        {/*
-          Directly above the snippet, because the two are one instruction in the
-          order you carry it out: install the package, then paste the code that
-          imports it. It used to sit in the closing section — past a viewport of
-          hero and two of wall — which put the page's only call to action behind
-          the entire page.
-
-          `self-start` is load-bearing on both: a flex column stretches its
-          children, and a command pill as wide as the snippet stops reading as a
-          thing you press.
-
-          The strip sits above the command rather than beside it, and lighter
-          than it: it picks which of four commands you are being shown, so it
-          has to be read first and weigh less than the thing it labels.
-        */}
-        <div className="flex flex-col gap-3">
-          <Segmented
-            type="single"
-            value={pm}
-            onValueChange={v => v && isManager(v) && setPm(v)}
-            aria-label="Install with"
-            className="self-start"
-          >
-            {MANAGERS.map(m => (
-              <SegmentedItem key={m} value={m} className="px-3">
-                {m}
-              </SegmentedItem>
-            ))}
-          </Segmented>
-
-          <Install command={installFor(fw, pm)} className="self-start" />
         </div>
+      </section>
 
-        <div className="flex flex-col gap-3">
-          <div className="text-muted flex items-baseline justify-between gap-4 text-xs lowercase">
-            <span>your config</span>
-            {/*
-              The picker sits with the filename rather than with the tuning
-              controls above, and that is the placement doing the explaining:
-              both of these describe the *file*, not the creature. The filename
-              follows the framework for the same reason — `.svelte` is how you
-              know the code below changed language.
-            */}
-            <span className="flex items-baseline gap-3">
-              {/*
-                Gone rather than disabled under shadcn. A greyed picker is a
-                control you are being refused; an absent one is an axis this
-                install does not have — which is the true statement, since the
-                item is React and the file it writes is yours.
-              */}
+      <section id="code" className="mx-auto max-w-5xl scroll-mt-12 px-5 pt-28">
+        <h2 className="display text-[clamp(1.875rem,4.5vw,3rem)]">Paste it in. That’s it.</h2>
+        <p className="text-muted mt-3 max-w-xl text-lg leading-snug text-balance">
+          The code follows whatever you picked above. No dependencies, about 4.7&nbsp;KB.
+        </p>
+
+        <div className="mt-8 grid items-start gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
+          <div className="flex flex-col items-start gap-4">
+            <Segmented
+              type="single"
+              value={pm}
+              onValueChange={v => v && isManager(v) && setPm(v)}
+              aria-label="Install with"
+            >
+              {MANAGERS.map(m => (
+                <SegmentedItem key={m} value={m}>
+                  {m}
+                </SegmentedItem>
+              ))}
+            </Segmented>
+            <Install command={installFor(fw, pm)} />
+            <p className="text-muted max-w-sm text-sm leading-relaxed">
+              Every prop is optional except the name. Drop <code className="font-mono">animate</code> and
+              the blobavatar renders as a single <code className="font-mono">&lt;img&gt;</code>.
+            </p>
+            <a href="/editor" className="text-ink text-sm underline-offset-4 hover:underline">
+              Tune every trait in the editor <span aria-hidden="true">›</span>
+            </a>
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-3">
+            <div className="text-muted flex items-center justify-between gap-4 text-sm">
+              <span className="font-mono text-xs">{shadcn ? SHADCN_FILE : infoFor(fw).file}</span>
+              {/* Gone rather than disabled under shadcn: that item is React and the file is yours. */}
               {!shadcn && (
-                <FrameworkMenu
-                  value={fw}
-                  onChange={setFw}
-                  open={picking}
-                  onOpenChange={setPicking}
-                  align="end"
-                >
+                <FrameworkMenu value={fw} onChange={setFw} open={picking} onOpenChange={setPicking} align="end">
                   <button
                     type="button"
                     onClick={() => setPicking(open => !open)}
                     aria-label={`Framework: ${fw}`}
-                    className={cn(
-                      "hover:text-ink flex items-center gap-1.5 rounded-full px-2 py-1",
-                      "hover:bg-raised/60 -mx-2 transition-colors duration-150",
-                      picking && "text-ink",
-                    )}
+                    className="bg-ink/8 text-ink hover:bg-ink/12 flex items-center gap-2 rounded-full px-3.5 py-1.5 capitalize transition-colors duration-150"
                   >
                     {fw}
                     <Caret className={cn(picking && "rotate-180")} />
                   </button>
                 </FrameworkMenu>
               )}
-              <span className="font-mono normal-case">
-                {shadcn ? SHADCN_FILE : infoFor(fw).file}
-              </span>
-            </span>
+            </div>
+            <Snippet
+              code={
+                shadcn
+                  ? shadcnSnippet(seed, background, hue, expression, shape)
+                  : snippet(fw, seed, background, hue, expression, shape)
+              }
+            />
           </div>
-          <Snippet
-            code={
-              shadcn
-                ? shadcnSnippet(seed, background, hue, expression, shape)
-                : snippet(fw, seed, background, hue, expression, shape)
-            }
-          />
-          <p className="text-muted text-xs leading-relaxed">
-            Every prop is optional except the name. Drop{" "}
-            <code className="font-mono">animate</code> and the blobavatar renders as a
-            single <code className="font-mono">&lt;img&gt;</code>.
-          </p>
-
-          {/*
-            A plain anchor to a plain second document, which is the whole reason
-            it costs nothing: no router, no prefetch, no editor code in this
-            bundle. The panel above is four axes and this page is not the place
-            for twenty, so the link is where the four run out.
-          */}
-          <a
-            href="/editor"
-            className="text-muted hover:text-ink group inline-flex w-fit items-center gap-1.5 text-xs transition-colors"
-          >
-            Tune every trait in the editor
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-              →
-            </span>
-          </a>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
-/**
- * One silhouette, rendered as itself.
- *
- * Static `<img>`s, deliberately — same trade the expression row makes: seven
- * live SVG trees inside a panel would be seven things competing with the one
- * that is supposed to be moving. The options spread in carry whatever else is
- * currently tuned, so the row restyles as you change hue or expression rather than
- * showing six blobavatars from a different configuration.
- */
-function ShapeTile({
-  label,
-  seed,
-  opts,
-  selected,
-  onClick,
-}: {
-  label: string;
-  seed: string;
-  opts: BlobavatarOptions;
-  selected: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={selected}
-      className={cn(
-        "flex flex-col items-center gap-1 rounded-xl py-2 transition-colors duration-150",
-        selected ? "bg-line/70" : "hover:bg-line/30",
-      )}
-    >
-      <Blobavatar name={seed || " "} {...opts} alt="" className="size-9" />
-      <span
-        className={cn(
-          "font-mono text-[0.65rem] lowercase transition-colors",
-          selected ? "text-ink" : "text-muted",
-        )}
-      >
-        {label}
-      </span>
-    </button>
-  );
-}
-
-/**
- * One pose, shown rather than named — the same argument `ShapeTile` makes. It
- * became a component when the roster outgrew a single row: the tile is rendered
- * from two places now, and two copies of it would be two places for the selected
- * wash to drift apart.
- *
- * Static `<img>`s, deliberately. A pose renders without `animate` — that is the
- * library's own claim — and ten live SVG trees inside a panel would be ten
- * things competing with the one that is supposed to be moving.
- */
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2">
-      <span className="text-muted text-[0.7rem] tracking-wide lowercase">{label}</span>
+    <div className="flex flex-col gap-3">
+      <span className="text-muted text-sm">{label}</span>
       {children}
     </div>
-  );
-}
-
-/**
- * Shaped like the options trigger on purpose — same padding, radius and hover
- * wash. They are the only three icon-only controls on the page, and two of them
- * sitting in the same column with different hit areas reads as an accident.
- */
-/**
- * A page in the hero's row. Same hit target and same colours as `SocialLink`,
- * with a word in place of a mark, so the two kinds of link read as one row
- * rather than as text that happens to sit beside some icons.
- */
-function HeaderLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      className={cn(
-        "text-muted hover:text-ink hover:bg-line/50 rounded-lg px-2 py-1.5 text-sm",
-        "transition-colors duration-150",
-      )}
-    >
-      {children}
-    </a>
-  );
-}
-
-function SocialLink({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
-      title={label}
-      className={cn(
-        // `-mr-1.5` on the row's last child cancels the icon padding, so the
-        // marks themselves sit flush with the section edge instead of floating
-        // 6px inside it. Harmless on the first one.
-        "text-muted hover:text-ink hover:bg-line/50 rounded-lg p-1.5 last:-mr-1.5",
-        "transition-colors duration-150",
-      )}
-    >
-      {children}
-    </a>
-  );
-}
-
-/**
- * Both marks are solid `fill`, not strokes like the rest of the page's icons —
- * these are wordmarks with fixed geometry, and redrawing them as 1.7px outlines
- * would make them not-quite-GitHub and not-quite-X.
- */
-function GitHubIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-[1.15rem]">
-      <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z" />
-    </svg>
-  );
-}
-
-function XIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-[1.05rem]">
-      <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.96 6.82H1.68l7.73-8.84L1.25 2.25h6.82l4.71 6.23 5.46-6.23Zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64Z" />
-    </svg>
-  );
-}
-
-function SlidersIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className="size-[1.15rem]"
-    >
-      <path d="M4 8h8M17 8h3M4 16h3M12 16h8" />
-      <circle cx="14.5" cy="8" r="2.2" />
-      <circle cx="9.5" cy="16" r="2.2" />
-    </svg>
   );
 }

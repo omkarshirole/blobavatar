@@ -40,7 +40,7 @@ export function Control({
       <div className="flex items-baseline justify-between gap-3">
         <span
           className={cn(
-            "text-[0.75rem] lowercase transition-colors",
+            "text-[0.8125rem] capitalize transition-colors",
             pinned ? "text-ink" : "text-muted",
           )}
         >

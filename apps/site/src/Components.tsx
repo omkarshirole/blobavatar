@@ -28,7 +28,7 @@ import { Install } from "@/components/ui/install";
 import { PasswordField } from "@/components/ui/password-field";
 import { PresenceAvatar, type PresenceState } from "@/components/ui/presence-avatar";
 import { UserTable, type User } from "@/components/ui/user-table";
-import { SiteFooter } from "@/components/SiteNav";
+import { SiteFooter, SiteHeader } from "@/components/SiteNav";
 import { useNearViewport } from "@/lib/near-viewport";
 import { cn } from "@/lib/utils";
 import { REGISTER_COMMAND, SHOWCASE, addCommand, type ShowcaseItem } from "@/showcase";
@@ -50,18 +50,13 @@ const DEMOS: Record<ShowcaseItem, () => ReactNode> = {
 
 export function Components() {
   return (
-    <main className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-      <a
-        href="/"
-        className="text-muted hover:text-ink text-sm underline underline-offset-4 transition-colors"
-      >
-        ← blobavatar
-      </a>
-
-      <h1 className="mt-10 text-[clamp(2rem,6vw,3.25rem)] leading-[1.05] font-medium tracking-[-0.04em]">
+    <>
+    <SiteHeader />
+    <main className="mx-auto max-w-5xl px-5 pt-14 pb-12 sm:pt-20">
+      <h1 className="display text-[clamp(2.25rem,6vw,3.5rem)]">
         Components
       </h1>
-      <p className="text-muted mt-5 max-w-2xl text-balance leading-relaxed">
+      <p className="text-muted mt-5 max-w-2xl text-xl leading-snug">
         Five pieces of interface built on blobavatar, each one a shadcn registry
         item. The generator stays in the packages, so the faces keep their
         guarantee; what gets copied into your project is the composition, which
@@ -80,12 +75,6 @@ export function Components() {
         </p>
       </div>
 
-      {/*
-        The sidebar is a real column at `lg` and a horizontal strip below it. It
-        is not a drawer: four links do not earn a control that has to be opened,
-        and a strip that scrolls sideways says "there is a list here" at a
-        glance where a hamburger does not.
-      */}
       <div className="mt-16 grid gap-12 lg:grid-cols-[13rem_1fr] lg:gap-16">
         <ShowcaseNav />
 
@@ -98,6 +87,7 @@ export function Components() {
 
       <SiteFooter />
     </main>
+    </>
   );
 }
 
@@ -153,15 +143,9 @@ function ShowcaseNav() {
   const active = useActiveSection(SHOWCASE.map(entry => entry.item));
 
   return (
-    <aside className="lg:sticky lg:top-16 lg:self-start">
+    <aside className="lg:sticky lg:top-20 lg:self-start">
       <nav aria-label="Components">
-        {/*
-          `-mx-6 px-6` on the strip: the scroller has to reach the edges of the
-          screen or the first and last items look clipped by a margin, while the
-          items themselves stay on the page's gutter. Neither applies once the
-          grid gives it a column of its own.
-        */}
-        <ul className="-mx-6 flex gap-1 overflow-x-auto px-6 lg:mx-0 lg:flex-col lg:px-0">
+        <ul className="-mx-3 flex flex-wrap gap-1 lg:flex-col">
           {SHOWCASE.map(entry => (
             <li key={entry.item} className="shrink-0">
               <a
@@ -220,8 +204,8 @@ function ShowcaseSection({
   const [ref, near] = useNearViewport<HTMLElement>();
 
   return (
-    <section ref={ref} id={item} className="scroll-mt-8">
-      <h2 className="text-2xl leading-tight font-medium tracking-[-0.03em]">{title}</h2>
+    <section ref={ref} id={item} className="scroll-mt-20">
+      <h2 className="text-3xl leading-tight font-semibold tracking-[-0.018em]">{title}</h2>
       <p className="text-muted mt-3 max-w-2xl text-balance leading-relaxed">{blurb}</p>
 
       <Install command={addCommand(item)} className="mt-5" />
@@ -231,7 +215,7 @@ function ShowcaseSection({
         set their own `bg-card`, and a card on a card is two panels arguing about
         which one is the surface.
       */}
-      <div className="border-line mt-6 rounded-2xl border p-6 sm:p-10">
+      <div className="border-line mt-6 rounded-3xl border p-5 sm:p-10">
         {near ? (
           <Demo />
         ) : (
