@@ -1,10 +1,10 @@
 /**
  * A table of people, each with a face.
  *
- * ## Why this one uses static blobatars
+ * ## Why this one uses static blobavatars
  *
  * A table is the case the library's default rendering mode exists for. Every
- * blobatar here is one `<img>` with a data URI, so a hundred rows cost a
+ * blobavatar here is one `<img>` with a data URI, so a hundred rows cost a
  * hundred nodes rather than the twelve-hundred an inline SVG per row would
  * come to, and none of them run an animation while you scroll past. Nothing on
  * this component takes `animate` for that reason. If you want the row you are
@@ -21,8 +21,8 @@
  */
 "use client";
 
-import { Blobatar } from "@blobatar/react";
-import type { BlobatarOptions } from "blobatar";
+import { Blobavatar } from "@blobavatar/react";
+import type { BlobavatarOptions } from "blobavatar";
 import { cn } from "@/lib/utils";
 
 export type User = {
@@ -51,7 +51,7 @@ export type UserTableProps = {
    * project that wants circles back or a narrower set of silhouettes says so
    * here rather than editing the cell.
    */
-  blobatar?: BlobatarOptions;
+  blobavatar?: BlobavatarOptions;
   className?: string;
 };
 
@@ -62,7 +62,7 @@ const cell = "px-4 py-3 align-middle";
 export function UserTable({
   users,
   caption = "Users",
-  blobatar,
+  blobavatar,
   className,
 }: UserTableProps) {
   return (
@@ -119,10 +119,10 @@ export function UserTable({
                     corners and its cells are all rounded rectangles, and a
                     circle in that grid is the only round thing on the page.
                   */}
-                  <Blobatar
+                  <Blobavatar
                     name={user.id}
                     background="squircle"
-                    {...blobatar}
+                    {...blobavatar}
                     /* Empty `alt`, deliberately. The name is in the cell right
                        beside it, and a face that announced itself would make
                        every row read its person twice. */

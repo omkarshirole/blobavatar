@@ -11,8 +11,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const bin = fileURLToPath(new URL("../dist/blobatar.mjs", import.meta.url));
-const dir = mkdtempSync(join(tmpdir(), "blobatar-cli-"));
+const bin = fileURLToPath(new URL("../dist/blobavatar.mjs", import.meta.url));
+const dir = mkdtempSync(join(tmpdir(), "blobavatar-cli-"));
 
 let failed = false;
 const check = (name, fn) => {

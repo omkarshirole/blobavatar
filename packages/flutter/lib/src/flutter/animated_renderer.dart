@@ -1,16 +1,16 @@
-/// Canvas renderer for elapsed-time blobatar frames.
+/// Canvas renderer for elapsed-time blobavatar frames.
 library;
 
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:blobatar/blobatar.dart' as core;
+import 'package:blobavatar/blobavatar.dart' as core;
 
 import '../shape.dart' show BlobPath;
 import 'path.dart';
 
 /// Everything the animated renderer needs for one paint.
-class AnimatedBlobatarFrame {
+class AnimatedBlobavatarFrame {
   /// Seeded idle and expression-loop values at the current elapsed time.
   final core.MotionFrame motion;
 
@@ -30,7 +30,7 @@ class AnimatedBlobatarFrame {
   final double amplitude;
 
   /// Creates a complete renderer frame.
-  const AnimatedBlobatarFrame({
+  const AnimatedBlobavatarFrame({
     required this.motion,
     required this.pose,
     required this.headColor,
@@ -41,14 +41,14 @@ class AnimatedBlobatarFrame {
 }
 
 /// A resolved generation-2 figure whose paths stay fixed while transforms move.
-class AnimatedBlobatarRenderer {
+class AnimatedBlobavatarRenderer {
   /// The name resolved into this renderer's cached geometry and motion seeds.
   final String name;
 
   /// The immutable non-expression options resolved with [name].
-  final core.BlobatarOptions options;
+  final core.BlobavatarOptions options;
 
-  late final core.BlobatarLayout _layout;
+  late final core.BlobavatarLayout _layout;
   late final List<core.Petal> _petals;
   late final List<BlobPath> _extra;
   late final ui.Path _body;
@@ -61,9 +61,9 @@ class AnimatedBlobatarRenderer {
   late final core.MotionSeeds motionSeeds;
 
   /// Resolves geometry, paths, colors, and motion seeds once.
-  AnimatedBlobatarRenderer({
+  AnimatedBlobavatarRenderer({
     required this.name,
-    this.options = const core.BlobatarOptions(),
+    this.options = const core.BlobavatarOptions(),
   }) {
     final core.Resolved resolved = core.resolve(name, options);
     _layout = core.style.layout(resolved.t);
@@ -89,7 +89,7 @@ class AnimatedBlobatarRenderer {
   bool get hasBackdrop => _backdrop != null;
 
   /// Paints one frame without regenerating body or eye paths.
-  void paint(ui.Canvas canvas, ui.Size size, AnimatedBlobatarFrame frame) {
+  void paint(ui.Canvas canvas, ui.Size size, AnimatedBlobavatarFrame frame) {
     final double side = size.width < size.height ? size.width : size.height;
     if (side <= 0) return;
     canvas.save();
@@ -99,7 +99,7 @@ class AnimatedBlobatarRenderer {
     canvas.restore();
   }
 
-  void _paintViewBox(ui.Canvas canvas, AnimatedBlobatarFrame frame) {
+  void _paintViewBox(ui.Canvas canvas, AnimatedBlobavatarFrame frame) {
     final ui.Path? backdrop = _backdrop;
     if (backdrop != null) {
       canvas.drawPath(backdrop, _fillPaint(_backdropColor!));
@@ -151,7 +151,7 @@ class AnimatedBlobatarRenderer {
   void _paintEye(
     ui.Canvas canvas,
     int index,
-    AnimatedBlobatarFrame frame,
+    AnimatedBlobavatarFrame frame,
   ) {
     final core.Eye eye = _layout.eyes[index];
     final core.Pose pose = frame.pose;

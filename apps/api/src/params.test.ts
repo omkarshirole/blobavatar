@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { happy } from "blobatar/expression";
+import { happy } from "blobavatar/expression";
 import { BadRequest, MAX_NAME, parseName, parseOptions } from "./params";
 
 const parsed = (qs: string) => parseOptions(new URLSearchParams(qs));
@@ -52,7 +52,7 @@ test("the roster is exactly the fourteen poses", () => {
 });
 
 test("an undocumented parameter is an error, not a silent drop", () => {
-  // The failure this exists for: a typo renders a valid blobatar wearing the
+  // The failure this exists for: a typo renders a valid blobavatar wearing the
   // wrong face, and the caller has nothing to notice.
   expect(bad(() => opts("expresion=happy"))).toContain("unknown parameter");
   bad(() => opts("utm_source=x"));

@@ -23,7 +23,7 @@ const attr = (value: string) =>
  * The card image, shared by every page.
  *
  * A screenshot of the hero rather than a generated composition, because the
- * hero already *is* the pitch — wordmark, tagline, a blobatar and the code that
+ * hero already *is* the pitch — wordmark, tagline, a blobavatar and the code that
  * produced it — and a card that redraws that into a poster would say the same
  * thing less credibly. One image for the whole site for the same reason: the
  * pages are one product.
@@ -33,7 +33,7 @@ const attr = (value: string) =>
  */
 const OG_IMAGE = "/og.png";
 const OG_IMAGE_ALT =
-  "The blobatar landing page: the wordmark, a pale blue blobatar, and the four lines of JSX that render it.";
+  "The blobavatar landing page: the wordmark, a pale blue blobavatar, and the four lines of JSX that render it.";
 
 /**
  * `@font-face`, inline, rather than in `styles.css`.
@@ -166,7 +166,6 @@ export function render(page: Page): string {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${attr(OG_IMAGE_ALT)}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:creator" content="@alain_0012" />
 
     ${FONTS}${schema(page)}
   </head>

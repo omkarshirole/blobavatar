@@ -1,4 +1,4 @@
-/** Blobatar 2's silhouette bands, shared by the landing page and editor. */
+/** Blobavatar 2's silhouette bands, shared by the landing page and editor. */
 
 export type Shape =
   | "round"

@@ -12,7 +12,7 @@
  * Holding a transform this package owns, rather than core's, is the whole of
  * what ADR-0009 bought by splitting the packages.
  *
- * Nothing of `blobatar` is inlined either, for the reason stated in the React
+ * Nothing of `blobavatar` is inlined either, for the reason stated in the React
  * adapter's build: core is a peer resolved at the consumer's install, so a
  * Preact app and a React app on one page share one renderer.
  */
@@ -34,10 +34,10 @@ const build = await Bun.build({
   minify: true,
   sourcemap: "linked",
   external: [
-    "blobatar",
-    "blobatar/gaze",
-    "blobatar/internal",
-    "blobatar/uri",
+    "blobavatar",
+    "blobavatar/gaze",
+    "blobavatar/internal",
+    "blobavatar/uri",
     "preact",
     "preact/compat",
     "preact/hooks",

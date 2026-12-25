@@ -1,5 +1,5 @@
 /**
- * `@blobatar/react-native` draws the same blobatar as `@blobatar/react`.
+ * `@blobavatar/react-native` draws the same blobavatar as `@blobavatar/react`.
  *
  * The roster in `adapters.test.ts` compares markup to markup, and this adapter
  * cannot join it. Two of that file's assumptions are false here: there is no
@@ -29,8 +29,8 @@
 import { describe, expect, test } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Blobatar as React_ } from "@blobatar/react";
-import { Blobatar as Native_ } from "@blobatar/react-native";
+import { Blobavatar as React_ } from "@blobavatar/react";
+import { Blobavatar as Native_ } from "@blobavatar/react-native";
 import { CASES } from "./cases";
 
 /** One thing drawn, with its fill resolved through any enclosing group. */
@@ -87,13 +87,13 @@ function figure(markup: string): { transform: string; prims: Prim[] } {
   return { transform, prims };
 }
 
-/** React's static blobatar lives inside the `src` of an `<img>`. */
+/** React's static blobavatar lives inside the `src` of an `<img>`. */
 const fromReact = (props: Record<string, unknown>) => {
   const markup = renderToStaticMarkup(createElement(React_ as never, props as never));
   const src = markup.match(/src="([^"]*)"/);
   if (!src) throw new Error(`no data URI in React's output: ${markup}`);
   const uri = decodeURIComponent(src[1]!.replace(/&#x27;/g, "'"));
-  // `blobatarUri` swaps every `"` for a `'` so the markup survives inside an
+  // `blobavatarUri` swaps every `"` for a `'` so the markup survives inside an
   // attribute, and percent-encodes the handful of characters that would not.
   return figure(uri.replace(/^data:image\/svg\+xml,/, "").replace(/'/g, '"'));
 };
@@ -117,7 +117,7 @@ test("the parser refuses markup it does not fully understand", () => {
  * agree perfectly, which is how an empty Preact adapter once passed a clean
  * typecheck and a green suite. So this runs before any comparison.
  */
-test("@blobatar/react-native renders a blobatar at all", () => {
+test("@blobavatar/react-native renders a blobavatar at all", () => {
   const { prims } = fromNative({ name: "alain", size: 40 });
   expect(prims.length).toBeGreaterThan(2);
   expect(prims.every(p => p.tag === "path" || p.tag === "circle")).toBe(true);
@@ -135,7 +135,7 @@ test("it draws onto react-native-svg elements, not into a string", () => {
   expect(markup).not.toContain("xml=");
 });
 
-describe("it draws what @blobatar/react draws", () => {
+describe("it draws what @blobavatar/react draws", () => {
   for (const [what, props] of CASES) {
     test(what, () => {
       expect(fromNative(sized(props))).toEqual(fromReact(sized(props)));
@@ -146,9 +146,9 @@ describe("it draws what @blobatar/react draws", () => {
   // values and the shared table is plain data. It belongs here regardless:
   // `expression` is the one part of the motion story that does survive to this
   // platform, and the pose's body `transform` is the thing most likely to be
-  // dropped silently, and a posed blobatar would simply render in the wrong place.
+  // dropped silently, and a posed blobavatar would simply render in the wrong place.
   test("a pose, transform included", async () => {
-    const { happy, mad } = await import("blobatar/expression");
+    const { happy, mad } = await import("blobavatar/expression");
     for (const expression of [happy, mad]) {
       const props = { name: "alain", size: 40, expression };
       expect(fromNative(props)).toEqual(fromReact(props));

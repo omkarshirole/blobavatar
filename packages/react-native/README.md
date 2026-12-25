@@ -1,27 +1,27 @@
-# @blobatar/react-native
+# @blobavatar/react-native
 
-React Native and Expo adapter for [blobatar](https://github.com/Alain00/blobatar). Deterministic geometric avatars.
+React Native and Expo adapter for [blobavatar](https://github.com/omkarshirole/blobavatar). Deterministic geometric avatars.
 
 ## Installation
 
 ```sh
-bun add @blobatar/react-native blobatar
+bun add @blobavatar/react-native blobavatar
 npx expo install react-native-svg     # or: bun add react-native-svg
 ```
 
 `react-native-svg` is a peer dependency and is what actually draws. Every
-blobatar is `<Path>` and `<Circle>` elements, no gradients, filters or masks.
+blobavatar is `<Path>` and `<Circle>` elements, no gradients, filters or masks.
 
 Expo needs nothing else. An Expo app is a React Native app and `react-native-svg`
-is the same library in both, so there is no `@blobatar/expo` package.
+is the same library in both, so there is no `@blobavatar/expo` package.
 
 ## Usage
 
 ```tsx
-import { Blobatar } from "@blobatar/react-native";
+import { Blobavatar } from "@blobavatar/react-native";
 
 function Avatar() {
-  return <Blobatar name="username" size={48} />;
+  return <Blobavatar name="username" size={48} />;
 }
 ```
 
@@ -29,7 +29,7 @@ function Avatar() {
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `name` | `string` | **Required.** Who the blobatar is for. |
+| `name` | `string` | **Required.** Who the blobavatar is for. |
 | `size` | `number` | **Required here.** Width and height in points. |
 | `background` | `string \| false` | Background style. |
 | `palette` | `Palette` | Color overrides. |
@@ -39,7 +39,7 @@ function Avatar() {
 | `contrast` | `boolean` | Enforce the contrast guarantee. |
 | `title` | `string` | Accessible label. |
 | `expression` | `Expression` | Pose to render. |
-| `animate` | `boolean` | **`AnimatedBlobatar` only**, from `@blobatar/react-native/animated`. Run the idle layer. Defaults to false. |
+| `animate` | `boolean` | **`AnimatedBlobavatar` only**, from `@blobavatar/react-native/animated`. Run the idle layer. Defaults to false. |
 | `traits` | `TraitOverrides` | Override specific traits. |
 
 Anything else lands on the underlying `<Svg>`, and wins over what the props
@@ -51,19 +51,19 @@ Both are the platform rather than the package.
 
 **`size` is required.** On the web, omitting it lets CSS size the element and
 the viewBox scales to whatever the page decides. React Native has no such
-fallback, so an unsized blobatar is a blank square. Defaulting it here was the
+fallback, so an unsized blobavatar is a blank square. Defaulting it here was the
 alternative, and an adapter that invents a default is an adapter that changes
 the picture. The core is the only place a default is written down.
 
-**Motion is three components, not a prop.** `Blobatar` is still, and stays the
-cheapest thing this package can draw. `MorphingBlobatar` animates the change
-between expressions. `AnimatedBlobatar` adds the idle layer on top. Each tier
+**Motion is three components, not a prop.** `Blobavatar` is still, and stays the
+cheapest thing this package can draw. `MorphingBlobavatar` animates the change
+between expressions. `AnimatedBlobavatar` adds the idle layer on top. Each tier
 is a separate export so a bundler drops the ones an app never names, and the
 size gate holds all three apart.
 
 `animate` therefore means something narrower here than on the web, where it
 selects between `"hover"` and `"always"`. There is no hover on a touch screen,
-so it is a boolean on `AnimatedBlobatar` and nothing else takes it. Passing it
+so it is a boolean on `AnimatedBlobavatar` and nothing else takes it. Passing it
 to the other two is a compile error naming this package, which is the cheapest
 place to learn the difference.
 
@@ -72,21 +72,21 @@ it survives here for the same reason it survives in the string API. Setting a
 new one cuts to it.
 
 ```tsx
-import { happy } from "blobatar/expression";
+import { happy } from "blobavatar/expression";
 
-<Blobatar name="username" size={48} expression={happy} />;
+<Blobavatar name="username" size={48} expression={happy} />;
 ```
 
 ## Morphing between expressions
 
 To animate the change from one expression to the next instead of cutting to it,
-use `MorphingBlobatar`. It takes exactly the same props.
+use `MorphingBlobavatar`. It takes exactly the same props.
 
 ```tsx
-import { MorphingBlobatar } from "@blobatar/react-native";
-import { happy, sad } from "blobatar/expression";
+import { MorphingBlobavatar } from "@blobavatar/react-native";
+import { happy, sad } from "blobavatar/expression";
 
-<MorphingBlobatar name="username" size={48} expression={busy ? sad : happy} />;
+<MorphingBlobavatar name="username" size={48} expression={busy ? sad : happy} />;
 ```
 
 It is 300ms adopting an expression and 400ms returning to idle, on the same
@@ -107,18 +107,18 @@ on a touch screen.
 
 ## The idle layer
 
-`AnimatedBlobatar` adds the ambient motion on top of the morph: breathe, bob,
+`AnimatedBlobavatar` adds the ambient motion on top of the morph: breathe, bob,
 blink, the glance, and the two loops that belong to an expression rather than to
 the ambient layer, `thinking`'s seesaw and `mad`'s tremor.
 
 ```tsx
-import { AnimatedBlobatar } from "@blobatar/react-native/animated";
+import { AnimatedBlobavatar } from "@blobavatar/react-native/animated";
 
 // a profile header, one large avatar
-<AnimatedBlobatar name="ada" size={120} animate />
+<AnimatedBlobavatar name="ada" size={120} animate />
 
 // a grid: only what the list says is on screen
-<AnimatedBlobatar name={u.id} size={44} animate={visible.has(u.id)} />
+<AnimatedBlobavatar name={u.id} size={44} animate={visible.has(u.id)} />
 ```
 
 **`animate` is yours to drive, and that is the platform's doing.** On the web
@@ -129,15 +129,15 @@ fine))`. So the only mode this platform has is the always-on one, and *when*
 becomes a question your app can answer and a component drawn into a scroll view
 cannot: screen focus, list viewability, a user setting.
 
-It defaults to false, so an `AnimatedBlobatar` nobody has told to animate is a
-still blobatar, exactly. Turning it on or off ramps over 400ms rather than
+It defaults to false, so an `AnimatedBlobavatar` nobody has told to animate is a
+still blobavatar, exactly. Turning it on or off ramps over 400ms rather than
 switching, which is the stylesheet's own transition.
 
 **It runs on the UI thread.** The loops are Reanimated worklets, so a sidebar
-full of agents all animating at once does not put a React render per blobatar
+full of agents all animating at once does not put a React render per blobavatar
 per frame on the JS thread. That is the case this is built for.
 
-It is a separate entry point, `@blobatar/react-native/animated`, and that is
+It is a separate entry point, `@blobavatar/react-native/animated`, and that is
 what keeps the dependency optional:
 
 ```sh
@@ -151,25 +151,25 @@ resolves happily still throws `Mismatch between JavaScript part and native part`
 on the first render. Reanimated is a native module either way, so this needs a
 development build; Expo Go will not run it.
 
-Only this subpath needs them. `Blobatar` and `MorphingBlobatar` come from the
+Only this subpath needs them. `Blobavatar` and `MorphingBlobavatar` come from the
 package root and link neither, so an app drawing still avatars in a list
 installs no native animation library at all.
 
 The cost is real and worth stating: the loops now exist twice, once in
-`blobatar/idle` and once as worklets in the adapter, because a worklet cannot
+`blobavatar/idle` and once as worklets in the adapter, because a worklet cannot
 call an imported function. `packages/harness` runs both over a wide sweep and
 asserts they agree exactly, so a transcription error is a failing test rather
 than something you notice on a device. The pose composition is deliberately
 *not* duplicated: it stays in core and runs in JavaScript, since a morph is a
 one-shot 300ms transition rather than a loop.
 
-The seeded timings are the same ones the stylesheet reads, so a blobatar
+The seeded timings are the same ones the stylesheet reads, so a blobavatar
 breathes on the same offset on both platforms, and a grid of them is a crowd
 rather than a heartbeat.
 
 ### Reduced motion
 
-Pass `animate={!reduceMotion}`, or render `Blobatar` instead. This package
+Pass `animate={!reduceMotion}`, or render `Blobavatar` instead. This package
 imports no React Native module at all, so it cannot read the setting itself,
 and your app already can:
 
@@ -178,10 +178,10 @@ import { AccessibilityInfo } from "react-native";
 
 const reduce = AccessibilityInfo.useReduceMotionEnabled();
 
-<AnimatedBlobatar name="username" size={48} expression={mood} animate={!reduce} />;
+<AnimatedBlobavatar name="username" size={48} expression={mood} animate={!reduce} />;
 
 // or, to drop the morph as well
-const C = reduce ? Blobatar : MorphingBlobatar;
+const C = reduce ? Blobavatar : MorphingBlobavatar;
 <C name="username" size={48} expression={mood} />;
 ```
 

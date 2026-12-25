@@ -2,9 +2,9 @@
  * What the layout actually did with what you asked for.
  *
  * The one non-obvious thing on this page. `layout` runs in full over a
- * configured blobatar — every containment guarantee still applies — so asking
+ * configured blobavatar — every containment guarantee still applies — so asking
  * for the largest eyes *and* the widest gap makes `fit` scale the whole eye
- * cluster down to keep it inside the body. The blobatar stays correct and the
+ * cluster down to keep it inside the body. The blobavatar stays correct and the
  * two sliders stop moving near their tops, which reads as a broken control
  * rather than as a limit.
  *
@@ -16,7 +16,7 @@
  * relative to them and frozen within the package major, so a package test pins
  * this readback against the actual layout.
  */
-import { _layout, type TraitOverrides, type Traits } from "blobatar";
+import { _layout, type TraitOverrides, type Traits } from "blobavatar";
 
 /**
  * `_layout` returns a union across variants and `shape` discriminates it.
@@ -60,7 +60,7 @@ export function resolved(l: BlobLayout, t: Traits): Record<string, number> {
   const gap = (l.eyes[1]!.cx - l.eyes[0]!.cx) / 2;
   // `gap = fit * (wide + 0.03rx + clearance)`, and `wide * fit` is the eye
   // half-width that actually got drawn — so what is left is the clearance the
-  // blobatar ended up with, in the same units the slider states.
+  // blobavatar ended up with, in the same units the slider states.
   const clearance = gap - er * Math.max(1, scale) - rx * 0.03;
 
   return {

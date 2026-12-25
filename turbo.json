@@ -3,7 +3,7 @@
 
   // Turborepo is here for the task graph, not for speed. The library is about
   // to become several packages that build in a real order — an adapter
-  // externalizes `blobatar` rather than inlining it, so its build genuinely
+  // externalizes `blobavatar` rather than inlining it, so its build genuinely
   // waits on core's — and `^build` is the line that states that once instead of
   // in every root script. The caching is a side effect worth having, not the
   // reason.

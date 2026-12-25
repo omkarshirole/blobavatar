@@ -1,21 +1,21 @@
-# @blobatar/svelte
+# @blobavatar/svelte
 
-Svelte adapter for [blobatar](https://github.com/Alain00/blobatar) — deterministic geometric avatars.
+Svelte adapter for [blobavatar](https://github.com/omkarshirole/blobavatar) — deterministic geometric avatars.
 
 ## Installation
 
 ```sh
-bun add @blobatar/svelte blobatar
+bun add @blobavatar/svelte blobavatar
 ```
 
 ## Usage
 
 ```svelte
 <script>
-  import { Blobatar } from "@blobatar/svelte";
+  import { Blobavatar } from "@blobavatar/svelte";
 </script>
 
-<Blobatar name="username" />
+<Blobavatar name="username" />
 ```
 
 ## Following the pointer
@@ -26,28 +26,28 @@ bundle unless you import it:
 
 ```svelte
 <script>
-  import { Blobatar } from "@blobatar/svelte";
-  import { gaze } from "@blobatar/svelte/gaze";
-  import "blobatar/motion.css";
-  import "blobatar/gaze.css"; // required — the eyes hold still without it
+  import { Blobavatar } from "@blobavatar/svelte";
+  import { gaze } from "@blobavatar/svelte/gaze";
+  import "blobavatar/motion.css";
+  import "blobavatar/gaze.css"; // required — the eyes hold still without it
 
   const eyes = gaze({ travel: 3, target: "pointer" });
 </script>
 
-<Blobatar {@attach eyes} name="alain@example.com" animate="always" size={200} />
+<Blobavatar {@attach eyes} name="omkar@example.com" animate="always" size={200} />
 ```
 
 An attachment rather than an action, and it needs Svelte 5.29 or newer: an
 action can only be written on the element it applies to, and the element here
-belongs to `<Blobatar>`. Attachments cross that boundary, which is what makes
+belongs to `<Blobavatar>`. Attachments cross that boundary, which is what makes
 this a two-line integration instead of a reason to stop using the component.
 
-`travel` is the excursion, and it is what opts a blobatar into the layer:
+`travel` is the excursion, and it is what opts a blobavatar into the layer:
 `--mo-track-travel` starts at `0px`, so a page with the stylesheet loaded and
 the excursion set nowhere has a driver running and no eyes moving. It is in
-viewBox units — the blobatar is 100 across, so `3` is 3% of the face — and
+viewBox units — the blobavatar is 100 across, so `3` is 3% of the face — and
 about 1.5 to 4 reads well. Leave it out and the stylesheet owns it instead,
-which is the better route for a whole field of blobatars, since the property
+which is the better route for a whole field of blobavatars, since the property
 inherits, or for anything responsive:
 
 ```css
@@ -60,7 +60,7 @@ for a Svelte-specific reason: Svelte rewrites the `<svg>`'s whole `style`
 attribute whenever a prop changes, so a property written there would vanish the
 first time the `name` did.
 
-Everything in the options is read once, when the blobatar mounts. Aiming that
+Everything in the options is read once, when the blobavatar mounts. Aiming that
 changes is `lookAt`, in an effect of your own:
 
 ```svelte
@@ -72,7 +72,7 @@ Both take the same things: a point in client coordinates, an element
 (`eyes.lookAt(button)`), `"pointer"` for the cursor, `"rest"` to park the eyes
 in the middle without resuming the idle glance, or `null` for nothing, which
 hands it back. The last thing asked for wins, whichever asked, and aiming
-before the blobatar has mounted is remembered rather than dropped — so a caret
+before the blobavatar has mounted is remembered rather than dropped — so a caret
 can be driven straight through `lookAt` with no re-render per keystroke.
 
 Hold the result in a `const`. Calling `gaze()` inline in the template rebuilds
@@ -94,7 +94,7 @@ Svelte 5 is required: the component is written with runes.
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `name` | `string` | **Required.** Who the blobatar is for. |
+| `name` | `string` | **Required.** Who the blobavatar is for. |
 | `size` | `number` | Width and height in pixels. |
 | `animate` | `"always" \| "hover"` | Enable animation. |
 | `background` | `string \| false` | Background style. |

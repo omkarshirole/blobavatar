@@ -1,24 +1,24 @@
 /**
  * Bundle size gate for what the packages *ship*.
  *
- * `packages/blobatar/scripts/size.ts` is the other half of this and measures
+ * `packages/blobavatar/scripts/size.ts` is the other half of this and measures
  * something different on purpose: its synthetic consumers import `../../src/*`,
  * so it measures what the source tree-shakes to. That is the right instrument
  * for "did a palette tweak double the colour code", and the wrong one for "does
- * `bun add @blobatar/react` cost what we think", because nothing in it ever
+ * `bun add @blobavatar/react` cost what we think", because nothing in it ever
  * touches a `dist` or resolves an `exports` map.
  *
  * This file is the second instrument. It lives here rather than in core for the
- * reason `packages/harness` exists at all: measuring `@blobatar/react` means
- * depending on `@blobatar/react`, and core cannot — the adapter peer-depends on
+ * reason `packages/harness` exists at all: measuring `@blobavatar/react` means
+ * depending on `@blobavatar/react`, and core cannot — the adapter peer-depends on
  * core, so a devDependency the other way makes turbo's `^build` graph cyclic.
  * Harness already declares every adapter and is never published.
  *
  * ## Why the consumer tree is built by hand
  *
- * A fixture written inside the workspace and importing `@blobatar/react` does
+ * A fixture written inside the workspace and importing `@blobavatar/react` does
  * not measure `dist`. It measures core's *source*, silently:
- * `packages/react/tsconfig.json` aliases `blobatar/*` back to `../blobatar/src`
+ * `packages/react/tsconfig.json` aliases `blobavatar/*` back to `../blobavatar/src`
  * so a curve edit shows up without a build, and Bun applies the tsconfig
  * nearest the *importing* file — which, for `packages/react/dist/index.js`, is
  * that one. The alias is correct and must stay; it just cannot be in scope
@@ -27,7 +27,7 @@
  * tsconfig at all: each package's `package.json` and `dist` copied under a
  * scratch `node_modules`, resolved by name through the real `exports` maps.
  *
- * Measured through the alias, `@blobatar/react` reported 5342 B rather than
+ * Measured through the alias, `@blobavatar/react` reported 5342 B rather than
  * 5228 — a number 114 B off, for core's source, from a fixture that looked
  * exactly like it was measuring the published package.
  *
@@ -47,12 +47,12 @@ const MODULES = `${DIR}/node_modules`;
 
 /** Every package the fixtures below resolve by name, and where it is built. */
 const INSTALLED: { name: string; from: string }[] = [
-  { name: "blobatar", from: "../blobatar" },
-  { name: "@blobatar/react", from: "../react" },
-  { name: "@blobatar/vue", from: "../vue" },
-  { name: "@blobatar/solid", from: "../solid" },
-  { name: "@blobatar/preact", from: "../preact" },
-  { name: "@blobatar/react-native", from: "../react-native" },
+  { name: "blobavatar", from: "../blobavatar" },
+  { name: "@blobavatar/react", from: "../react" },
+  { name: "@blobavatar/vue", from: "../vue" },
+  { name: "@blobavatar/solid", from: "../solid" },
+  { name: "@blobavatar/preact", from: "../preact" },
+  { name: "@blobavatar/react-native", from: "../react-native" },
 ];
 
 const ENTRIES: {
@@ -65,7 +65,7 @@ const ENTRIES: {
 }[] = [
   {
     // The row PR 3 exists for: the number a consumer pays for
-    // `bun add @blobatar/react`, core included, only React external.
+    // `bun add @blobavatar/react`, core included, only React external.
     //
     // Measured 5228 B gz against the 5204 of the subpath row below, so the
     // package indirection costs 24 B: one more module in the graph, its `const`
@@ -77,10 +77,10 @@ const ENTRIES: {
     // same component reached by a different specifier. A change that moves one
     // and not the other is a packaging change, and there is exactly one of
     // those in flight — the v3 swap, where the implementation moves into the
-    // package and `blobatar/react` is deleted. On that day the subpath rows go
+    // package and `blobavatar/react` is deleted. On that day the subpath rows go
     // away and these are what is left.
   // +60 B gz on every row that animates, and it is one cause across all of
-  // them: the seeded timings a blobatar's loops run on are now derived once, by
+  // them: the seeded timings a blobavatar's loops run on are now derived once, by
   // `motionSeeds`, and `motionVars` serializes that rather than computing its
   // own. React Native has no stylesheet to read custom properties out of, so it
   // needs the numbers; the web needs the strings; and two derivations of them
@@ -91,11 +91,11 @@ const ENTRIES: {
     // forwards the prop) — see "blob only" in core's `scripts/size.ts`.
     // Raised from 5480 by 65 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
-    name: "@blobatar/react",
+    name: "@blobavatar/react",
     budget: 5545,
     external: ["react"],
-    source: `import { Blobatar } from "@blobatar/react";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "@blobavatar/react";
+             globalThis.x = Blobavatar;`,
   },
   {
     // The deprecated subpath, measured through `dist` rather than through
@@ -109,7 +109,7 @@ const ENTRIES: {
     // This row is here so the pair delta below has something to subtract, and
     // it retires with the subpath in v3.
   // +60 B gz on every row that animates, and it is one cause across all of
-  // them: the seeded timings a blobatar's loops run on are now derived once, by
+  // them: the seeded timings a blobavatar's loops run on are now derived once, by
   // `motionSeeds`, and `motionVars` serializes that rather than computing its
   // own. React Native has no stylesheet to read custom properties out of, so it
   // needs the numbers; the web needs the strings; and two derivations of them
@@ -120,11 +120,11 @@ const ENTRIES: {
     // forwards the prop) — see "blob only" in core's `scripts/size.ts`.
     // Raised from 5480 by 65 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
-    name: "blobatar/react",
+    name: "blobavatar/react",
     budget: 5545,
     external: ["react"],
-    source: `import { Blobatar } from "blobatar/react";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "blobavatar/react";
+             globalThis.x = Blobavatar;`,
   },
   {
     // ~176 B over React, and it is the same ~170 B core's `vue` row already
@@ -132,7 +132,7 @@ const ENTRIES: {
     // `default: undefined` on every prop. Vue surface, not packaging — its
     // indirection over the subpath row is 27 B against React's 24.
   // +60 B gz on every row that animates, and it is one cause across all of
-  // them: the seeded timings a blobatar's loops run on are now derived once, by
+  // them: the seeded timings a blobavatar's loops run on are now derived once, by
   // `motionSeeds`, and `motionVars` serializes that rather than computing its
   // own. React Native has no stylesheet to read custom properties out of, so it
   // needs the numbers; the web needs the strings; and two derivations of them
@@ -143,16 +143,16 @@ const ENTRIES: {
     // forwards the prop) — see "blob only" in core's `scripts/size.ts`.
     // Raised from 5680 by 75 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
-    name: "@blobatar/vue",
+    name: "@blobavatar/vue",
     budget: 5755,
     external: ["vue"],
     ext: "ts",
-    source: `import { Blobatar } from "@blobatar/vue";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "@blobavatar/vue";
+             globalThis.x = Blobavatar;`,
   },
   {
   // +60 B gz on every row that animates, and it is one cause across all of
-  // them: the seeded timings a blobatar's loops run on are now derived once, by
+  // them: the seeded timings a blobavatar's loops run on are now derived once, by
   // `motionSeeds`, and `motionVars` serializes that rather than computing its
   // own. React Native has no stylesheet to read custom properties out of, so it
   // needs the numbers; the web needs the strings; and two derivations of them
@@ -163,12 +163,12 @@ const ENTRIES: {
     // forwards the prop) — see "blob only" in core's `scripts/size.ts`.
     // Raised from 5670 by 80 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
-    name: "blobatar/vue",
+    name: "blobavatar/vue",
     budget: 5750,
     external: ["vue"],
     ext: "ts",
-    source: `import { Blobatar } from "blobatar/vue";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "blobavatar/vue";
+             globalThis.x = Blobavatar;`,
   },
   {
     // The first two rows for an adapter that holds a component rather than
@@ -181,35 +181,35 @@ const ENTRIES: {
     // front of core's already-minified `dist/react.js`.
     // Raised from 6470 by `<Show>` replacing the branch's ternary — 19 B for an
     // `<svg>` that survives a prop change instead of being rebuilt on every
-    // one. `@blobatar/solid alone` carries the same 17 B.
+    // one. `@blobavatar/solid alone` carries the same 17 B.
     // Raised for `backgroundColor` (the core cost, plus a little where the adapter
     // forwards the prop) — see "blob only" in core's `scripts/size.ts`.
     // Raised from 6700 by 85 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
-    name: "@blobatar/solid",
+    name: "@blobavatar/solid",
     budget: 6785,
     external: ["solid-js", "solid-js/web"],
     ext: "tsx",
-    source: `import { Blobatar } from "@blobatar/solid";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "@blobavatar/solid";
+             globalThis.x = Blobavatar;`,
   },
   {
     // 6057 B measured, ~780 B over React's row and ~420 B under Solid's — the
     // same component written against a runtime that needs less per element.
     // Raised from 6050 by `elementRef`, which is 15 B of forwarding on the
-    // adapter's own row and the only way `@blobatar/preact/gaze` can be handed
+    // adapter's own row and the only way `@blobavatar/preact/gaze` can be handed
     // an element: Preact takes `ref` off a function component's props before
     // the component sees them.
     // Raised for `backgroundColor` (the core cost, plus a little where the adapter
     // forwards the prop) — see "blob only" in core's `scripts/size.ts`.
     // Raised from 6300 by 75 B for `defs` and `paint` (the core cost, plus the props forwarded
     // where the adapter takes them) — see "blob only" in core's `scripts/size.ts`.
-    name: "@blobatar/preact",
+    name: "@blobavatar/preact",
     budget: 6375,
     external: ["preact", "preact/hooks", "preact/jsx-runtime"],
     ext: "tsx",
-    source: `import { Blobatar } from "@blobatar/preact";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "@blobavatar/preact";
+             globalThis.x = Blobavatar;`,
   },
 
   {
@@ -217,10 +217,10 @@ const ENTRIES: {
     // That looks wrong and is not, so the reason is here rather than left for
     // somebody to rediscover as a suspected mismeasurement.
     //
-    // The DOM adapters reach core through `blobatar/react`, which carries the
-    // whole two-mode component: `blobatarUri` for the static `<img>`, `_parts`
+    // The DOM adapters reach core through `blobavatar/react`, which carries the
+    // whole two-mode component: `blobavatarUri` for the static `<img>`, `_parts`
     // and the motion vars for the animated inline SVG. This one reaches core
-    // through `blobatar/internal` and touches `_marks` alone. There is no URI
+    // through `blobavatar/internal` and touches `_marks` alone. There is no URI
     // encoder in it because there is no `<img>`, and no motion layer because
     // there is no CSS, so the paths that make those adapters bigger are paths
     // this consumer never links.
@@ -230,7 +230,7 @@ const ENTRIES: {
     // far side of the bridge, so a bundled copy would be a second JavaScript
     // half talking to native code that was never linked for it. Its bytes are
     // not this package's to report. What is gated here is the JavaScript
-    // blobatar itself ships.
+    // blobavatar itself ships.
     // 4907 B now, against the 4804 the row measured before the morph existed.
     // The 103 B is the price of splitting the component in two: the outer
     // `<Svg>` and the option-splitting are shared functions rather than one
@@ -248,12 +248,12 @@ const ENTRIES: {
     // forwards the prop) — see "blob only" in core's `scripts/size.ts`.
     // Raised from 5190 by 50 B for `defs` and `paint`: the core cost alone. This adapter does
     // not take them (no markup to put them in) — see "blob only" in core's `scripts/size.ts`.
-    name: "@blobatar/react-native",
+    name: "@blobavatar/react-native",
     budget: 5240,
     external: ["react", "react/jsx-runtime", "react-native", "react-native-svg"],
     ext: "tsx",
-    source: `import { Blobatar } from "@blobatar/react-native";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "@blobavatar/react-native";
+             globalThis.x = Blobavatar;`,
   },
   {
     // The third tier, and the largest: the idle layer on top of the morph.
@@ -291,7 +291,7 @@ const ENTRIES: {
     // forwards the prop) — see "blob only" in core's `scripts/size.ts`.
     // Raised from 10_370 by 55 B for `defs` and `paint`: the core cost alone. This adapter does
     // not take them (no markup to put them in) — see "blob only" in core's `scripts/size.ts`.
-    name: "@blobatar/react-native animated",
+    name: "@blobavatar/react-native animated",
     budget: 10_425,
     // Reanimated and worklets are external for the reason the native modules
     // already here are: they are a JavaScript half bolted to a native half that
@@ -302,8 +302,8 @@ const ENTRIES: {
       "react-native-reanimated", "react-native-worklets",
     ],
     ext: "tsx",
-    source: `import { AnimatedBlobatar } from "@blobatar/react-native/animated";
-             globalThis.x = AnimatedBlobatar;`,
+    source: `import { AnimatedBlobavatar } from "@blobavatar/react-native/animated";
+             globalThis.x = AnimatedBlobavatar;`,
   },
   {
     // The morph, and the row that is the whole argument for it being a second
@@ -320,7 +320,7 @@ const ENTRIES: {
     // moves both by the same amount is core getting bigger while a change that
     // moves only this one is the morph getting bigger.
   // +60 B gz on every row that animates, and it is one cause across all of
-  // them: the seeded timings a blobatar's loops run on are now derived once, by
+  // them: the seeded timings a blobavatar's loops run on are now derived once, by
   // `motionSeeds`, and `motionVars` serializes that rather than computing its
   // own. React Native has no stylesheet to read custom properties out of, so it
   // needs the numbers; the web needs the strings; and two derivations of them
@@ -336,12 +336,12 @@ const ENTRIES: {
     // forwards the prop) — see "blob only" in core's `scripts/size.ts`.
     // Raised from 6290 by 50 B for `defs` and `paint`: the core cost alone. This adapter does
     // not take them (no markup to put them in) — see "blob only" in core's `scripts/size.ts`.
-    name: "@blobatar/react-native morph",
+    name: "@blobavatar/react-native morph",
     budget: 6340,
     external: ["react", "react/jsx-runtime", "react-native", "react-native-svg"],
     ext: "tsx",
-    source: `import { MorphingBlobatar } from "@blobatar/react-native";
-             globalThis.x = MorphingBlobatar;`,
+    source: `import { MorphingBlobavatar } from "@blobavatar/react-native";
+             globalThis.x = MorphingBlobavatar;`,
   },
 
   // The two rows below are the only place the externals in each adapter's
@@ -354,7 +354,7 @@ const ENTRIES: {
   // inlined against nothing else. And a consumer of *both* adapters already
   // pays twice with the externals working, because core's publish build emits
   // standalone entries: `dist/react.js` and `dist/vue.js` each carry their own
-  // renderer, which is the trade stated in `packages/blobatar/scripts/build.ts`
+  // renderer, which is the trade stated in `packages/blobavatar/scripts/build.ts`
   // and inherited here by re-export. So no whole-consumer number moves.
   // Deleting the external list entirely and rebuilding moved the row above by
   // -11 B, in the wrong direction, and every gate stayed green.
@@ -372,19 +372,19 @@ const ENTRIES: {
     // suits a row whose failure mode is two orders of magnitude away — there is
     // no correct change that puts 30 B into a re-export, and none that puts
     // 5 kB there either without being exactly the bug described above.
-    name: "@blobatar/react alone",
+    name: "@blobavatar/react alone",
     budget: 110,
-    external: ["react", "blobatar", "blobatar/react", "blobatar/internal", "blobatar/uri"],
-    source: `import { Blobatar } from "@blobatar/react";
-             globalThis.x = Blobatar;`,
+    external: ["react", "blobavatar", "blobavatar/react", "blobavatar/internal", "blobavatar/uri"],
+    source: `import { Blobavatar } from "@blobavatar/react";
+             globalThis.x = Blobavatar;`,
   },
   {
     /*
      * The hook's own code, with the driver external.
      *
-     * The number next to it that matters is `@blobatar/react alone` above,
+     * The number next to it that matters is `@blobavatar/react alone` above,
      * still at its 110 B budget: the gaze layer is a separate entry precisely
-     * so that importing `Blobatar` never reaches it, and importing this module
+     * so that importing `Blobavatar` never reaches it, and importing this module
      * from `index.tsx` would blow that row rather than this one. Two rows, one
      * claim, and the claim is what a consumer who never gazes pays.
      */
@@ -394,30 +394,30 @@ const ENTRIES: {
     // moves" is otherwise caused by a CSS property nothing in this signature
     // mentions, and it makes the driver's cached write threshold refresh itself
     // rather than being a documented gotcha.
-    name: "@blobatar/react/gaze alone",
+    name: "@blobavatar/react/gaze alone",
     budget: 470,
-    external: ["react", "blobatar", "blobatar/gaze"],
+    external: ["react", "blobavatar", "blobavatar/gaze"],
     ext: "tsx",
-    source: `import { useGaze } from "@blobatar/react/gaze";
+    source: `import { useGaze } from "@blobavatar/react/gaze";
              globalThis.x = useGaze;`,
   },
   {
     /* The hook with the driver resolved, which is what the import actually
        costs a page that opts in. */
     // Raised from 1550 when §4.5 became a spherical projection rather than a
-    // translate: the growth is all `blobatar/gaze`, whose own entry carries the
-    // reasoning. The number to read beside it is `@blobatar/react alone`, which
+    // translate: the growth is all `blobavatar/gaze`, whose own entry carries the
+    // reasoning. The number to read beside it is `@blobavatar/react alone`, which
     // did not move — this is what a consumer who gazes pays, and the 76 B above
     // is still what everybody else does.
     // …and to 2650 for the target vocabulary, which is the same story again:
     // the driver grew by the element-watching and the stand-down ramp, the hook
     // shrank a little by losing `home()` to `lookAt("rest")`, and
-    // `@blobatar/react alone` did not move.
-    name: "@blobatar/react/gaze shipped",
+    // `@blobavatar/react alone` did not move.
+    name: "@blobavatar/react/gaze shipped",
     budget: 2650,
     external: ["react"],
     ext: "tsx",
-    source: `import { useGaze } from "@blobatar/react/gaze";
+    source: `import { useGaze } from "@blobavatar/react/gaze";
              globalThis.x = useGaze;`,
   },
   /*
@@ -426,16 +426,16 @@ const ENTRIES: {
    * out of line with the others is a binding doing something the layer does not
    * need — and the row that matters beside every one of them is its adapter's
    * `alone` row, which must not move at all: the gaze is a separate entry
-   * precisely so that importing `Blobatar` never reaches it.
+   * precisely so that importing `Blobavatar` never reaches it.
    */
   {
     // 381 B measured. A composable with a `watch` and a scope-dispose, which is
     // what it costs to be handed a ref instead of handing one back.
-    name: "@blobatar/vue/gaze alone",
+    name: "@blobavatar/vue/gaze alone",
     budget: 410,
-    external: ["vue", "blobatar", "blobatar/gaze"],
+    external: ["vue", "blobavatar", "blobavatar/gaze"],
     ext: "ts",
-    source: `import { useGaze } from "@blobatar/vue/gaze";
+    source: `import { useGaze } from "@blobavatar/vue/gaze";
              globalThis.x = useGaze;`,
   },
   {
@@ -443,31 +443,31 @@ const ENTRIES: {
     // re-render: there is no callback ref to keep, no dependency array and no
     // declared target to re-apply, so the binding is the driver's two seams and
     // an `onCleanup`.
-    name: "@blobatar/solid/gaze alone",
+    name: "@blobavatar/solid/gaze alone",
     budget: 350,
-    external: ["solid-js", "blobatar", "blobatar/gaze"],
+    external: ["solid-js", "blobavatar", "blobavatar/gaze"],
     ext: "ts",
-    source: `import { createGaze } from "@blobatar/solid/gaze";
+    source: `import { createGaze } from "@blobavatar/solid/gaze";
              globalThis.x = createGaze;`,
   },
   {
     // 450 B measured against React's 444 B, which is the number worth reading:
     // the two files are the same hook, and a divergence here would mean one of
     // them had grown a behaviour the other lacks.
-    name: "@blobatar/preact/gaze alone",
+    name: "@blobavatar/preact/gaze alone",
     budget: 480,
-    external: ["preact", "preact/hooks", "blobatar", "blobatar/gaze"],
+    external: ["preact", "preact/hooks", "blobavatar", "blobavatar/gaze"],
     ext: "ts",
-    source: `import { useGaze } from "@blobatar/preact/gaze";
+    source: `import { useGaze } from "@blobavatar/preact/gaze";
              globalThis.x = useGaze;`,
   },
   {
-    name: "@blobatar/vue alone",
+    name: "@blobavatar/vue alone",
     budget: 110,
-    external: ["vue", "blobatar", "blobatar/vue", "blobatar/internal", "blobatar/uri"],
+    external: ["vue", "blobavatar", "blobavatar/vue", "blobavatar/internal", "blobavatar/uri"],
     ext: "ts",
-    source: `import { Blobatar } from "@blobatar/vue";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "@blobavatar/vue";
+             globalThis.x = Blobavatar;`,
   },
   // The two rows below are the same instrument pointed at a different shape.
   // React's and Vue's `alone` rows measure a re-export and are budgeted at
@@ -480,12 +480,12 @@ const ENTRIES: {
     // 996 B measured.
     // Raised from 1030 by 20 B for `defs` and `paint`, the two props the adapter now
     // forwards — see "blob only" in core's `scripts/size.ts`.
-    name: "@blobatar/solid alone",
+    name: "@blobavatar/solid alone",
     budget: 1050,
-    external: ["solid-js", "solid-js/web", "blobatar", "blobatar/internal", "blobatar/uri"],
+    external: ["solid-js", "solid-js/web", "blobavatar", "blobavatar/internal", "blobavatar/uri"],
     ext: "tsx",
-    source: `import { Blobatar } from "@blobatar/solid";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "@blobavatar/solid";
+             globalThis.x = Blobavatar;`,
   },
   {
     // 654 B measured, 525 before the split. The row that would catch
@@ -493,35 +493,35 @@ const ENTRIES: {
     // `react-native` being bundled in, which on this platform is not a size
     // regression but a broken app, since the native halves are linked once and
     // a private JavaScript copy would be talking to nothing.
-    name: "@blobatar/react-native alone",
+    name: "@blobavatar/react-native alone",
     budget: 700,
-    external: ["react", "react/jsx-runtime", "react-native", "react-native-svg", "blobatar", "blobatar/internal", "blobatar/uri"],
+    external: ["react", "react/jsx-runtime", "react-native", "react-native-svg", "blobavatar", "blobavatar/internal", "blobavatar/uri"],
     ext: "tsx",
-    source: `import { Blobatar } from "@blobatar/react-native";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "@blobavatar/react-native";
+             globalThis.x = Blobavatar;`,
   },
   {
     // 570 B measured.
     // Raised from 600 by 15 B for `defs` and `paint`, the two props the adapter now
     // forwards — see "blob only" in core's `scripts/size.ts`.
-    name: "@blobatar/preact alone",
+    name: "@blobavatar/preact alone",
     budget: 615,
-    external: ["preact", "preact/hooks", "preact/jsx-runtime", "blobatar", "blobatar/internal", "blobatar/uri"],
+    external: ["preact", "preact/hooks", "preact/jsx-runtime", "blobavatar", "blobavatar/internal", "blobavatar/uri"],
     ext: "tsx",
-    source: `import { Blobatar } from "@blobatar/preact";
-             globalThis.x = Blobatar;`,
+    source: `import { Blobavatar } from "@blobavatar/preact";
+             globalThis.x = Blobavatar;`,
   },
 ];
 
 /**
  * The source-resolved adapters, measured as what they publish.
  *
- * `@blobatar/svelte` has no `dist` for a fixture to import, so the row above
+ * `@blobavatar/svelte` has no `dist` for a fixture to import, so the row above
  * cannot exist for it — and the first draft of this file answered that by
  * skipping it, with a `budget: 0` and a `skip: true`. That is the wrong answer
  * twice over. It leaves the one package whose published artifact is source
  * unmeasured, and it quietly changes what the ship gate means: `CONTEXT.md`
- * defines it as "what does `bun add @blobatar/react` cost", not "what does it
+ * defines it as "what does `bun add @blobavatar/react` cost", not "what does it
  * cost when it happens to have a dist".
  *
  * A source-resolved package has a perfectly good number — the bytes it ships,
@@ -539,13 +539,13 @@ const SHIPPED: { name: string; from: string; budget: number }[] = [
   //
   // 2613 B of that until `./gaze` arrived, and the jump is the one place this
   // row reads differently from the built adapters above. There, a second entry
-  // costs a consumer nothing until they import it, and `@blobatar/react alone`
+  // costs a consumer nothing until they import it, and `@blobavatar/react alone`
   // is the row that says so. A tarball has no entries: `src/gaze.js` crosses
   // the wire whether or not anything imports it, and the subpath only keeps it
   // out of the *bundle*. So this number covers both entries on purpose, and the
   // promise the subpath makes is the one the packaging test states — `index.js`
   // names nothing in `gaze.js`.
-  { name: "@blobatar/svelte", from: "../svelte/src", budget: 5450 },
+  { name: "@blobavatar/svelte", from: "../svelte/src", budget: 5450 },
 ];
 
 rmSync(DIR, { recursive: true, force: true });

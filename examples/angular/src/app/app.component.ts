@@ -1,17 +1,17 @@
 import { Component, signal } from '@angular/core';
-import { Blobatar } from '@blobatar/angular';
-import { BlobatarGaze } from '@blobatar/angular/gaze';
+import { Blobavatar } from '@blobavatar/angular';
+import { BlobavatarGaze } from '@blobavatar/angular/gaze';
 import {
   happy, idle, love, mad, sad, scared, shy, sick, sleepy, smug, surprised, thinking, unsure, wink,
-} from 'blobatar/expression';
-import type { Animate, Expression } from '@blobatar/angular';
+} from 'blobavatar/expression';
+import type { Animate, Expression } from '@blobavatar/angular';
 
 @Component({
   selector: 'app-root',
-  imports: [Blobatar, BlobatarGaze],
+  imports: [Blobavatar, BlobavatarGaze],
   template: `
     <main>
-      <h1>&#64;blobatar/angular</h1>
+      <h1>&#64;blobavatar/angular</h1>
       <p class="sub">Example app. The package is installed from the packed tarballs, so this is what a consumer gets.</p>
 
       <section>
@@ -19,7 +19,7 @@ import type { Animate, Expression } from '@blobatar/angular';
         <div class="row">
           @for (n of names; track n) {
             <figure>
-              <blobatar [name]="n" [size]="64" />
+              <blobavatar [name]="n" [size]="64" />
               <figcaption>{{ n }}</figcaption>
             </figure>
           }
@@ -29,22 +29,22 @@ import type { Animate, Expression } from '@blobatar/angular';
       <section>
         <h2>2. Options</h2>
         <div class="row">
-          <figure><blobatar name="alain" [size]="64" background="circle" /><figcaption>circle</figcaption></figure>
-          <figure><blobatar name="alain" [size]="64" background="squircle" /><figcaption>squircle</figcaption></figure>
-          <figure><blobatar name="alain" [size]="64" background="circle" backgroundColor="#ff8800" /><figcaption>backgroundColor</figcaption></figure>
-          <figure><blobatar name="alain" [size]="64" [hue]="210" /><figcaption>hue 210</figcaption></figure>
-          <figure><blobatar name="alain" [size]="64" [tone]="0.2" /><figcaption>tone 0.2</figcaption></figure>
-          <figure><blobatar name="alain" [size]="64" title="Alain <script>" /><figcaption>title (escaped)</figcaption></figure>
+          <figure><blobavatar name="alain" [size]="64" background="circle" /><figcaption>circle</figcaption></figure>
+          <figure><blobavatar name="alain" [size]="64" background="squircle" /><figcaption>squircle</figcaption></figure>
+          <figure><blobavatar name="alain" [size]="64" background="circle" backgroundColor="#ff8800" /><figcaption>backgroundColor</figcaption></figure>
+          <figure><blobavatar name="alain" [size]="64" [hue]="210" /><figcaption>hue 210</figcaption></figure>
+          <figure><blobavatar name="alain" [size]="64" [tone]="0.2" /><figcaption>tone 0.2</figcaption></figure>
+          <figure><blobavatar name="alain" [size]="64" title="Alain <script>" /><figcaption>title (escaped)</figcaption></figure>
         </div>
       </section>
 
       <section>
         <h2>3. Animated (renders inline &lt;svg&gt;)</h2>
         <div class="row">
-          <figure><blobatar name="ori" [size]="96" animate="always" /><figcaption>always</figcaption></figure>
-          <figure><blobatar name="ori" [size]="96" animate="hover" /><figcaption>hover me</figcaption></figure>
+          <figure><blobavatar name="ori" [size]="96" animate="always" /><figcaption>always</figcaption></figure>
+          <figure><blobavatar name="ori" [size]="96" animate="hover" /><figcaption>hover me</figcaption></figure>
           <figure>
-            <blobatar name="toggle-me" [size]="96" [animate]="toggled() ? 'always' : false" />
+            <blobavatar name="toggle-me" [size]="96" [animate]="toggled() ? 'always' : false" />
             <figcaption><button (click)="toggled.set(!toggled())">animate: {{ toggled() ? 'always' : 'false' }}</button></figcaption>
           </figure>
         </div>
@@ -53,7 +53,7 @@ import type { Animate, Expression } from '@blobatar/angular';
       <section>
         <h2>4. Expressions (should morph, not jump)</h2>
         <div class="row">
-          <blobatar name="moody" [size]="128" animate="always" background="squircle" [expression]="expression()" />
+          <blobavatar name="moody" [size]="128" animate="always" background="squircle" [expression]="expression()" />
         </div>
         <div class="buttons">
           @for (e of expressions; track e[0]) {
@@ -65,8 +65,8 @@ import type { Animate, Expression } from '@blobatar/angular';
       <section>
         <h2>5. Gaze (eyes follow the pointer)</h2>
         <div class="row">
-          <blobatar name="watcher" [size]="160" animate="always" gaze="pointer" [gazeTravel]="3" />
-          <blobatar name="focus-follower" [size]="160" animate="always" gaze [gazeTravel]="3" #g="blobatarGaze" />
+          <blobavatar name="watcher" [size]="160" animate="always" gaze="pointer" [gazeTravel]="3" />
+          <blobavatar name="focus-follower" [size]="160" animate="always" gaze [gazeTravel]="3" #g="blobavatarGaze" />
         </div>
         <p class="sub">The second one looks at whichever input has focus:</p>
         <div class="buttons">
@@ -79,8 +79,8 @@ import type { Animate, Expression } from '@blobatar/angular';
         <h2>6. Live name</h2>
         <input [value]="live()" (input)="live.set($any($event.target).value)" />
         <div class="row">
-          <blobatar [name]="live()" [size]="96" />
-          <blobatar [name]="live()" [size]="96" [animate]="animateMode()" />
+          <blobavatar [name]="live()" [size]="96" />
+          <blobavatar [name]="live()" [size]="96" [animate]="animateMode()" />
         </div>
       </section>
     </main>

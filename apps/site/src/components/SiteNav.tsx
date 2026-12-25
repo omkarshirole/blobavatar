@@ -21,8 +21,7 @@ export const SITE_LINKS: [string, string][] = [
   ["/about", "About"],
   ["/contact", "Contact"],
   ["/privacy", "Privacy"],
-  ["https://github.com/Alain00/blobatar", "GitHub"],
-  ["https://www.npmjs.com/package/blobatar", "npm"],
+  ["https://github.com/omkarshirole/blobavatar", "GitHub"],
   // The two machine-readable descriptions of this site, linked so that
   // something reading the HTML can find them without guessing at well-known
   // paths.
@@ -51,7 +50,7 @@ export function SiteFooter({ children }: { children?: React.ReactNode }) {
     <footer className="border-line mt-24 border-t pt-8">
       <SiteNav />
       <p className="text-muted mt-6 text-xs">
-        {children ?? "MIT licensed. blobatar is an open-source project by Alain."}
+        {children ?? "MIT licensed. blobavatar is an open-source project by Omkar Shirole, based on blobatar by Alain."}
       </p>
     </footer>
   );

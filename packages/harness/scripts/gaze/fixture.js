@@ -30,11 +30,11 @@ addEventListener("error", (e) => fail(`${e.message} @ ${e.filename}:${e.lineno}`
 addEventListener("unhandledrejection", (e) => fail(e.reason?.stack ?? e.reason));
 
 const ADAPTERS = [
-  ["@blobatar/react", react],
-  ["@blobatar/preact", preact],
-  ["@blobatar/vue", vue],
-  ["@blobatar/solid", solid],
-  ["@blobatar/svelte", svelte],
+  ["@blobavatar/react", react],
+  ["@blobavatar/preact", preact],
+  ["@blobavatar/vue", vue],
+  ["@blobavatar/solid", solid],
+  ["@blobavatar/svelte", svelte],
 ];
 
 for (const [label, adapter] of ADAPTERS) {

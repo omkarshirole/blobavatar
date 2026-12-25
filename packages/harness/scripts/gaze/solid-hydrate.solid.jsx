@@ -23,12 +23,12 @@
 
 import { createSignal } from "solid-js";
 import { hydrate } from "solid-js/web";
-import { Blobatar } from "@blobatar/solid";
-import { createGaze } from "@blobatar/solid/gaze";
+import { Blobavatar } from "@blobavatar/solid";
+import { createGaze } from "@blobavatar/solid/gaze";
 import { settle } from "./checks.js";
 
 export async function run(check) {
-  const at = (n, s) => `@blobatar/solid (hydrated) ${n} ${s}`;
+  const at = (n, s) => `@blobavatar/solid (hydrated) ${n} ${s}`;
   const container = document.getElementById("hydrate");
 
   /* The server's nodes, held by identity. Everything below is a question about
@@ -38,7 +38,7 @@ export async function run(check) {
   const servedMarkup = served?.innerHTML;
 
   check(
-    at("A", "the server rendered a blobatar"),
+    at("A", "the server rendered a blobavatar"),
     !!served && !!servedEyes,
     served ? "an <svg> with eyes" : "nothing to hydrate",
   );
@@ -49,7 +49,7 @@ export async function run(check) {
   eyes.lookAt("pointer");
 
   hydrate(
-    () => <Blobatar ref={eyes} name={name()} animate="always" size={200} />,
+    () => <Blobavatar ref={eyes} name={name()} animate="always" size={200} />,
     container,
   );
   await settle(3);
@@ -65,10 +65,10 @@ export async function run(check) {
   );
 
   /* C — and adopted it once. A mismatch that appends rather than replaces
-     leaves two blobatars, which reads as one on a page where they are
+     leaves two blobavatars, which reads as one on a page where they are
      identical. */
   const n = container.querySelectorAll("svg").length;
-  check(at("C", "exactly one blobatar"), n === 1, `${n} <svg> in the container`);
+  check(at("C", "exactly one blobavatar"), n === 1, `${n} <svg> in the container`);
 
   /* D — the gaze attached during hydration. A `ref` on a hydrated element is a
      different path in Solid from a `ref` on a created one, and the binding is

@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
 
-import 'package:blobatar/blobatar.dart';
+import 'package:blobavatar/blobavatar.dart';
 
 /// Numeric coordinates in a path, in command order, mirroring what the
 /// TypeScript geometry tests read back out of the serialized `d`.

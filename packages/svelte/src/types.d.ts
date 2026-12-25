@@ -1,5 +1,5 @@
 import type { HTMLImgAttributes, SVGAttributes } from "svelte/elements";
-import type { Animate, BlobatarOptions } from "blobatar/internal";
+import type { Animate, BlobavatarOptions } from "blobavatar/internal";
 
 /**
  * Two rendering modes, and the props follow the mode — the same union core's
@@ -13,12 +13,12 @@ type AnimatedProps = { animate: Animate } & Omit<
   "children" | "viewBox"
 >;
 
-export type BlobatarProps = {
+export type BlobavatarProps = {
   /**
-   * Who the blobatar is for. A username, a display name, an email, a bot's
+   * Who the blobavatar is for. A username, a display name, an email, a bot's
    * handle, a user id — any string, and the same string always renders the
-   * same blobatar. The only required prop.
+   * same blobavatar. The only required prop.
    */
   name: string;
-} & BlobatarOptions &
+} & BlobavatarOptions &
   (StaticProps | AnimatedProps);

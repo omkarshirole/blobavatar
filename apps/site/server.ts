@@ -7,7 +7,7 @@ import { writeLlmsTxt } from "./llms";
 import { ALIASES, PAGES } from "./manifest";
 import { writeOpenApi } from "./openapi";
 import { writeSitemap } from "./sitemap";
-import { PREFIX as WALL, wall, type BlobatarEnv } from "./worker/wall/index";
+import { PREFIX as WALL, wall, type BlobavatarEnv } from "./worker/wall/index";
 import { sqliteD1 } from "./worker/wall/sqlite";
 import { TEST_SECRET } from "./worker/wall/turnstile";
 
@@ -112,7 +112,7 @@ const assets = Object.fromEntries(
  * latency. `bunx wrangler dev` remains the thing to reach for when the question
  * is about the platform rather than about the wall.
  */
-const BLOBATAR_DB = ".wrangler/state/blobatar-dev.sqlite";
+const BLOBAVATAR_DB = ".wrangler/state/blobavatar-dev.sqlite";
 mkdirSync(".wrangler/state", { recursive: true });
 
 /**
@@ -126,14 +126,14 @@ mkdirSync(".wrangler/state", { recursive: true });
  * accepts any token. Which does mean placement needs a network — offline, the
  * write path refuses, exactly as it would in production with a blip.
  */
-const devVars = async (): Promise<BlobatarEnv> => {
+const devVars = async (): Promise<BlobavatarEnv> => {
   const file = Bun.file(".dev.vars");
   const text = (await file.exists()) ? await file.text() : "";
   const read = (name: string) =>
     text.match(new RegExp(`^${name}\\s*=\\s*"?([^"\n]*)"?`, "m"))?.[1] || undefined;
 
   return {
-    BLOBATAR: sqliteD1(BLOBATAR_DB),
+    BLOBAVATAR: sqliteD1(BLOBAVATAR_DB),
     WALL_SECRET: read("WALL_SECRET") ?? "a-development-pepper",
     TURNSTILE_SECRET: read("TURNSTILE_SECRET") ?? TEST_SECRET,
     WALL_ADMIN_TOKEN: read("WALL_ADMIN_TOKEN") ?? "development",
@@ -190,7 +190,7 @@ const wallRoutes = Object.fromEntries(
  * A cooldown bypass in shipped code is one misread environment variable away
  * from being a wall with no rate limit at all, and this file does not deploy.
  */
-const spendNothing = () => wallEnv.BLOBATAR.prepare("DELETE FROM quota").run();
+const spendNothing = () => wallEnv.BLOBAVATAR.prepare("DELETE FROM quota").run();
 
 /**
  * Cache headers, dropped on the way out.
@@ -202,7 +202,7 @@ const spendNothing = () => wallEnv.BLOBATAR.prepare("DELETE FROM quota").run();
  * A development database breaks that promise on purpose. Clear the wall and
  * place something new, and chunk `0_0` is back at version 1 with different
  * contents, so the browser answers `/wall/c/0_0/1` out of its own disk cache
- * and shows a blobatar that no longer exists — indistinguishable, from the
+ * and shows a blobavatar that no longer exists — indistinguishable, from the
  * outside, from the client decoding the wrong seed. That cost an investigation
  * once already.
  *
@@ -242,4 +242,4 @@ const server = serve({
   development: process.env.NODE_ENV !== "production" && { hmr: true, console: true },
 });
 
-console.log(`blobatar site → ${server.url}`);
+console.log(`blobavatar site → ${server.url}`);

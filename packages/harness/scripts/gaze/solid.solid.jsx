@@ -1,11 +1,11 @@
 /**
- * `@blobatar/solid/gaze`, mounted for `checks.js`.
+ * `@blobavatar/solid/gaze`, mounted for `checks.js`.
  *
  * Solid JSX, compiled by `babel-preset-solid` — the same transform
- * `@blobatar/solid`'s own build runs and the one a consumer's
+ * `@blobavatar/solid`'s own build runs and the one a consumer's
  * `vite-plugin-solid` runs.
  *
- * `<Blobatar ref={eyes} />` is the line under test, and the whole reason this
+ * `<Blobavatar ref={eyes} />` is the line under test, and the whole reason this
  * file is JSX rather than the `createComponent` call it compiles to. That call
  * is the correct compilation target, so writing it by hand checked the chain it
  * starts — `ref` as an ordinary prop, left in the adapter's rest, handed to the
@@ -19,9 +19,9 @@
  */
 
 import { createSignal } from "solid-js";
-import { Blobatar } from "@blobatar/solid";
+import { Blobavatar } from "@blobavatar/solid";
 import { render } from "solid-js/web";
-import { createGaze } from "@blobatar/solid/gaze";
+import { createGaze } from "@blobavatar/solid/gaze";
 import { settle } from "./checks.js";
 
 export async function mount(container) {
@@ -32,7 +32,7 @@ export async function mount(container) {
   eyes.lookAt("pointer");
 
   const dispose = render(
-    () => <Blobatar ref={eyes} name={name()} animate="always" size={200} />,
+    () => <Blobavatar ref={eyes} name={name()} animate="always" size={200} />,
     container,
   );
   await settle(2);
@@ -43,7 +43,7 @@ export async function mount(container) {
   container.after(still);
   const stillEyes = createGaze({ travel: 3, target: "pointer" });
   render(
-    () => <Blobatar ref={stillEyes} name="alain@example.com" size={200} />,
+    () => <Blobavatar ref={stillEyes} name="alain@example.com" size={200} />,
     still,
   );
   await settle(2);

@@ -1,10 +1,10 @@
 import type { ErrorCode } from "./errors";
-import type { BlobatarOptions } from "blobatar/blob";
-import type { Expression } from "blobatar/expression";
+import type { BlobavatarOptions } from "blobavatar/blob";
+import type { Expression } from "blobavatar/expression";
 import {
   happy, idle, love, mad, sad, scared, shy, sick, sleepy, smug, surprised, thinking,
   unsure, wink,
-} from "blobatar/expression";
+} from "blobavatar/expression";
 
 /**
  * A caller error, carrying the text served as the 400 body and a stable code.
@@ -59,7 +59,7 @@ export const GENERATIONS: Record<string, Generation> = {
 /**
  * The option surface a URL can state.
  *
- * Deliberately a subset of `BlobatarOptions` rather than the whole of it, and
+ * Deliberately a subset of `BlobavatarOptions` rather than the whole of it, and
  * the reason is `avatar.ts`: one `Renderer` type has to accept both
  * generations, and they are two different packages whose option types agree on
  * everything a URL can spell and are free to diverge on everything it cannot.
@@ -69,7 +69,7 @@ export const GENERATIONS: Record<string, Generation> = {
  * keeps a library change from looking like an endpoint break.
  */
 export type UrlOptions = Pick<
-  BlobatarOptions,
+  BlobavatarOptions,
   "size" | "background" | "hue" | "tone" | "expression" | "title"
 >;
 
@@ -121,7 +121,7 @@ export const MAX_SIZE = 1024;
  * That distinction is the whole design of this parser: a parameter Gravatar
  * documents is one a real URL may carry, so it must not fail; a parameter
  * nobody documents is a typo, and `?expresion=happy` rendering a perfectly
- * valid blobatar wearing the wrong face is a bug the caller cannot see.
+ * valid blobavatar wearing the wrong face is a bug the caller cannot see.
  */
 export const IGNORED = ["d", "default", "f", "forcedefault", "r", "rating"];
 
@@ -197,7 +197,7 @@ export function parseOptions(params: URLSearchParams): RenderRequest {
      * out-of-range would break the drop-in on its most common parameter. The
      * asymmetry is defensible beyond that compatibility, though: size is the
      * one parameter that cannot make the answer *wrong*. A clamped `s=2048`
-     * is the right blobatar at the wrong scale, which CSS can fix; a 400 is a
+     * is the right blobavatar at the wrong scale, which CSS can fix; a 400 is a
      * broken image, which nothing can.
      */
     const n = Number(size.trim() === "" ? NaN : size);
@@ -238,10 +238,10 @@ const EXTENSIONS = [".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"];
  * MD5 or SHA-256 of their lowercased email, which is one-way — the address
  * cannot be recovered to hash again. It does not need to be: the digest is
  * itself a deterministic function of the email, so seeding from it yields
- * exactly the property that matters, one stable distinct blobatar per person.
+ * exactly the property that matters, one stable distinct blobavatar per person.
  *
  * The consequence to know before relying on it: `/avatar/<md5 of alain@x.com>`
- * and `/avatar/alain@x.com` are two different blobatars for one human. They are
+ * and `/avatar/alain@x.com` are two different blobavatars for one human. They are
  * each stable, and neither can be derived from the other. Pick one addressing
  * scheme per application.
  *

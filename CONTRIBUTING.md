@@ -17,7 +17,7 @@ bun run test         # the library's suite
 bun run check        # everything CI runs, or close to it
 ```
 
-The apps alias `blobatar/*` back to `packages/blobatar/src` through tsconfig
+The apps alias `blobavatar/*` back to `packages/blobavatar/src` through tsconfig
 paths, so editing a curve shows up in the tuning grid on save. `apps/api` is the
 deliberate exception: it resolves the library through its published `exports`
 map, which is why `bun run api` builds the package first.
@@ -27,15 +27,15 @@ browser — see below.
 
 ## The layout
 
-- `packages/blobatar` — the library.
-- `packages/cli` — the terminal surface, published as `@blobatar/cli`.
+- `packages/blobavatar` — the library.
+- `packages/cli` — the terminal surface, published as `@blobavatar/cli`.
 - `packages/flutter` — the Dart/Flutter SDK, published separately to pub.dev;
   its deterministic core is checked against a pinned generation-2 reference
   artifact and its widgets render with native Canvas paths.
 - `apps/site` — the landing page, and the deployable that puts the endpoint on
-  blobatar.dev.
+  omkarshirole.github.io/blobavatar.
 - `apps/api` — the endpoint, `GET /avatar/<name>`, also deployable on its own.
-- `apps/demo` — the tuning grid: blobatars in aggregate, so numeric ranges can
+- `apps/demo` — the tuning grid: blobavatars in aggregate, so numeric ranges can
   be judged as clusters and outliers rather than one seed at a time.
 - `apps/video` — the Remotion films used for the README and release media.
 - `docs/adr` — the decisions, with their reasoning. Kept as written even when
@@ -44,7 +44,7 @@ browser — see below.
 
 ## The gate
 
-`bun run check` inside `packages/blobatar` runs, in order: typecheck, tests,
+`bun run check` inside `packages/blobavatar` runs, in order: typecheck, tests,
 size budgets, the composition probe, the build, and a Node smoke test against
 the built package. CI runs the same list plus the apps, so a green local `check`
 is meant to predict a green CI. If you find a gap between them, that gap is the
@@ -85,13 +85,13 @@ it belongs in a new generation, not in a regenerated fixture.
 **Generations.** The mapping — silhouette vocabulary, band thresholds, every
 numeric range, the tone set — is frozen per generation, and the package major
 selects one. Adding a silhouette is not additive: a new band takes its mass from
-its neighbours, so existing users' blobatars become somebody else's. See
+its neighbours, so existing users' blobavatars become somebody else's. See
 [ADR-0006](./docs/adr/0006-generations.md) and
 [ADR-0008](./docs/adr/0008-package-majors-select-generations.md).
 
 **Adapter neutrality.** An adapter owns the outer element and adds nothing else
 — no geometry, no vocabulary, no defaults of its own. Two adapters given the
-same name and options render the same blobatar, and an option the caller leaves
+same name and options render the same blobavatar, and an option the caller leaves
 out reaches the library left out. A framework supplying its own default for an
 unset prop is an adapter inventing an answer nobody gave.
 
@@ -117,13 +117,13 @@ releases that don't say *that* plainly too.
 
 ## Releasing
 
-Publishing is manual and tag-driven. Bump `packages/blobatar/package.json`,
+Publishing is manual and tag-driven. Bump `packages/blobavatar/package.json`,
 write the changelog entry, tag `vX.Y.Z` and push the tag — `release.yml` refuses
 to publish a tag that disagrees with `package.json`, publishes through npm's
 trusted publisher with provenance, and takes no npm token. Renaming that
 workflow file breaks the trust relationship, so don't.
 
-blobatar.dev deploys separately, on push to main, and only when the site, the
+omkarshirole.github.io/blobavatar deploys separately, on push to main, and only when the site, the
 endpoint or the library changed. A Worker can be rolled back in seconds; an npm
 version cannot be unpublished after 72 hours. The asymmetry in how they ship is
 the asymmetry in how reversible they are.

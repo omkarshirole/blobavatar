@@ -31,7 +31,7 @@
  * Candidate B: we decide, and only the animations stop.
  *
  * The universal selector is doing real work rather than being lazy. The idle
- * layers are spread over five elements inside each blobatar — `.mo-breathe`,
+ * layers are spread over five elements inside each blobavatar — `.mo-breathe`,
  * `.mo-bob`, `.mo-eyes`, `.mo-eye` and the shape under it — and naming them here
  * would be this file's copy of the library's structure, going stale the first
  * time a layer moves. Inside an offscreen cell there is nothing animating that
@@ -47,14 +47,14 @@
 }
 
 /*
- * Candidate C: pause every blobatar that is not hovered.
+ * Candidate C: pause every blobavatar that is not hovered.
  *
  * The largest of the three by a distance, and the only one that reaches the
  * resting page. `animate="hover"` pauses **nothing** today: `motion.css`
- * declares every loop `infinite` on every blobatar unconditionally and hover
- * only ramps `--mo-amp` from 0 to 1, so the twelve animations per blobatar tick
+ * declares every loop `infinite` on every blobavatar unconditionally and hover
+ * only ramps `--mo-amp` from 0 to 1, so the twelve animations per blobavatar tick
  * at `hover` exactly as they do at `always` and only their output is gated. At
- * 200 blobatars that is 2400 running animations and ~15fps with nothing moving
+ * 200 blobavatars that is 2400 running animations and ~15fps with nothing moving
  * and gaze switched off.
  *
  * That is a stated trade rather than an oversight. `motion.css` argues for one
@@ -67,11 +67,11 @@
  * still avoided.
  *
  * `:not(.mo-always)` is what keeps it honest. `animate="always"` means the
- * blobatar is meant to be moving whether or not a pointer is near it, and this
+ * blobavatar is meant to be moving whether or not a pointer is near it, and this
  * rule is inert there by construction rather than by luck.
  *
  * The cost is the same phase drift the other two carry, and here it is
- * continuous rather than occasional: every blobatar's clock stops whenever
+ * continuous rather than occasional: every blobavatar's clock stops whenever
  * nobody is on it, so the field's seeded offsets erode toward whatever the hover
  * history happened to be. Invisible in a crowd whose phases are random on
  * purpose. A real change to what `idle.ts` means, and the thing a library

@@ -1,7 +1,7 @@
 /**
- * `@blobatar/preact/gaze` — the pointer-driven gaze layer (§4.5), as a hook.
+ * `@blobavatar/preact/gaze` — the pointer-driven gaze layer (§4.5), as a hook.
  *
- * `@blobatar/react/gaze`'s twin, deliberately: the two adapters are read side
+ * `@blobavatar/react/gaze`'s twin, deliberately: the two adapters are read side
  * by side, Preact's hooks are React's hooks, and a consumer moving between them
  * should find the same three members and the same semantics. The long-form
  * account of *why* the hook is shaped this way — a callback ref so the driver's
@@ -19,22 +19,22 @@
  * every consumer, including the ones rendering a static list. So the adapter
  * carries `elementRef` and this hands it something to fill.
  *
- * **It is a subpath**, the same bargain the React entry makes: `blobatar/gaze`
- * is 1.2 kB, and importing `Blobatar` links none of it.
+ * **It is a subpath**, the same bargain the React entry makes: `blobavatar/gaze`
+ * is 1.2 kB, and importing `Blobavatar` links none of it.
  *
  * ```tsx
- * import { Blobatar } from "@blobatar/preact";
- * import { useGaze } from "@blobatar/preact/gaze";
- * import "blobatar/motion.css";
- * import "blobatar/gaze.css";
+ * import { Blobavatar } from "@blobavatar/preact";
+ * import { useGaze } from "@blobavatar/preact/gaze";
+ * import "blobavatar/motion.css";
+ * import "blobavatar/gaze.css";
  *
  * const { ref } = useGaze({ travel: 3, lookAt: "pointer" });
- * <Blobatar elementRef={ref} name={user.email} animate="always" size={200} />;
+ * <Blobavatar elementRef={ref} name={user.email} animate="always" size={200} />;
  * ```
  */
 
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
-import { gaze, type Gaze, type GazeOptions, type GazeTarget } from "blobatar/gaze";
+import { gaze, type Gaze, type GazeOptions, type GazeTarget } from "blobavatar/gaze";
 
 export type { GazeTarget };
 
@@ -69,17 +69,17 @@ export type UseGazeOptions = Pick<GazeOptions, "settle" | "snap"> & {
   /**
    * The excursion, in viewBox units. Omit and the stylesheet owns it.
    *
-   * This is what opts a blobatar into the layer at all: `--mo-track-travel` is
+   * This is what opts a blobavatar into the layer at all: `--mo-track-travel` is
    * registered with an initial value of `0px`, so a page that loads
-   * `blobatar/gaze.css` and sets the excursion nowhere has a driver running and
-   * no eyes moving. The blobatar is 100 units across, so `3` is 3% of the face,
+   * `blobavatar/gaze.css` and sets the excursion nowhere has a driver running and
+   * no eyes moving. The blobavatar is 100 units across, so `3` is 3% of the face,
    * and about 1.5 to 4 reads well.
    *
    * **A rule on `.mo-eyes` beats this, not the other way round.** The property
    * is written inline on the element the ref is on and reaches the eyes by
    * inheritance, and a selector matching that group directly is a declaration
    * on the element itself, which always wins over an inherited value. Set one
-   * or the other. CSS is the better route for a whole field of blobatars, since
+   * or the other. CSS is the better route for a whole field of blobavatars, since
    * the property inherits, and for anything responsive.
    */
   travel?: number;
@@ -87,8 +87,8 @@ export type UseGazeOptions = Pick<GazeOptions, "settle" | "snap"> & {
 
 export interface UseGazeResult {
   /**
-   * Attach to the `<Blobatar>`'s `elementRef`. A callback ref, so the driver's
-   * life follows the element's exactly — a conditionally rendered blobatar
+   * Attach to the `<Blobavatar>`'s `elementRef`. A callback ref, so the driver's
+   * life follows the element's exactly — a conditionally rendered blobavatar
    * detaches without anything in a dependency array changing.
    */
   ref: (node: SVGSVGElement | HTMLImageElement | null) => void;
@@ -96,9 +96,9 @@ export interface UseGazeResult {
    * Point the eyes at something: a point in client coordinates, an element,
    * `"pointer"`, `"rest"`, or `null` for nothing. See `GazeTarget`.
    *
-   * **A blobatar looks at nothing until this is called**, `"pointer"`
+   * **A blobavatar looks at nothing until this is called**, `"pointer"`
    * included. Stable for the life of the component, so it is safe in a
-   * dependency array, and calling it before the blobatar has mounted is a
+   * dependency array, and calling it before the blobavatar has mounted is a
    * queued request rather than a no-op.
    */
   lookAt: (t: GazeTarget) => void;
@@ -122,7 +122,7 @@ export function useGaze({
   const target = useRef<GazeTarget>(null);
 
   useEffect(() => {
-    /* A static blobatar is an `<img>`, and there is nothing in one to look
+    /* A static blobavatar is an `<img>`, and there is nothing in one to look
        with. The ref takes both because `animate` is the caller's to change. */
     if (!node || !(node instanceof SVGSVGElement)) return;
     const g = gaze(node, { settle, snap, target: target.current });

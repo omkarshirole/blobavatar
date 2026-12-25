@@ -11,7 +11,7 @@ import { CAPACITY, cellAt, cellKey, chunkKey, type Cell, type Chunk } from "./ge
  */
 
 /**
- * One blobatar, as stored.
+ * One blobavatar, as stored.
  *
  * `index` rather than a coordinate pair: the chunk already knows where it is,
  * so repeating it a thousand times over is a thousand redundant integers. The

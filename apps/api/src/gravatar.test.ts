@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { createHash } from "node:crypto";
-import { blobatar } from "blobatar/blob";
+import { blobavatar } from "blobavatar/blob";
 import { avatar } from "./avatar";
 
 /** How Gravatar addresses a person: MD5 of the lowercased, trimmed email. */
@@ -8,16 +8,16 @@ const md5 = (email: string) =>
   createHash("md5").update(email.trim().toLowerCase()).digest("hex");
 
 const HASH = md5("alain@example.com");
-const get = (path: string) => avatar(new Request("https://blobatar.dev" + path));
+const get = (path: string) => avatar(new Request("https://blobavatar.test" + path));
 
 test("a real Gravatar URL renders by swapping only the host", async () => {
   const res = get(`/avatar/${HASH}?s=200&d=identicon&r=g`);
   expect(res.status).toBe(200);
   expect(res.headers.get("content-type")).toBe("image/svg+xml; charset=utf-8");
-  expect(await res.text()).toBe(blobatar(HASH, { size: 200 }));
+  expect(await res.text()).toBe(blobavatar(HASH, { size: 200 }));
 });
 
-test("the hash is the seed, so one person is one stable blobatar", async () => {
+test("the hash is the seed, so one person is one stable blobavatar", async () => {
   expect(await get(`/avatar/${HASH}`).text()).toBe(await get(`/avatar/${HASH}`).text());
   expect(await get(`/avatar/${md5("bob@example.com")}`).text())
     .not.toBe(await get(`/avatar/${HASH}`).text());
@@ -30,7 +30,7 @@ test("SHA-256 addressing works too, since nothing validates the digest", () => {
   expect(get(`/avatar/${sha}`).status).toBe(200);
 });
 
-test("the two addressing schemes are different blobatars for one human", async () => {
+test("the two addressing schemes are different blobavatars for one human", async () => {
   // Stated in the docs and pinned here, because someone will otherwise expect
   // these to agree and quietly ship two avatars per user.
   expect(await get(`/avatar/${HASH}`).text())
@@ -73,9 +73,9 @@ test("an undocumented parameter still fails, on this route too", () => {
   expect(get(`/avatar/${HASH}?expression=happy`).status).toBe(200);
 });
 
-test("blobatar's own options compose onto a Gravatar URL", async () => {
+test("blobavatar's own options compose onto a Gravatar URL", async () => {
   expect(await get(`/avatar/${HASH}?s=64&background=squircle`).text())
-    .toBe(blobatar(HASH, { size: 64, background: "squircle" }));
+    .toBe(blobavatar(HASH, { size: 64, background: "squircle" }));
 });
 
 test("the usage documents the drop-in", async () => {

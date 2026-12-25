@@ -2,7 +2,7 @@
  * The gaze layer's harness-only half.
  *
  * The channel registrations, the translate on `.mo-eyes` and the rule that
- * stands the idle rove down are `blobatar/gaze.css` now, imported alongside
+ * stands the idle rove down are `blobavatar/gaze.css` now, imported alongside
  * this in `frontend.tsx`. What is left here is the sphere: the cues that make
  * the eyes read as marks on a curved head rather than as stickers sliding
  * across a flat one, which is the half still being asked about rather than
@@ -11,7 +11,7 @@
  * The library registers the channels `inherits: true`, so the two `.mo-eye`
  * groups read the magnitudes off `.mo-eyes` and the driver writes one element
  * instead of three. The invalidation is still scoped to the eyes rather than to
- * the blobatar's whole subtree, which was this harness's finding and the reason
+ * the blobavatar's whole subtree, which was this harness's finding and the reason
  * the library's driver resolves `.mo-eyes` at all.
  *
  * Still outranks `candidates.css` on specificity, and still not on order: see
@@ -88,7 +88,7 @@
    * header calls unshippable.** The first two terms are that file's, verbatim:
    * the pose's tilt mirrored per side, less however much of the seeded lean the
    * pose claims. Dropping either would take the expression's brows off on every
-   * gazing blobatar.
+   * gazing blobavatar.
    *
    * The third is the sphere's. It is the product x·y, so it vanishes on the pure
    * horizontals and verticals where a real face shows no tilt either, and it
@@ -117,9 +117,9 @@
  * ### Why this is a fade and not a switch
  *
  * It used to be a switch: `[data-gaze]` present meant the seeds went to zero,
- * for every blobatar in the grid. Under `all` that is right, because under
- * `all` every blobatar really is being driven. Under `near` it was a bug, and
- * a bad one, because it took the seeds off the blobatars the gate had just
+ * for every blobavatar in the grid. Under `all` that is right, because under
+ * `all` every blobavatar really is being driven. Under `near` it was a bug, and
+ * a bad one, because it took the seeds off the blobavatars the gate had just
  * decided *not* to drive. Outside `reach` the gaze writes 0 and the switch
  * wrote 0 over the rove, so the far field went completely dead-eyed: the one
  * state neither layer is supposed to be able to produce, and the exact opposite
@@ -128,9 +128,9 @@
  *
  * So the stand-down rides `--mo-track-hold`, which the driver writes as the
  * same falloff it aims with. At 1 the seeds are zero and this is the old
- * behaviour exactly, which is every blobatar under `all`. At 0 the rove is
+ * behaviour exactly, which is every blobavatar under `all`. At 0 the rove is
  * untouched. In between the two layers cross-fade over the same smoothstep the
- * excursion uses, so a blobatar hands its eyes from the rove to the pointer as
+ * excursion uses, so a blobavatar hands its eyes from the rove to the pointer as
  * you approach rather than switching between them.
  *
  * ### The seeds have to be copied before they can be damped
@@ -166,8 +166,8 @@
  * ### What deliberately survives
  *
  * Blink, breathe and bob. None of them is aiming anything: they are what makes a
- * blobatar read as alive rather than as a diagram, and `motion.css` calls blink
- * "the layer to keep if only one survives". A blobatar that watches you, breathes
+ * blobavatar read as alive rather than as a diagram, and `motion.css` calls blink
+ * "the layer to keep if only one survives". A blobavatar that watches you, breathes
  * and blinks is the thing being built. One that also glances away at random is
  * two things.
  *
@@ -182,10 +182,10 @@
  * The copy. Unregistered on purpose: these are never animated and never
  * interpolated, they are substituted into the `calc()` below once per change,
  * so registering them would buy nothing and cost four more declarations the
- * style engine has to type-check on every blobatar.
+ * style engine has to type-check on every blobavatar.
  *
  * The fallbacks are `motion.css`'s own, repeated here for the same reason it
- * repeats them at every use: a blobatar rendered without `animate` carries no
+ * repeats them at every use: a blobavatar rendered without `animate` carries no
  * inline seeds at all, and the copy has to resolve to something the damping can
  * multiply rather than to nothing.
  */

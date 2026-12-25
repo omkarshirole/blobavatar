@@ -1,27 +1,27 @@
-# @blobatar/cli
+# @blobavatar/cli
 
-Deterministic geometric blobatars from any string, in your terminal. No JS
+Deterministic geometric blobavatars from any string, in your terminal. No JS
 project required — designers, CI pipelines, shell scripts, database seeds:
 
 ```sh
-npx @blobatar/cli alain > alain.svg    # or: bunx @blobatar/cli alain
+npx @blobavatar/cli omkar > omkar.svg    # or: bunx @blobavatar/cli omkar
 ```
 
-Installed globally, it answers to just `blobatar`:
+Installed globally, it answers to just `blobavatar`:
 
 ```sh
-npm i -g @blobatar/cli                 # or: bun add -g @blobatar/cli
-blobatar alain
+npm i -g @blobavatar/cli                 # or: bun add -g @blobavatar/cli
+blobavatar omkar
 ```
 
 ## Usage
 
 ```
-blobatar <name>                          SVG to stdout
-blobatar <name> -o alain.svg             to a file; format from the extension
-blobatar <name> -o alain.png --size 512
-blobatar <name> --background circle --hue 210 --tone 0.4 --expression happy
-blobatar --stdin -d ./blobatars/         batch: one name per line on stdin
+blobavatar <name>                          SVG to stdout
+blobavatar <name> -o omkar.svg             to a file; format from the extension
+blobavatar <name> -o omkar.png --size 512
+blobavatar <name> --background circle --hue 210 --tone 0.4 --expression happy
+blobavatar --stdin -d ./blobavatars/         batch: one name per line on stdin
 ```
 
 The flags are spelled the way the endpoint spells its URL params, so
@@ -39,7 +39,7 @@ two places they deliberately differ.
 | `--expression` | `idle` · `happy` · `sad` · `mad` · `surprised` · `wink` · `sleepy` · `smug` · `unsure` · `scared` · `love` · `shy` · `sick` · `thinking` | `idle` | A static pose. |
 | `--gen` | `1` · `2` | `2` | Pins a generation — one frozen seed→look mapping. Pinned output never changes; see below. |
 | `--title` | text, ≤ 128 chars | — | The accessible name carried in the markup. |
-| `--no-normalize` | — | — | Keeps the name's case and spacing. Names are otherwise normalized (NFC, trimmed, lowercased) so `Alain` and `alain` are one blobatar; for case-sensitive ids that normalization silently collides distinct ids — this flag is the fix. A URL has no spelling of this: it is the one flag the endpoint does not share. |
+| `--no-normalize` | — | — | Keeps the name's case and spacing. Names are otherwise normalized (NFC, trimmed, lowercased) so `Omkar` and `omkar` are one blobavatar; for case-sensitive ids that normalization silently collides distinct ids — this flag is the fix. A URL has no spelling of this: it is the one flag the endpoint does not share. |
 
 ## Output rules
 
@@ -53,7 +53,7 @@ any failure.
 ## Batch
 
 ```sh
-cut -d, -f1 users.csv | blobatar --stdin -d ./blobatars/ --format png
+cut -d, -f1 users.csv | blobavatar --stdin -d ./blobavatars/ --format png
 ```
 
 One name per line, trimmed, empty lines skipped. Each file is named by a
@@ -63,7 +63,7 @@ characters. Every filename is computed before anything is written: if two
 names map to the same file — or to files differing only by case, which the
 default macOS and Windows volumes would merge — the whole batch aborts with an
 error listing them, and nothing is partially written. An exact duplicate line is the same
-blobatar twice, so it is simply deduped, not a collision.
+blobavatar twice, so it is simply deduped, not a collision.
 
 ## Determinism, in CI
 
@@ -75,19 +75,19 @@ library major moves it — package majors select generations. PNG is visually
 identical, but its bytes are tied to the resvg version in your lockfile — an
 honest split worth knowing before you diff.
 
-The pattern that follows: generate your team's blobatars in the build, commit
+The pattern that follows: generate your team's blobavatars in the build, commit
 them, and pin the generation so diffs stay clean on your schedule, not the
 library's.
 
 ```sh
-blobatar --stdin -d assets/blobatars/ --gen 2 < team.txt
-git diff --exit-code assets/blobatars/   # fails the build if a face changed
+blobavatar --stdin -d assets/blobavatars/ --gen 2 < team.txt
+git diff --exit-code assets/blobavatars/   # fails the build if a face changed
 ```
 
 ## Runtime
 
 Node ≥ 18 or bun. The published package is plain JS with exactly three runtime
-dependencies: `blobatar` (the renderer), `blobatar-v1` (the frozen v1 major
+dependencies: `blobavatar` (the renderer), `blobavatar-v1` (the frozen v1 major
 under an alias, so `--gen 1` renders the real thing), and `@resvg/resvg-js`
 (PNG via native prebuilds — per-platform `optionalDependencies`, no postinstall
 scripts). The CLI never talks to the network, and the endpoint never runs this

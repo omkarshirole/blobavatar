@@ -1,4 +1,4 @@
-name: Deploy blobatar.dev
+name: Deploy omkarshirole.github.io/blobavatar
 
 # Push-to-main rather than tag-driven, unlike `release.yml`.
 #
@@ -14,7 +14,7 @@ on:
     paths:
       - "apps/site/**"
       - "apps/api/**"
-      - "packages/blobatar/**"
+      - "packages/blobavatar/**"
       - ".github/workflows/deploy-site.yml"
   workflow_dispatch:
 
@@ -34,7 +34,7 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # Wrangler resolves `blobatar` through its `exports` map, which points at
+      # Wrangler resolves `blobavatar` through its `exports` map, which points at
       # built JS that is not in the repo. The site build then produces `dist`,
       # which the Worker uploads as its static assets — deploying without it
       # would publish a Worker with no site behind it.
@@ -43,7 +43,7 @@ jobs:
       # endpoint lives — resolves the library through those same `exports`.
       - name: Build
         run: |
-          bun --filter blobatar build
+          bun --filter blobavatar build
           bun run build:site
 
       # The gate. `ci.yml` runs on the PR, but a deploy triggered by
@@ -52,7 +52,7 @@ jobs:
       - name: Site and endpoint tests
         run: |
           bun --filter site test
-          bun --filter blobatar-api test
+          bun --filter blobavatar-api test
 
       # A scoped API token, not a global key: Account → Workers Scripts → Edit,
       # restricted to the one account. Cloudflare has no OIDC trusted publisher

@@ -8,15 +8,15 @@
  * it never imported. So it cannot be deleted to remove the duplication, which
  * leaves keeping the two in step as the only option.
  *
- * `test/blobatar.test.ts` asserts they match, so forgetting this step fails the
+ * `test/blobavatar.test.ts` asserts they match, so forgetting this step fails the
  * release rather than shipping a package that misreports its own version. That
  * is the right failure, and it is still a failure that arrives after the
  * version commit is written — which is why this runs as part of the same
  * command rather than living in a checklist.
  */
 
-const MANIFEST = "packages/blobatar/package.json";
-const SOURCE = "packages/blobatar/src/index.ts";
+const MANIFEST = "packages/blobavatar/package.json";
+const SOURCE = "packages/blobavatar/src/index.ts";
 
 const { version } = (await Bun.file(MANIFEST).json()) as { version: string };
 const source = await Bun.file(SOURCE).text();

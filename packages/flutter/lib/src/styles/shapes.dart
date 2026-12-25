@@ -1,6 +1,6 @@
 /// The silhouette vocabulary.
 ///
-/// Dart port of `packages/blobatar/src/styles/shapes.ts` at blobatar 2.4.0.
+/// Dart port of `packages/blobavatar/src/styles/shapes.ts` at blobavatar 2.4.0.
 ///
 /// A shape is everything the layout needs to draw one silhouette and nothing
 /// about when to draw it: how much of the frame its core body takes, how it

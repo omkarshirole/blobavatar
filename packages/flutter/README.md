@@ -1,7 +1,7 @@
-# blobatar for Dart and Flutter
+# blobavatar for Dart and Flutter
 
-Deterministic geometric blobatars from any string. This is the official
-Dart/Flutter port of [blobatar](https://blobatar.dev), maintained in the
+Deterministic geometric blobavatars from any string. This is the official
+Dart/Flutter port of [blobavatar](https://omkarshirole.github.io/blobavatar), maintained in the
 upstream monorepo with the same frozen generation-2 seed-to-look contract.
 
 The same name and options always produce the same avatar. The port renders
@@ -11,15 +11,15 @@ markup or a web view.
 ## Install
 
 ```sh
-flutter pub add blobatar
+flutter pub add blobavatar
 ```
 
 The package exposes two libraries:
 
-- `package:blobatar/blobatar.dart` contains deterministic normalization,
+- `package:blobavatar/blobavatar.dart` contains deterministic normalization,
   hashing, traits, palette, geometry, expressions, and elapsed-time motion. It
   imports neither Flutter nor `dart:ui`.
-- `package:blobatar/flutter.dart` adds static and animated Flutter widgets,
+- `package:blobavatar/flutter.dart` adds static and animated Flutter widgets,
   painters, and Canvas renderers, and re-exports the common core values.
 
 The published package requires the Flutter SDK because it ships both layers;
@@ -29,13 +29,13 @@ pulling Flutter types into their source.
 ## Static Widget
 
 ```dart
-import 'package:blobatar/flutter.dart';
+import 'package:blobavatar/flutter.dart';
 
-Blobatar(
+Blobavatar(
   name: user.email,
   size: 64,
   semanticLabel: 'Avatar of ${user.displayName}',
-  options: const BlobatarOptions(
+  options: const BlobavatarOptions(
     background: Backdrop.squircle,
     expression: happy,
   ),
@@ -49,21 +49,21 @@ and centers the generation-2 100-by-100 view box inside the largest square.
 ## Animated Widget
 
 ```dart
-AnimatedBlobatar(
+AnimatedBlobavatar(
   name: user.email,
   size: 120,
-  animation: BlobatarAnimation.always,
-  options: const BlobatarOptions(expression: thinking),
+  animation: BlobavatarAnimation.always,
+  options: const BlobavatarOptions(expression: thinking),
 )
 
-AnimatedBlobatar(
+AnimatedBlobavatar(
   name: user.email,
-  animation: BlobatarAnimation.hover,
+  animation: BlobavatarAnimation.hover,
 )
 ```
 
-`BlobatarAnimation.always` runs seeded breathe, bob, blink, and saccade motion
-continuously. `BlobatarAnimation.hover` ramps ambient motion and lift in while
+`BlobavatarAnimation.always` runs seeded breathe, bob, blink, and saccade motion
+continuously. `BlobavatarAnimation.hover` ramps ambient motion and lift in while
 a pointer is over the widget; it stays idle in non-interacted lists. Expression
 changes morph with the upstream timing and easing, including held `thinking`
 seesaw and `mad` tremor loops.
@@ -80,7 +80,7 @@ Options are immutable and forwarded to the core without adapter-specific
 defaults:
 
 ```dart
-BlobatarOptions(
+BlobavatarOptions(
   background: Backdrop.circle,
   hue: 210,
   tone: 0.8,
@@ -114,13 +114,13 @@ All expression values are exported from either library: `idle`, `happy`,
 ## Core API
 
 ```dart
-import 'package:blobatar/blobatar.dart';
+import 'package:blobavatar/blobavatar.dart';
 
-final traits = traitsFor('alain@example.com');
-final layout = layoutFor('alain@example.com');
+final traits = traitsFor('omkar@example.com');
+final layout = layoutFor('omkar@example.com');
 final colors = ramp(210);
 final frame = motionAt(
-  motionSeedsFor('alain@example.com'),
+  motionSeedsFor('omkar@example.com'),
   1200,
   1,
 );
@@ -135,7 +135,7 @@ final frame = motionAt(
 
 ## Parity
 
-The port is pinned to blobatar `2.4.0`, generation 2. That package major owns
+The port is pinned to blobavatar `2.4.0`, generation 2. That package major owns
 the frozen seed-to-look mapping, so adding this SDK does **not** move any
 existing name to a different avatar and does not modify the TypeScript golden
 fixture.
@@ -191,7 +191,7 @@ Flutter 3.27 line and the latest stable Flutter 3.x release.
 
 ## Example
 
-`example/` is an interactive Blobatar Studio for changing the name, shape,
+`example/` is an interactive Blobavatar Studio for changing the name, shape,
 expression, hue, backdrop, and motion mode. It also demonstrates held
 expression loops, a hover-animated gallery, reduced continuous list work, and
 the fixed Claude/Codex web easter eggs.
@@ -225,14 +225,14 @@ Regenerate the reference artifact only from a checkout of the pinned upstream
 release, never from this Dart implementation:
 
 ```sh
-BLOBATAR_TS_SRC=/path/to/blobatar-v2.4.0/packages/blobatar/src \
+BLOBAVATAR_TS_SRC=/path/to/blobavatar-v2.4.0/packages/blobavatar/src \
   bun ../../tools/export-reference-vectors.ts
 ```
 
 ## License and Maintenance
 
-MIT licensed, matching the upstream project. Blobatar was created by Alain;
+MIT licensed, matching the upstream project. Blobavatar was created by Alain;
 the Dart/Flutter implementation is maintained by 404khai with upstream
-approval. The `blobatar` pub.dev name was approved in
+approval. The `blobavatar` pub.dev name was approved in
 [Alain00/blobatar#29](https://github.com/Alain00/blobatar/issues/29). Publishing
 remains manual and is not performed by this repository's npm release workflow.

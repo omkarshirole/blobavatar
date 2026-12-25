@@ -1,11 +1,11 @@
 {
-    "name": "Blobatar Studio",
-    "short_name": "Blobatar",
+    "name": "Blobavatar Studio",
+    "short_name": "Blobavatar",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#f7f7fb",
     "theme_color": "#6c5ce7",
-    "description": "Explore deterministic blobatars, expressions, colors, and motion in Flutter.",
+    "description": "Explore deterministic blobavatars, expressions, colors, and motion in Flutter.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

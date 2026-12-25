@@ -30,12 +30,12 @@ threshold could belong to only one of them. `fit` is a parameter for the same
 reason: gen1 measures the eye cluster against the body radius on one axis, gen2
 against a per-shape face on both, and that difference is frozen into gen1
 forever. It is not a refinement that can be applied retroactively; applying it
-would move every existing gen1 blobatar.
+would move every existing gen1 blobavatar.
 
 The six shared silhouettes turned out to be *identical values* between the two
 generations — same core, same decoration, same paths. Only bands and fit differ.
 
-`blobatar/shapes` and `blobatar/compose` ship this to consumers, so a caller can
+`blobavatar/shapes` and `blobavatar/compose` ship this to consumers, so a caller can
 build their own vocabulary out of geometry whose containment is already proven.
 
 ## Why this was safe to do to a frozen generation
@@ -69,7 +69,7 @@ B instead of 1058, ten silhouettes becoming importable values, and the deletion
 of ~680 lines of duplicated geometry.
 
 Two trims were measured and rejected. Dropping the `name` field from each shape
-saves 45 B and breaks `blobatar/blob`'s `layout` export, whose entire documented
+saves 45 B and breaks `blobavatar/blob`'s `layout` export, whose entire documented
 purpose is bulk filtering seeds by silhouette — not a trade worth making for 45
 B. Making `Deco.extra` lazily allocated came out **1 B worse**, because the
 `?.`/`??` guards in `render` cost more than the empty array they avoid.
@@ -120,25 +120,25 @@ signature grows a third parameter. Deferred deliberately: nothing has needed it
 across two generations, and inventing the knob before there is a second set of
 ranges would be guessing at its shape.
 
-*Be the only generation in a bundle.* `blobatar` is `makeBlobatar(gen1)`, and
+*Be the only generation in a bundle.* `blobavatar` is `makeBlobavatar(gen1)`, and
 that factory is not public, so rendering with a custom generation goes through
-`blobatar(seed, { generation })` and carries gen1's band table and `bodyFit`
+`blobavatar(seed, { generation })` and carries gen1's band table and `bodyFit`
 along with it. This is why `scripts/size.ts` has no "gen2 only" row — it is not
 reachable either. Exporting the factory is the obvious next step and is not
 taken here, because it is a new public entry point in service of a use case
 nobody has asked for yet.
 
 *Guarantee its own identity.* `Generation.id` is still load-bearing —
-`blobatar/react` memoizes on `JSON.stringify` of its options, which drops
+`blobavatar/react` memoizes on `JSON.stringify` of its options, which drops
 functions, so the id is the only thing distinguishing two generations. A
 consumer-composed generation must supply an id nothing else uses, and nothing in
 the library can enforce it. Ids 1 and 2 are taken.
 
 ## The one API change
 
-`blobatar/blob` exported `type Shape = "round" | "organic" | …`, the union of
+`blobavatar/blob` exported `type Shape = "round" | "organic" | …`, the union of
 gen1's six names. `Shape` is now the better claim on the word — it means a
-silhouette *value*, exported from `blobatar/shapes` — so the union was renamed
+silhouette *value*, exported from `blobavatar/shapes` — so the union was renamed
 to `ShapeName`, with `Shape` kept as a deprecated alias. Nothing breaks; types
 cost no bytes.
 

@@ -162,7 +162,7 @@ describe("the fixture is a wall that could have happened", () => {
    * Wide bounds, because the generator is stochastic and this is a guard
    * against a change that moves it by an order of magnitude, not a golden file.
    */
-  test("it is thousands of blobatars, with room between them", () => {
+  test("it is thousands of blobavatars, with room between them", () => {
     expect(made.length).toBeGreaterThan(4000);
 
     const taken = new Set(made.map((p) => `${p.x},${p.y}`));

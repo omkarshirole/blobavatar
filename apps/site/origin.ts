@@ -8,7 +8,7 @@
  * resolution it exists for.
  *
  * This used to live in `build.ts` as a string rewrite over the built document —
- * `content="/` became `content="https://blobatar.dev/`, narrow on purpose
+ * `content="/` became `content="https://omkarshirole.github.io/blobavatar/`, narrow on purpose
  * because that was the shape only the OG tags had. JSON-LD ended that: its URLs
  * sit inside a JSON string, not a `content` attribute, and widening the rewrite
  * to reach them would have meant matching `"url":"/` and `href="/` too, each
@@ -28,8 +28,8 @@
  * own cards. The dev server picks it up too, so a page served from localhost
  * says so in its canonical rather than pointing a crawler at production.
  *
- * The apex rather than `www`, matching the canonical the redirect rule sends
- * traffic to. Both hostnames are custom domains in `wrangler.jsonc`.
+ * On GitHub Pages the site sits under a sub-path, and `build.ts` takes that
+ * prefix from this URL.
  */
 /*
  * Guarded on `typeof process` because this module is imported by a *page* as
@@ -40,16 +40,21 @@
  */
 export const ORIGIN =
   (typeof process === "undefined" ? undefined : process.env.SITE_URL) ??
-  "https://blobatar.dev";
+  "https://omkarshirole.github.io/blobavatar";
 
 /** A root-relative path, as the absolute URL a crawler can use. */
 export const absolute = (path: string) => `${ORIGIN}${path}`;
 
 /** The repository, which is the same fact in a dozen places otherwise. */
-export const REPO = "https://github.com/Alain00/blobatar";
+export const REPO = "https://github.com/omkarshirole/blobavatar";
 
-/** The package on npm — `sameAs` for the identity, `downloadUrl` for the app. */
-export const NPM = "https://www.npmjs.com/package/blobatar";
+/**
+ * Where the avatar endpoint answers.
+ *
+ * GitHub Pages serves files only, so this site has no endpoint of its own and
+ * its examples name a placeholder: deploy `apps/api` and put your host here.
+ */
+export const API_ORIGIN = "https://your-worker.workers.dev";
 
 /** Issues: the front door for anything about the library or the endpoint. */
 export const ISSUES = `${REPO}/issues`;
@@ -57,12 +62,10 @@ export const ISSUES = `${REPO}/issues`;
 /**
  * The maintainer, elsewhere.
  *
- * No email anywhere on this site, deliberately. blobatar is a library with one
+ * No email anywhere on this site, deliberately. blobavatar is a library with one
  * developer behind it, not a business with a support desk, and publishing a
- * personal address on a crawled page buys a contact route that GitHub and X
- * already provide — at the price of putting it in front of every harvester
+ * personal address on a crawled page buys a contact route that GitHub
+ * already provides — at the price of putting it in front of every harvester
  * that reads a page looking for one.
  */
-export const GITHUB_PROFILE = "https://github.com/Alain00";
-export const X_HANDLE = "@alain_0012";
-export const X_PROFILE = "https://x.com/alain_0012";
+export const GITHUB_PROFILE = "https://github.com/omkarshirole";

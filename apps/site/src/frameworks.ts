@@ -43,7 +43,7 @@ export interface FrameworkInfo {
    * Packages the adapter needs beside it that are not core.
    *
    * Empty for every web adapter: they render markup, and the only unmet peer a
-   * paste could produce is `blobatar` itself, which `installFor` already names.
+   * paste could produce is `blobavatar` itself, which `installFor` already names.
    * React Native draws through `react-native-svg`, which is a native module the
    * app links rather than something the package could bundle, so an install
    * that omits it produces a component that cannot render.
@@ -62,15 +62,15 @@ export interface FrameworkInfo {
 }
 
 export const FRAMEWORKS: readonly FrameworkInfo[] = [
-  { id: "react", pkg: "@blobatar/react", file: "Blobatar.tsx", flavor: "jsx" },
-  { id: "vue", pkg: "@blobatar/vue", file: "Blobatar.vue", flavor: "vue" },
-  { id: "svelte", pkg: "@blobatar/svelte", file: "Blobatar.svelte", flavor: "svelte" },
-  { id: "solid", pkg: "@blobatar/solid", file: "Blobatar.tsx", flavor: "jsx" },
-  { id: "preact", pkg: "@blobatar/preact", file: "Blobatar.tsx", flavor: "jsx" },
+  { id: "react", pkg: "@blobavatar/react", file: "Blobavatar.tsx", flavor: "jsx" },
+  { id: "vue", pkg: "@blobavatar/vue", file: "Blobavatar.vue", flavor: "vue" },
+  { id: "svelte", pkg: "@blobavatar/svelte", file: "Blobavatar.svelte", flavor: "svelte" },
+  { id: "solid", pkg: "@blobavatar/solid", file: "Blobavatar.tsx", flavor: "jsx" },
+  { id: "preact", pkg: "@blobavatar/preact", file: "Blobavatar.tsx", flavor: "jsx" },
   {
     id: "react-native",
-    pkg: "@blobatar/react-native",
-    file: "Blobatar.tsx",
+    pkg: "@blobavatar/react-native",
+    file: "Blobavatar.tsx",
     flavor: "jsx",
     peers: ["react-native-svg"],
     native: true,
@@ -88,7 +88,7 @@ export const infoFor = (id: Framework): FrameworkInfo => BY_ID.get(id) ?? FRAMEW
  * Both packages, in the order you install them.
  *
  * Core is not a transitive dependency of an adapter — every adapter declares it
- * as a peer (`"blobatar": "2.x"`), so it has to be named here or the paste
+ * as a peer (`"blobavatar": "2.x"`), so it has to be named here or the paste
  * produces an unmet peer warning and no renderer. See the adapters'
  * `//peerDependencies` note.
  */
@@ -121,7 +121,7 @@ export function installFor(id: Framework, pm: Manager = "bun"): string {
   const { pkg, peers } = infoFor(id);
   if (pm === "shadcn") return SHADCN_ADD;
   const verb = pm === "npm" ? "npm i" : `${pm} add`;
-  return [verb, "blobatar", pkg, ...(peers ?? [])].join(" ");
+  return [verb, "blobavatar", pkg, ...(peers ?? [])].join(" ");
 }
 
 /**
@@ -129,12 +129,12 @@ export function installFor(id: Framework, pm: Manager = "bun"): string {
  *
  * A manager rather than a sixth row in the table above, and the difference is
  * not pedantry: every row there is an adapter, spelled the same way — a package
- * you install and a `Blobatar` you import. This is a distribution channel for
+ * you install and a `Blobavatar` you import. This is a distribution channel for
  * the React one, so it sits on the axis that already means "how do I get it".
  * A row would have made both snippet generators emit it, including the
- * editor's, where twenty tuned axes would have to nest inside a `blobatar` prop.
+ * editor's, where twenty tuned axes would have to nest inside a `blobavatar` prop.
  *
- * The direct URL rather than the two-step `registry add @blobatar=…` the READMEs
+ * The direct URL rather than the two-step `registry add @blobavatar=…` the READMEs
  * teach. Both work; this one is a single line, and a hero is not where somebody
  * registers a namespace they have not decided to use yet.
  *
@@ -142,7 +142,7 @@ export function installFor(id: Framework, pm: Manager = "bun"): string {
  * publishes. It is a hardcoded string against a JSON file two directories up,
  * which is precisely the pair that drifts.
  */
-export const SHADCN_ADD = "npx shadcn@latest add https://blobatar.dev/r/avatar.json";
+export const SHADCN_ADD = "npx shadcn@latest add https://omkarshirole.github.io/blobavatar/r/avatar.json";
 
 /**
  * What the shadcn item installs into your tree, which is not a package import.
@@ -151,7 +151,7 @@ export const SHADCN_ADD = "npx shadcn@latest add https://blobatar.dev/r/avatar.j
  * manager is the only one on the page that imports from `@/` rather than from
  * a published name — and the only one whose filename is theirs to change.
  */
-export const SHADCN_FILE = "blobatar.tsx";
+export const SHADCN_FILE = "blobavatar.tsx";
 
 /**
  * A string-valued attribute.
@@ -233,7 +233,7 @@ export const objectKey = (flavor: Flavor, k: string) =>
  * element is a comment; the identical line inside a Svelte or Vue template is
  * text, and it renders — so a snippet that took the JSX spelling everywhere
  * would paste into a Vue app and draw its own annotation on the page next to
- * the blobatar. Inside `<script>` the JS spelling is correct and this helper is
+ * the blobavatar. Inside `<script>` the JS spelling is correct and this helper is
  * not the one to reach for.
  */
 export const comment = (flavor: Flavor, text: string) =>

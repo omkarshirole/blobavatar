@@ -8,7 +8,7 @@
  * a pair of eyes points, frame by frame, out of a pointer position and a caret
  * offset, and the only honest oracle for that is a browser with both.
  *
- * So this is the same shape as `packages/blobatar/scripts/probe-compose.ts` and
+ * So this is the same shape as `packages/blobavatar/scripts/probe-compose.ts` and
  * `apps/video/scripts/check-watch.ts`: bundle the real source, drive it in
  * headless Chrome, assert on what moved. It is deliberately not a `bun test`
  * file — it needs a browser on the machine, and a test that silently skips when
@@ -30,9 +30,9 @@
  *  5. Revealing the password sends the eyes home and changes the pose.
  *
  * And one that is not about this component at all: the hook's `lookAt` *option*
- * aims a blobatar on mount and re-aims it when it changes. That belongs here
+ * aims a blobavatar on mount and re-aims it when it changes. That belongs here
  * because this is the only browser in this repo's gates that runs React, and
- * because `Hero.tsx` is the consumer — the front page's blobatar follows the
+ * because `Hero.tsx` is the consumer — the front page's blobavatar follows the
  * cursor through that option and nothing else would notice it stopping, since
  * a face that holds still renders perfectly.
  */
@@ -50,8 +50,8 @@ writeFileSync(
   entry,
   `import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Blobatar } from "@blobatar/react";
-import { useGaze } from "@blobatar/react/gaze";
+import { Blobavatar } from "@blobavatar/react";
+import { useGaze } from "@blobavatar/react/gaze";
 import { PasswordField } from "../../registry/password-field";
 /*
  * The app's own stylesheet, and it is load-bearing rather than cosmetic.
@@ -64,8 +64,8 @@ import { PasswordField } from "../../registry/password-field";
  * from production is measuring a different subject.
  */
 import "../../styles.css";
-import "blobatar/motion.css";
-import "blobatar/gaze.css";
+import "blobavatar/motion.css";
+import "blobavatar/gaze.css";
 
 type R = { name: string; ok: boolean; detail: string };
 const results: R[] = [];
@@ -77,7 +77,7 @@ const settle = async (n = 40) => { for (let i = 0; i < n; i++) await frame(); };
 
 const host = document.createElement("div");
 document.body.appendChild(host);
-createRoot(host).render(<PasswordField name="alain00" size={160} />);
+createRoot(host).render(<PasswordField name="omkar" size={160} />);
 
 (async () => {
   try {
@@ -197,7 +197,7 @@ createRoot(host).render(<PasswordField name="alain00" size={160} />);
    * with a target that changes does. The option is what a component with one
    * that does not does — \`Hero.tsx\` on the front page is exactly this, and
    * nothing else in this repo would notice if it stopped working, because a
-   * blobatar that quietly holds still renders perfectly.
+   * blobavatar that quietly holds still renders perfectly.
    *
    * Two halves, and the second is the one worth the setup: the option has to be
    * *re-applied* when it changes rather than read once on mount, because an
@@ -213,7 +213,7 @@ createRoot(host).render(<PasswordField name="alain00" size={160} />);
       const [target, setTarget] = useState<"pointer" | "rest">("pointer");
       set = setTarget;
       const { ref } = useGaze({ travel: 16, lookAt: target });
-      return <Blobatar ref={ref} name="alain00" size={160} animate="always" />;
+      return <Blobavatar ref={ref} name="omkar" size={160} animate="always" />;
     }
     createRoot(spot).render(<Declared />);
     await settle(8);
@@ -269,7 +269,7 @@ createRoot(host).render(<PasswordField name="alain00" size={160} />);
   try {
     const spot = document.createElement("div");
     document.body.appendChild(spot);
-    createRoot(spot).render(<PasswordField name="alain00" />);
+    createRoot(spot).render(<PasswordField name="omkar" />);
     await settle(8);
 
     const input = spot.querySelector("input") as HTMLInputElement;

@@ -2,8 +2,8 @@
  * Offscreen culling for the tuning grid, as two candidates rather than one.
  *
  * The gaze layer was never the expensive part. With gaze switched off, four
- * hundred blobatars on `animate="always"` already run at ~6fps, because seven
- * CSS animations per blobatar are seven animations the style engine ticks every
+ * hundred blobavatars on `animate="always"` already run at ~6fps, because seven
+ * CSS animations per blobavatar are seven animations the style engine ticks every
  * frame whether or not anybody can see them. Culling attacks that number
  * instead of the 10-20% gaze adds on top of it.
  *
@@ -30,7 +30,7 @@
  *
  * Headless Chrome, software raster, 1440x900, 64px cells, n=200, `animate="hover"`,
  * so read the shape rather than the absolute values. "in grid" sweeps the pointer
- * across the cells; "over header" moves it without ever hovering a blobatar,
+ * across the cells; "over header" moves it without ever hovering a blobavatar,
  * which separates the hover trail from the gaze writes.
  *
  *                        still   in grid   over header
@@ -46,7 +46,7 @@
  *
  * The offscreen pair is a much smaller lever and only bites once the grid is
  * taller than the window: at 64px cells a 1440x900 viewport holds about two
- * hundred blobatars, so below that count there is nothing offscreen to cull and
+ * hundred blobavatars, so below that count there is nothing offscreen to cull and
  * both are worth exactly zero. Where there is something, at n=400, `pause` took
  * 6fps to 8 and `auto` measured level or slightly *worse* — its relevancy
  * tracking and containment are not free, and skipping paint is worth less with
@@ -56,8 +56,8 @@
  * ## What both of them cost, which is not nothing
  *
  * `idle.ts` opens by saying the whole idle layer is a pure function of time, and
- * that two blobatars agreeing about the clock agree about everything. **Pausing
- * breaks that.** A blobatar parked for three seconds comes back three seconds
+ * that two blobavatars agreeing about the clock agree about everything. **Pausing
+ * breaks that.** A blobavatar parked for three seconds comes back three seconds
  * behind its neighbours, so the field is no longer a function of the clock, it
  * is a function of the clock and of what has been on screen.
  *

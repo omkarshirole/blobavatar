@@ -1,20 +1,20 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    // `blobatar/*` aliases resolve the library from source rather than through
+    // `blobavatar/*` aliases resolve the library from source rather than through
     // its `exports`, which point at built JS. See `apps/demo/tsconfig.json`.
     "paths": {
       "@/*": ["./src/*"],
-      "blobatar": ["../../packages/blobatar/src/index.ts"],
-      "blobatar/blob": ["../../packages/blobatar/src/blob.ts"],
-      "blobatar/uri": ["../../packages/blobatar/src/uri.ts"],
-      "blobatar/expression": ["../../packages/blobatar/src/expression.ts"],
-      "@blobatar/react": ["../../packages/react/src/index.tsx"],
-      "@blobatar/react/gaze": ["../../packages/react/src/gaze.ts"],
-      "blobatar/react": ["../../packages/blobatar/src/react.tsx"],
-      "blobatar/gaze": ["../../packages/blobatar/src/gaze.ts"],
-      "blobatar/motion.css": ["../../packages/blobatar/src/motion.css"],
-      "blobatar/gaze.css": ["../../packages/blobatar/src/gaze.css"]
+      "blobavatar": ["../../packages/blobavatar/src/index.ts"],
+      "blobavatar/blob": ["../../packages/blobavatar/src/blob.ts"],
+      "blobavatar/uri": ["../../packages/blobavatar/src/uri.ts"],
+      "blobavatar/expression": ["../../packages/blobavatar/src/expression.ts"],
+      "@blobavatar/react": ["../../packages/react/src/index.tsx"],
+      "@blobavatar/react/gaze": ["../../packages/react/src/gaze.ts"],
+      "blobavatar/react": ["../../packages/blobavatar/src/react.tsx"],
+      "blobavatar/gaze": ["../../packages/blobavatar/src/gaze.ts"],
+      "blobavatar/motion.css": ["../../packages/blobavatar/src/motion.css"],
+      "blobavatar/gaze.css": ["../../packages/blobavatar/src/gaze.css"]
     }
   },
   // `bun-env.d.ts` carries the ambient `*.css` / `*.svg` declarations. It

@@ -1,8 +1,8 @@
 # Adapters are their own packages, added without a major
 
-Every framework adapter is now its own published package — `@blobatar/react`,
-`@blobatar/vue`, and the ones that follow — peer-depending on `blobatar` and
-sharing its version. `blobatar/react` and `blobatar/vue` remain, deprecated and
+Every framework adapter is now its own published package — `@blobavatar/react`,
+`@blobavatar/vue`, and the ones that follow — peer-depending on `blobavatar` and
+sharing its version. `blobavatar/react` and `blobavatar/vue` remain, deprecated and
 frozen, so nothing installed today breaks. The change is **additive**, ships in
 a minor, and consumers move an import at a time.
 
@@ -16,7 +16,7 @@ This is not speculative: an earlier attempt to add three adapters as subpaths
 gave up on the transforms and hand-rolled `document.createElementNS` instead,
 shipping a Preact adapter that rendered an empty string.
 
-And every consumer of `blobatar` would see an optional-peer list naming every
+And every consumer of `blobavatar` would see an optional-peer list naming every
 framework the library has ever supported, whether they use one or none.
 
 Splitting buys neither of those back in bytes — subpath exports already gave
@@ -27,7 +27,7 @@ scarce.
 ## Why not spend a major on it
 
 A clean break was built first: implementations moved out of core,
-`blobatar/react` deleted, core's peer list emptied, a codemod for the import
+`blobavatar/react` deleted, core's peer list emptied, a codemod for the import
 rewrite. It works, and it was rejected on what it would cost a consumer.
 
 ADR-0008 makes the package major the generation selector, so a major is how
@@ -44,8 +44,8 @@ major anyway. Until then a consumer migrates when it suits them, or not at all.
 ## Consequences
 
 **Core's peer list is frozen at `react` and `vue`, and this is the rule that
-matters most.** No third subpath is ever added beside them. `@blobatar/svelte`,
-`@blobatar/solid` and `@blobatar/preact` have no `blobatar/svelte` counterpart
+matters most.** No third subpath is ever added beside them. `@blobavatar/svelte`,
+`@blobavatar/solid` and `@blobavatar/preact` have no `blobavatar/svelte` counterpart
 and must not grow one — the moment they do, the peer list starts growing again
 and the reason for splitting is gone. The two that exist are a legacy artifact,
 not a pattern.
@@ -54,16 +54,16 @@ That does leave two adapters reachable by two names for one major, and one tier
 of adapters that predates the split. The asymmetry is real and it is bounded:
 it belongs to what already shipped, never to what is added next.
 
-`@blobatar/react` and `@blobatar/vue` re-export core's subpaths rather than
+`@blobavatar/react` and `@blobavatar/vue` re-export core's subpaths rather than
 holding the components, and the direction is forced. Core cannot depend on a
 package that peer-depends on core, and shipping a second copy of a component
 from core would be two definitions drifting inside one release. So while
-`blobatar/react` exists, the component lives with it, and the new package is
+`blobavatar/react` exists, the component lives with it, and the new package is
 the alias. At v3 they trade places.
 
-`blobatar/internal` (`_parts`, `_layout`, `serializeVars`) exists for the
+`blobavatar/internal` (`_parts`, `_layout`, `serializeVars`) exists for the
 adapters that are not aliases. Its shape changes only on a major together with
-every `@blobatar/*` package — truthful only because the set releases in
+every `@blobavatar/*` package — truthful only because the set releases in
 lockstep, and useless as a general-purpose API, which its own header says.
 
 Lockstep is enforced from both ends because neither is sufficient. `fixed` in
@@ -77,7 +77,7 @@ permit the mixed pair the range exists to forbid.
 The cross-adapter equivalence test moved to `packages/harness`, private and
 never published, and now imports adapters **by package name** so it resolves
 through their real `exports` maps and built `dist`. That earned itself
-immediately: the first build of `@blobatar/react` emitted `export{a as Blobatar}`
+immediately: the first build of `@blobavatar/react` emitted `export{a as Blobavatar}`
 with no `a` — the Bun re-export bug `VERSION` documents in `src/index.ts`, which
 turns out **not** to require `splitting: true` as that note claims.
 

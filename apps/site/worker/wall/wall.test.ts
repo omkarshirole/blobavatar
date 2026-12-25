@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { decodeChunk } from "../../src/wall/chunk";
 import { CAPACITY, FIRST, REACH, cellIndex, chunkKey, chunkOf } from "../../src/wall/geometry";
-import { wall, type BlobatarEnv } from "./index";
+import { wall, type BlobavatarEnv } from "./index";
 import { COOKIE } from "./identity";
 import { TEST_SECRET } from "./turnstile";
 import { sqliteD1 } from "./sqlite";
@@ -19,17 +19,17 @@ import { sqliteD1 } from "./sqlite";
  * `verifyTurnstile` call itself is still exercised.
  */
 
-const ORIGIN = "https://blobatar.dev";
+const ORIGIN = "https://blobavatar.test";
 const IP = "203.0.113.7";
 
-let env: BlobatarEnv & { raw: ReturnType<typeof sqliteD1>["raw"] };
+let env: BlobavatarEnv & { raw: ReturnType<typeof sqliteD1>["raw"] };
 let fetches: Request[] = [];
 const realFetch = globalThis.fetch;
 
 beforeEach(() => {
   const db = sqliteD1();
   env = {
-    BLOBATAR: db,
+    BLOBAVATAR: db,
     raw: db.raw,
     WALL_SECRET: "pepper",
     TURNSTILE_SECRET: TEST_SECRET,
@@ -99,7 +99,7 @@ describe("the empty wall", () => {
     expect(index).toEqual({ r: "0_0", n: 0, v: {}, f: [] });
   });
 
-  test("the first blobatar goes at the origin, and nowhere else", async () => {
+  test("the first blobavatar goes at the origin, and nowhere else", async () => {
     const refused = await post(placement(4, 4));
     expect(refused!.status).toBe(409);
     expect(await refused!.json()).toEqual({ error: "unplaceable", nearest: FIRST });
@@ -271,7 +271,7 @@ describe("the guards", () => {
   test("names people actually have are not refused", async () => {
     for (const seed of ["José", "Anne-Marie", "O'Neill", "Bùi", "R2D2", "李雷"]) {
       const db = sqliteD1();
-      env.BLOBATAR = db;
+      env.BLOBAVATAR = db;
       env.raw = db.raw;
       expect((await post(placement(FIRST.x, FIRST.y, { seed })))!.status).toBe(201);
     }
@@ -403,7 +403,7 @@ describe("the edge cache", () => {
   /** A database that fails if anything asks it anything. The only way to prove
    * a hit cost no read is to make a read impossible. */
   const unplugged = () => {
-    env.BLOBATAR = new Proxy({} as typeof env.BLOBATAR, {
+    env.BLOBAVATAR = new Proxy({} as typeof env.BLOBAVATAR, {
       get() {
         throw new Error("the database was asked");
       },

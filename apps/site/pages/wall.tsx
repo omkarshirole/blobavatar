@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Blobatar } from "@blobatar/react";
+import { Blobavatar } from "@blobavatar/react";
 import {
   Popover,
   PopoverAnchor,
@@ -46,7 +46,7 @@ type Focus =
   | { kind: "place"; cell: Cell; at: At }
   | { kind: "who"; placement: Inspected; at: At };
 
-/** Where this browser remembers its own blobatar, so that "Find mine" needs no
+/** Where this browser remembers its own blobavatar, so that "Find mine" needs no
  * request on the device that placed it. The cookie behind `/wall/mine` is the
  * slow path, for a second device or a cleared browser. */
 const REMEMBERED = "wall:mine";
@@ -77,7 +77,7 @@ function WallPreview() {
   const onTrack = useCallback((at: At | null) => track.current?.(at), []);
 
   /*
-   * Where this browser's own blobatar is: local first, cookie second.
+   * Where this browser's own blobavatar is: local first, cookie second.
    *
    * The cookie round trip happens once, on a page that has nothing remembered
    * — which is the second device, and the case the token exists for.
@@ -96,7 +96,7 @@ function WallPreview() {
    *
    * Two fields for the name rather than one: `seed` always has a value, because
    * an empty cell still has to draw *something* and that something is a chosen
-   * blobatar rather than whatever an arbitrary word hashes to; `label` is empty
+   * blobavatar rather than whatever an arbitrary word hashes to; `label` is empty
    * until somebody types, so the fallback seed is never printed as a name.
    *
    * Memoised: it is read by the draw loop, and a fresh object every render is
@@ -117,7 +117,7 @@ function WallPreview() {
    * The panel is docked to one side, so a cell left where it was clicked is
    * underneath the panel as often as not — and the arrow drawn between them
    * would be a stub across a corner. Flying it to a known point makes the whole
-   * composition the same every time: panel here, blobatar there, arrow between.
+   * composition the same every time: panel here, blobavatar there, arrow between.
    */
   const onPick = useCallback((cell: Cell, at: At) => {
     setFocus({ kind: "place", cell, at });
@@ -139,7 +139,7 @@ function WallPreview() {
    * it, which is the one place this deviates from what the wall's own comments
    * describe as optimistic. The reason is that the answer can move the cell:
    * a placement refused for being taken, or walked back to placeable ground,
-   * would otherwise have to be drawn and then undrawn, and a blobatar that
+   * would otherwise have to be drawn and then undrawn, and a blobavatar that
    * appears and vanishes is worse than one that takes a moment. Against the
    * fixture there is no server and it is immediate.
    */
@@ -226,7 +226,7 @@ function WallPreview() {
         <PopoverContent side="top" sideOffset={40} className="w-auto">
           {focus?.kind === "who" && (
             <div className="flex items-center gap-3">
-              <Blobatar
+              <Blobavatar
                 name={focus.placement.seed}
                 expression={faceOf(focus.placement.expression)}
                 style={{ width: 44, height: 44 }}

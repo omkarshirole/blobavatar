@@ -1,7 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    // Emptied deliberately. Declarations must resolve `blobatar` through its
+    // Emptied deliberately. Declarations must resolve `blobavatar` through its
     // real `exports` map rather than the source alias development uses, or the
     // emitted `.d.ts` would reference paths that exist only inside this repo.
     "paths": {},

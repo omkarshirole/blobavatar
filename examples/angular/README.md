@@ -1,6 +1,6 @@
-# @blobatar/angular example
+# @blobavatar/angular example
 
-An Angular 19 app with SSR, for trying `@blobatar/angular` the way a consumer
+An Angular 19 app with SSR, for trying `@blobavatar/angular` the way a consumer
 installs it. One page covers static avatars, options, animation, expressions
 and gaze.
 
@@ -12,7 +12,7 @@ out of this checkout, so it exercises what would actually be published.
 From this directory:
 
 ```sh
-bun run vendor     # build + pack blobatar and @blobatar/angular into vendor/
+bun run vendor     # build + pack blobavatar and @blobavatar/angular into vendor/
 npm install
 npm start          # http://localhost:4200
 ```
@@ -31,4 +31,4 @@ To check server rendering, `npm run build` prerenders the page, and
 - **Gaze:** the first face follows the pointer. The second looks at whichever
   input has focus.
 - **SSR:** in the prerendered `dist/angular-demo/browser/index.html`, animated
-  blobatars are already drawn, and the hostile `title` is escaped.
+  blobavatars are already drawn, and the hostile `title` is escaped.

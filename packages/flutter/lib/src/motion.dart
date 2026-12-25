@@ -1,4 +1,4 @@
-/// Deterministic elapsed-time motion for generation-2 blobatars.
+/// Deterministic elapsed-time motion for generation-2 blobavatars.
 ///
 /// This is the arithmetic counterpart of `motion.css`: every loop is a pure
 /// function of the shared elapsed clock, per-seed timing, ambient amplitude,
@@ -9,7 +9,7 @@ library;
 import 'expression.dart';
 import 'traits.dart';
 
-/// Seeded periods, phases, and look direction for one blobatar.
+/// Seeded periods, phases, and look direction for one blobavatar.
 class MotionSeeds {
   /// Breathing phase offset in milliseconds.
   final int phase;
@@ -198,7 +198,7 @@ MotionSeeds motionSeeds(Traits traits) {
   );
 }
 
-/// Derives one blobatar's motion values from its seed and trait options.
+/// Derives one blobavatar's motion values from its seed and trait options.
 MotionSeeds motionSeedsFor(
   String name, {
   bool normalize = true,

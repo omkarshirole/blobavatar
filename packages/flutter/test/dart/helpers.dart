@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:blobatar/blobatar.dart';
+import 'package:blobavatar/blobavatar.dart';
 import 'package:test/test.dart';
 
 /// The cross-language fixture, exported once from the TypeScript
-/// implementation at blobatar 2.4.0 by `tools/export-reference-vectors.ts`.
+/// implementation at blobavatar 2.4.0 by `tools/export-reference-vectors.ts`.
 final Map<String, dynamic> vectors = loadVectors();
 
 Map<String, dynamic> loadVectors() {
@@ -58,8 +58,8 @@ void expectEye(Eye actual, Map<String, dynamic> expected, String what) {
       reason: '$what.rot');
 }
 
-/// Rebuilds [BlobatarOptions] from a fixture case's `options` object.
-BlobatarOptions optionsFromJson(Map<String, dynamic> json) {
+/// Rebuilds [BlobavatarOptions] from a fixture case's `options` object.
+BlobavatarOptions optionsFromJson(Map<String, dynamic> json) {
   Map<String, Object>? traits;
   if (json['traits'] != null) {
     traits = (json['traits'] as Map<String, dynamic>).map((k, v) {
@@ -69,7 +69,7 @@ BlobatarOptions optionsFromJson(Map<String, dynamic> json) {
       return MapEntry(k, (v as num).toDouble());
     });
   }
-  return BlobatarOptions(
+  return BlobavatarOptions(
     traits: traits,
     hue: (json['hue'] as num?)?.toDouble(),
     tone: (json['tone'] as num?)?.toDouble(),

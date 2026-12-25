@@ -1,7 +1,7 @@
 /**
- * `MorphingBlobatar` settles onto the blobatar `Blobatar` draws.
+ * `MorphingBlobavatar` settles onto the blobavatar `Blobavatar` draws.
  *
- * The oracle, stated once: **at a frozen pose, an animated blobatar's rendered
+ * The oracle, stated once: **at a frozen pose, an animated blobavatar's rendered
  * geometry must equal the static one's.** Core asserts that as arithmetic in
  * `test/morph.test.ts`, over every pose and four hundred seeds, which is the
  * wide and cheap half. This is the narrow and real half: it asserts the
@@ -35,8 +35,8 @@
 import { describe, expect, test } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Blobatar, MorphingBlobatar } from "@blobatar/react-native";
-import { AnimatedBlobatar } from "@blobatar/react-native/animated";
+import { Blobavatar, MorphingBlobavatar } from "@blobavatar/react-native";
+import { AnimatedBlobavatar } from "@blobavatar/react-native/animated";
 import {
   happy,
   love,
@@ -49,7 +49,7 @@ import {
   thinking,
   unsure,
   wink,
-} from "blobatar/expression";
+} from "blobavatar/expression";
 
 /** A 2×3 affine matrix, in SVG's own column order. */
 type M = [number, number, number, number, number, number];
@@ -217,8 +217,8 @@ test("the parser refuses markup it does not fully understand", () => {
  * rendered nothing would agree with a static one about nothing and pass every
  * comparison below.
  */
-test("MorphingBlobatar renders a blobatar at all", () => {
-  const prims = render(MorphingBlobatar, { name: "alain", size: 40, expression: mad });
+test("MorphingBlobavatar renders a blobavatar at all", () => {
+  const prims = render(MorphingBlobavatar, { name: "alain", size: 40, expression: mad });
   expect(prims.length).toBeGreaterThan(2);
   expect(prims.filter(p => p.tag === "path").length).toBeGreaterThan(2);
   expect(prims.every(p => p.fill.startsWith("#"))).toBe(true);
@@ -231,19 +231,19 @@ test("MorphingBlobatar renders a blobatar at all", () => {
 test("it carries the pose on groups rather than in the path data", () => {
   // The property that makes a morph affordable at all, and the one thing this
   // file can check that no comparison of resolved coordinates can: the eye
-  // paths must be the blobatar's *drawn* eyes, identical to the ones an
-  // expressionless blobatar has, with everything the pose does living on a
+  // paths must be the blobavatar's *drawn* eyes, identical to the ones an
+  // expressionless blobavatar has, with everything the pose does living on a
   // wrapper. If a future change goes back to re-baking geometry per frame this
   // is what notices.
   const markup = renderToStaticMarkup(
-    createElement(MorphingBlobatar as never, {
+    createElement(MorphingBlobavatar as never, {
       name: "alain",
       size: 40,
       expression: mad,
     } as never),
   );
   const bare = renderToStaticMarkup(
-    createElement(MorphingBlobatar as never, { name: "alain", size: 40 } as never),
+    createElement(MorphingBlobavatar as never, { name: "alain", size: 40 } as never),
   );
   const paths = (t: string) => [...t.matchAll(/<path d="([^"]*)"/g)].map(m => m[1]);
   expect(paths(markup)).toEqual(paths(bare));
@@ -262,8 +262,8 @@ test("it carries the pose on groups rather than in the path data", () => {
  * that gets resolved into coordinates and compared to a rounding step.
  */
 function agree(seed: string, name: string, props: Record<string, unknown>) {
-  const want = render(Blobatar, props);
-  const got = render(MorphingBlobatar, props);
+  const want = render(Blobavatar, props);
+  const got = render(MorphingBlobavatar, props);
   const why = `${seed} ${name}`;
 
   expect(got.length, why).toBe(want.length);
@@ -299,7 +299,7 @@ function agree(seed: string, name: string, props: Record<string, unknown>) {
   });
 }
 
-describe("a settled morph draws the static blobatar", () => {
+describe("a settled morph draws the static blobavatar", () => {
   for (const [name, expression] of POSES) {
     test(name, () => {
       for (const seed of SEEDS) agree(seed, name, { name: seed, size: 40, expression });
@@ -318,14 +318,14 @@ describe("a settled morph draws the static blobatar", () => {
 
 test("a different name is a different creature, not a morph", () => {
   // The distinction the component draws between changing an expression and
-  // being handed a different blobatar, asserted from the outside: rendering
-  // another name has to produce that name's blobatar outright, colours
+  // being handed a different blobavatar, asserted from the outside: rendering
+  // another name has to produce that name's blobavatar outright, colours
   // included. React reuses a component across new list data routinely, and
   // without the cut the geometry would snap while one person's palette eased
   // into another's.
   //
   // A server render only ever produces the mount state, so what this can check
-  // is that mounting with any name gives that name's blobatar exactly. The
+  // is that mounting with any name gives that name's blobavatar exactly. The
   // interesting half, a *change* of name on a mounted component, is one of the
   // things `apps/example-native` exists for.
   for (const seed of SEEDS) agree(seed, "swap", { name: seed, size: 40, expression: mad });
@@ -333,7 +333,7 @@ test("a different name is a different creature, not a morph", () => {
 
 describe("it takes the same options the still one does", () => {
   // Not the full `CASES` matrix, which the sibling file already runs against
-  // `@blobatar/react`. What is worth checking here is only that the split into
+  // `@blobavatar/react`. What is worth checking here is only that the split into
   // two components did not leave one of them reading options the other does
   // not: they share `split`, and this is what says so.
   const OPTS: Record<string, unknown>[] = [
@@ -361,21 +361,21 @@ describe("it takes the same options the still one does", () => {
 });
 
 /**
- * `AnimatedBlobatar`, which is the third tier and the one that cannot be
+ * `AnimatedBlobavatar`, which is the third tier and the one that cannot be
  * checked in motion here.
  *
  * A server render produces the mount frame and nothing after it, so what this
  * can hold is the property that matters most and is easiest to lose: **an
- * animated blobatar that has not been told to animate is a still one.** Every
+ * animated blobavatar that has not been told to animate is a still one.** Every
  * ambient layer is multiplied by an amplitude that starts at zero, so the six
  * levels of group it draws have to compose to exactly what the still component
  * draws, not to nearly that. A missed `* amp` is invisible on a device and
  * obvious here.
  *
- * `packages/blobatar/test/idle.test.ts` holds the loops themselves, and
+ * `packages/blobavatar/test/idle.test.ts` holds the loops themselves, and
  * `apps/example-native` is where somebody watches them move.
  */
-describe("AnimatedBlobatar", () => {
+describe("AnimatedBlobavatar", () => {
   test("it draws the whole nest, not a flattened one", () => {
     // Seven levels: root, breathe, bob, the eye pair, the seesaw, the pose, and
     // each eye's own path. Every one of them has a different origin or a
@@ -388,7 +388,7 @@ describe("AnimatedBlobatar", () => {
     // outside as its own translate instead. That is what keeps
     // `poseTransforms`, the subtlest arithmetic in the library, out of a
     // worklet. See `rockT`.
-    const prims = render(AnimatedBlobatar, { name: "alain", size: 40, animate: true });
+    const prims = render(AnimatedBlobavatar, { name: "alain", size: 40, animate: true });
     expect(Math.max(...prims.map(p => p.depth))).toBe(7);
     // …and the body is inside the ambient layers but outside the eye ones.
     const body = prims.filter(p => p.depth === 3);
@@ -399,7 +399,7 @@ describe("AnimatedBlobatar", () => {
     // The same claim the morph makes, one tier up: no path data is regenerated
     // for the idle layer either. Every loop lands on a group.
     const paths = (props: Record<string, unknown>) =>
-      [...renderToStaticMarkup(createElement(AnimatedBlobatar as never, props as never))
+      [...renderToStaticMarkup(createElement(AnimatedBlobavatar as never, props as never))
         .matchAll(/<path d="([^"]*)"/g)].map(m => m[1]);
     expect(paths({ name: "alain", size: 40, animate: true, expression: mad })).toEqual(
       paths({ name: "alain", size: 40 }),
@@ -407,11 +407,11 @@ describe("AnimatedBlobatar", () => {
   });
 
   for (const [name, expression] of [["idle", undefined], ...POSES] as const) {
-    test(`at rest it is the still blobatar: ${name}`, () => {
+    test(`at rest it is the still blobavatar: ${name}`, () => {
       for (const seed of SEEDS) {
         const props = { name: seed, size: 40, ...(expression ? { expression } : {}) };
-        const want = render(Blobatar, props);
-        const got = render(AnimatedBlobatar, props);
+        const want = render(Blobavatar, props);
+        const got = render(AnimatedBlobavatar, props);
         const why = `${seed} ${name}`;
 
         expect(got.length, why).toBe(want.length);

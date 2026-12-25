@@ -13,7 +13,7 @@
  * Geist and is free to say anything.
  */
 export const HAND = {
-  /** The placement panel's heading. Not "Place a blobatar" — the wall is a
+  /** The placement panel's heading. Not "Place a blobavatar" — the wall is a
    * place, and what you have done by clicking is find a spot on it. */
   spot: "You found a nice spot!",
 } as const;
@@ -38,17 +38,17 @@ export const SAID = {
 } as const;
 
 /**
- * The seed the ghost blobatar is drawn from before anybody has typed anything.
+ * The seed the ghost blobavatar is drawn from before anybody has typed anything.
  *
  * Not a placeholder in the input sense — it is never shown as text, and the
  * field's own placeholder is still "someone". This string exists only to
- * decide which blobatar stands in the empty cell while the panel waits, and it
+ * decide which blobavatar stands in the empty cell while the panel waits, and it
  * is a *chosen* one: a seed is a hash, so an arbitrary word is an arbitrary
  * silhouette and palette, and the first thing a visitor sees the wall offer
  * them should not be whichever blob "you" happens to produce.
  *
  * Changing it changes only that first impression. The moment a character is
- * typed the ghost is the blobatar for what was typed, which is the whole point
+ * typed the ghost is the blobavatar for what was typed, which is the whole point
  * of the section.
  */
-export const EMPTY_SEED = "alain00";
+export const EMPTY_SEED = "omkar";

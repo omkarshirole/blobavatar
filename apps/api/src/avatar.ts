@@ -1,5 +1,5 @@
-import { blobatar as blobatar2 } from "blobatar/blob";
-import { blobatar as blobatar1 } from "blobatar-v1/blob";
+import { blobavatar as blobavatar2 } from "blobavatar/blob";
+import { blobatar as blobavatar1 } from "blobavatar-v1/blob";
 import { errorBody, wantsJson, type ErrorCode } from "./errors";
 import {
   BadRequest,
@@ -19,10 +19,10 @@ import {
 type Renderer = (name: string, options?: UrlOptions) => string;
 
 /*
- * `blobatar1` is cast, and the cast is the honest statement rather than a
+ * `blobavatar1` is cast, and the cast is the honest statement rather than a
  * silencing.
  *
- * `UrlOptions` is `Pick<BlobatarOptions, ...>` off gen2, and `expression` is
+ * `UrlOptions` is `Pick<BlobavatarOptions, ...>` off gen2, and `expression` is
  * the one parameter a URL can spell where the two generations genuinely
  * diverge: gen2's `Expression.vars` takes a `Pose` that has gained `edy2` and
  * `rock`, so a gen2 expression is not assignable to gen1's parameter and
@@ -45,8 +45,8 @@ type Renderer = (name: string, options?: UrlOptions) => string;
  * line that has to be revisited, which is why it says so.
  */
 const RENDERERS: Record<Generation, Renderer> = {
-  1: blobatar1 as Renderer,
-  2: blobatar2,
+  1: blobavatar1 as Renderer,
+  2: blobavatar2,
 };
 
 /** The one public path. Everything outside it is the site. */
@@ -63,7 +63,7 @@ export const PREFIX = "/avatar/";
  * It is wrong *today*. The library guarantees determinism within a major
  * version, and at 0.x a major is a minor: the shape thresholds and tone set are
  * frozen per major precisely because changing them reshuffles every existing
- * blobatar. A year-long immutable cache would outlive that guarantee and leave
+ * blobavatar. A year-long immutable cache would outlive that guarantee and leave
  * a reshuffle half-applied across the internet for a year, with no purge
  * possible on caches we do not own.
  *
@@ -112,12 +112,12 @@ const SECURITY = {
   "x-content-type-options": "nosniff",
 } as const;
 
-const USAGE = `blobatar — deterministic avatars over HTTP
+const USAGE = `blobavatar — deterministic avatars over HTTP
 
   GET /avatar/<name>
 
 A name is anything that stands for somebody: a username, an email, an id,
-a Gravatar hash. The same name always renders the same blobatar.
+a Gravatar hash. The same name always renders the same blobavatar.
 
 Parameters (all optional, named as the library names them):
 
@@ -133,18 +133,18 @@ Parameters (all optional, named as the library names them):
 
 Examples:
 
-  /avatar/alain00
-  /avatar/alain%40example.com?size=64
+  /avatar/omkar
+  /avatar/omkar%40example.com?size=64
   /avatar/team-rocket?background=squircle&expression=smug
 
 Pinning a generation
 --------------------
-A generation is one frozen name-to-blobatar mapping. Adding a shape is not
+A generation is one frozen name-to-blobavatar mapping. Adding a shape is not
 additive — a new silhouette has to take its share from the existing ones —
 so new shapes arrive as a new generation rather than as a change to yours.
 
-  /avatar/alain00?gen=1     round organic boxy nub cloud sun
-  /avatar/alain00?gen=2     …and capsule triangle hexagon droplet
+  /avatar/omkar?gen=1     round organic boxy nub cloud sun
+  /avatar/omkar?gen=2     …and capsule triangle hexagon droplet
 
 An unversioned URL follows the current major and now renders gen 2. Existing
 URLs that must retain their old shapes should pin ?gen=1 before upgrading.
@@ -161,7 +161,7 @@ Replacing Gravatar
 Swap the host and keep the rest of the URL:
 
   https://www.gravatar.com/avatar/<hash>?s=200&d=identicon
-  https://blobatar.dev/avatar/<hash>?s=200&d=identicon
+  https://your-worker.workers.dev/avatar/<hash>?s=200&d=identicon
 
 d, f and r are accepted and ignored — every string renders, so there is
 no missing avatar to fall back to and nothing above a G rating to filter.
@@ -169,20 +169,20 @@ Code using d=404 to detect "this user has no Gravatar" now gets a 200.
 
 The hash is used as the name. Gravatar's digest is one-way, so the email
 cannot be recovered — but the digest is itself derived from the email, so
-each person still gets one stable distinct blobatar. It will not be the
+each person still gets one stable distinct blobavatar. It will not be the
 same one /avatar/<email> gives: pick one scheme per application.
 
-To keep real Gravatars and use blobatar only for people without one, pass
+To keep real Gravatars and use blobavatar only for people without one, pass
 this endpoint as Gravatar's own fallback instead:
 
-  https://www.gravatar.com/avatar/<hash>?d=<url-encoded blobatar url>
+  https://www.gravatar.com/avatar/<hash>?d=<url-encoded blobavatar url>
 
 Names are NFC-normalized, trimmed and lowercased before hashing, so
-/avatar/Alain and /avatar/alain render the same blobatar from different
+/avatar/Omkar and /avatar/omkar render the same blobavatar from different
 URLs. Prefer one spelling: each is cached separately by every cache in
 the path.
 
-https://github.com/Alain00/blobatar
+https://github.com/omkarshirole/blobavatar
 `;
 
 /**
@@ -276,7 +276,7 @@ function fail(
  * Every path this deployment does not answer.
  *
  * Exported for `apps/api`, which has no site behind it: there, everything off
- * the avatar path lands here. On blobatar.dev the Worker never sees those
+ * the avatar path lands here. On omkarshirole.github.io/blobavatar the Worker never sees those
  * paths at all — the asset pipeline does.
  */
 export const notFound = (request: Request) =>

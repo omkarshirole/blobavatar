@@ -17,7 +17,7 @@
 import { IGNORED } from "../../api/src/params";
 import { openapi } from "../../api/src/openapi";
 import { Prose, Section, Subsection, P, Code, Inline, A } from "./components/Prose";
-import { ORIGIN } from "../origin";
+import { API_ORIGIN, ORIGIN } from "../origin";
 
 type Parameter = {
   name: string;
@@ -27,7 +27,7 @@ type Parameter = {
   schema: Record<string, unknown>;
 };
 
-const spec = openapi(ORIGIN) as unknown as {
+const spec = openapi(API_ORIGIN) as unknown as {
   paths: Record<string, { get: { parameters: Parameter[] } }>;
 };
 
@@ -84,12 +84,12 @@ const ignored = (parameter: Parameter) => IGNORED.includes(parameter.name);
 export function Docs() {
   return (
     <Prose
-      title="blobatar for developers"
-      lede="Everything blobatar.dev serves that is meant to be called rather than read: the avatar endpoint, its OpenAPI description, the packages, and the terms — no key, no account, no rate limit to negotiate."
+      title="blobavatar for developers"
+      lede="The packages, the avatar endpoint you can run yourself, and its OpenAPI description. No key and no account."
     >
       <Section id="when-to-use" title="When to use it">
         <P>
-          Reach for blobatar when an application needs a picture of somebody it
+          Reach for blobavatar when an application needs a picture of somebody it
           has no picture of: a user who has not uploaded an avatar, a commit
           author, a bot, a team, a repository, a seat in a list. It turns any
           string into a stable geometric face, so the same handle is the same
@@ -101,7 +101,7 @@ export function Docs() {
           GitHub profile field, an OG image, anything rendered by software you
           do not control. Use the <A href="#packages">packages</A> when you are
           rendering in an app you do own, since generating in-process costs no
-          request and no network. Both produce the same blobatar for the same
+          request and no network. Both produce the same blobavatar for the same
           name.
         </P>
         <P>
@@ -115,21 +115,23 @@ export function Docs() {
       <Section id="endpoint" title="The HTTP endpoint">
         <P>
           One route, no authentication, and every response is safe to hotlink
-          and to cache.
+          and to cache. This site is static, so it does not host the endpoint:{" "}
+          <A href="#self-hosting">deploy your own</A> in a few minutes, and use
+          its address in place of the one below.
         </P>
-        <Code>{`GET ${ORIGIN}/avatar/<name>`}</Code>
+        <Code>{`GET ${API_ORIGIN}/avatar/<name>`}</Code>
         <P>
           A name is anything that stands for somebody — a username, a display
           name, an email, an id, a Gravatar digest. Names are NFC-normalized,
           trimmed and lowercased before hashing, so{" "}
-          <Inline>/avatar/Alain</Inline> and <Inline>/avatar/alain</Inline> are
-          one blobatar reached by two URLs; prefer one spelling, because every
+          <Inline>/avatar/Omkar</Inline> and <Inline>/avatar/omkar</Inline> are
+          one blobavatar reached by two URLs; prefer one spelling, because every
           cache in the path treats them as two. A name containing a slash must
           be percent-encoded as <Inline>%2F</Inline>.
         </P>
-        <Code>{`curl -s "${ORIGIN}/avatar/alain%40example.com?size=64" > blobatar.svg
+        <Code>{`curl -s "${API_ORIGIN}/avatar/omkar%40example.com?size=64" > blobavatar.svg
 
-<img src="${ORIGIN}/avatar/alain?size=48&background=squircle" alt="" />`}</Code>
+<img src="${API_ORIGIN}/avatar/omkar?size=48&background=squircle" alt="" />`}</Code>
 
         <Subsection title="Parameters">
           <P>All optional, and named as the library names them.</P>
@@ -153,7 +155,7 @@ export function Docs() {
             An unpinned URL is cached for a day and served stale for a month
             while it revalidates. A URL that pins a generation with{" "}
             <Inline>?gen=</Inline> is cached for a year as immutable, because a
-            generation is one frozen name-to-blobatar mapping and is never
+            generation is one frozen name-to-blobavatar mapping and is never
             retired — it cannot come back different. Responses carry an{" "}
             <Inline>ETag</Inline> you can revalidate with{" "}
             <Inline>If-None-Match</Inline>.
@@ -173,7 +175,7 @@ export function Docs() {
             naming the fix. The full list of codes is enumerated in the{" "}
             <A href="/openapi.json">OpenAPI spec</A>.
           </P>
-          <Code>{`$ curl -s -H "Accept: application/json" "${ORIGIN}/avatar/alain?expresion=happy"
+          <Code>{`$ curl -s -H "Accept: application/json" "${API_ORIGIN}/avatar/omkar?expresion=happy"
 {
   "error": {
     "code": "unknown_parameter",
@@ -188,13 +190,11 @@ export function Docs() {
         <Subsection title="Authentication and limits">
           <P>
             There is no API key, no account and no per-caller quota. The
-            endpoint is a pure function of its URL served from Cloudflare's
-            edge, so the useful thing you can do for both of us is let the
-            cache work: send <Inline>If-None-Match</Inline>, keep one spelling
-            per name, and pin a generation when you can. If you expect sustained
-            heavy traffic, render in-process with the packages or{" "}
-            <A href="#self-hosting">deploy your own copy</A> — both are the same
-            code and neither needs us.
+            endpoint is a pure function of its URL, so the useful thing to do is
+            let the cache work: send <Inline>If-None-Match</Inline>, keep one
+            spelling per name, and pin a generation when you can. If you expect
+            sustained heavy traffic, render in-process with the packages: it is
+            the same code.
           </P>
         </Subsection>
       </Section>
@@ -205,23 +205,23 @@ export function Docs() {
           markup; the framework packages are thin components over it and pin the
           core to an exact major, because the two are one release.
         </P>
-        <Code>{`bun add blobatar                # the generator, ~4.4 KB gzipped
-bun add @blobatar/react         # also /vue, /svelte, /solid, /preact, /react-native
-bunx @blobatar/cli alain        # write one to a file`}</Code>
-        <Code>{`import { Blobatar } from "@blobatar/react";
+        <Code>{`bun add blobavatar                # the generator, ~4.4 KB gzipped
+bun add @blobavatar/react         # also /vue, /svelte, /solid, /preact, /react-native
+bunx @blobavatar/cli omkar        # write one to a file`}</Code>
+        <Code>{`import { Blobavatar } from "@blobavatar/react";
 
-<Blobatar name={user.email} size={48} />;`}</Code>
+<Blobavatar name={user.email} size={48} />;`}</Code>
         <P>
           There is a shadcn registry too — it installs a wrapper around shadcn's{" "}
-          <Inline>Avatar</Inline> that falls back to a blobatar when a user has
+          <Inline>Avatar</Inline> that falls back to a blobavatar when a user has
           no profile image.
         </P>
-        <Code>{`npx shadcn@latest registry add @blobatar=${ORIGIN}/r/{name}.json
-npx shadcn@latest add @blobatar/avatar`}</Code>
+        <Code>{`npx shadcn@latest registry add @blobavatar=${ORIGIN}/r/{name}.json
+npx shadcn@latest add @blobavatar/avatar`}</Code>
         <P>
           The full API — traits, palettes, expressions, animation and what is
           guaranteed to stay stable across versions — is in the{" "}
-          <A href="https://github.com/Alain00/blobatar#readme">README</A>, and
+          <A href="https://github.com/omkarshirole/blobavatar#readme">README</A>, and
           in <A href="/llms.txt">llms.txt</A> if you are a machine.
         </P>
       </Section>
@@ -229,8 +229,8 @@ npx shadcn@latest add @blobatar/avatar`}</Code>
       <Section id="motion" title="Motion, and the eyes">
         <P>
           Animation is opt-in and off by default. With{" "}
-          <Inline>blobatar/motion.css</Inline> loaded and an{" "}
-          <Inline>animate</Inline> prop set, a blobatar breathes, bobs, blinks
+          <Inline>blobavatar/motion.css</Inline> loaded and an{" "}
+          <Inline>animate</Inline> prop set, a blobavatar breathes, bobs, blinks
           and glances, all of it seeded from the name so that a grid reads as a
           crowd rather than a drill team. That layer is pure CSS: the browser
           runs it and nothing in JavaScript is involved.
@@ -241,11 +241,11 @@ npx shadcn@latest add @blobatar/avatar`}</Code>
           point and its own stylesheet — a page that never imports them pays
           nothing for it.
         </P>
-        <Code>{`import { useGaze } from "@blobatar/react/gaze";
-import "blobatar/gaze.css";
+        <Code>{`import { useGaze } from "@blobavatar/react/gaze";
+import "blobavatar/gaze.css";
 
 const { ref, lookAt } = useGaze({ travel: 3, lookAt: "pointer" });
-<Blobatar ref={ref} name={user.email} animate="always" size={200} />;
+<Blobavatar ref={ref} name={user.email} animate="always" size={200} />;
 
 // the option is where it usually looks; the function is where it looks now
 lookAt({ x, y });     // a point in client coordinates — a caret, a card
@@ -255,20 +255,20 @@ lookAt("rest");       // its own centre, held: deliberately not looking
 lookAt(null);         // nothing — the idle glance comes back`}</Code>
         <P>
           A separate subpath, so it costs nothing unless you import it — the
-          same bargain <Inline>@blobatar/react-native/animated</Inline> makes.
+          same bargain <Inline>@blobavatar/react-native/animated</Inline> makes.
           Every adapter has one, under the shape its framework reaches an
           element with: a hook in React and Preact, a composable that takes your
           template ref in Vue, a ref that <em>is</em> the binding in Solid, an{" "}
           <Inline>{"{@attach}"}</Inline> in Svelte. Anywhere else,{" "}
-          <Inline>gaze(svgEl)</Inline> from <Inline>blobatar/gaze</Inline> is the
+          <Inline>gaze(svgEl)</Inline> from <Inline>blobavatar/gaze</Inline> is the
           same driver without the binding.
         </P>
         <P>
           <Inline>travel</Inline> is the excursion, and it is what opts a
-          blobatar in. <Inline>--mo-track-travel</Inline> starts at{" "}
+          blobavatar in. <Inline>--mo-track-travel</Inline> starts at{" "}
           <Inline>0px</Inline>, so with the stylesheet loaded and the excursion
           set nowhere every face on the page holds still. It is in viewBox units
-          — the blobatar is 100 across, so 3 is 3% of the face. Without a
+          — the blobavatar is 100 across, so 3 is 3% of the face. Without a
           binding, or for a whole field of them at once, set the property
           instead: it inherits, and it can be made responsive.
         </P>
@@ -278,10 +278,10 @@ lookAt(null);         // nothing — the idle glance comes back`}</Code>
           the eyes are never being aimed at two things at once. Nothing attaches
           under <Inline>prefers-reduced-motion</Inline> or without a fine
           pointer, both are watched rather than sampled once, and a settled
-          blobatar under a still pointer schedules no frames at all.
+          blobavatar under a still pointer schedules no frames at all.
         </P>
         <P>
-          The blobatar at the top of this site is running it, and{" "}
+          The blobavatar at the top of this site is running it, and{" "}
           <A href="/components#password-field">the password field</A> is a
           worked example: it watches the caret while you type and looks away
           when you reveal what you typed.
@@ -311,7 +311,7 @@ ${ORIGIN}/sitemap.xml     every page here`}</Code>
           way precisely so a fork deploys unchanged. Clone{" "}
           <Inline>apps/api</Inline>, deploy, and it answers on your own
           hostname — including its own <Inline>/openapi.json</Inline>, which
-          names your origin rather than this one.
+          names your origin.
         </P>
         <P>
           It is MIT, and so is everything else here. Questions and bugs go to{" "}

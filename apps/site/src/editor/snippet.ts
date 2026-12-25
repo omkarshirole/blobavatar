@@ -1,16 +1,17 @@
 /**
  * The generator.
  *
- * The snippet is the page's deliverable — the tuned blobatar on screen is the
+ * The snippet is the page's deliverable — the tuned blobavatar on screen is the
  * demonstration, this is the thing you leave with — so this is the one piece
  * here with a correctness property worth pinning, and `snippet.test.ts` pins
- * it: paste the output, render it, get the blobatar that was on screen.
+ * it: paste the output, render it, get the blobavatar that was on screen.
  *
  * Pure, and separate from the panel for exactly that reason. A generator living
  * inside the component would be testable only by rendering one.
  */
-import type { TraitOverrides } from "blobatar";
+import type { TraitOverrides } from "blobavatar";
 import { KEY_ORDER } from "./axes";
+import { API_ORIGIN } from "../../origin";
 import {
   attrExpr,
   attrString,
@@ -89,7 +90,7 @@ const literal = (v: number | number[]) =>
  * A real call site says `name={user.email}`, and the temptation is to emit that
  * — but every axis left unpinned still comes from the name, so a snippet that
  * substitutes a variable for the string the preview used renders a different
- * blobatar. The literal is the honest output; the comment is what tells you
+ * blobavatar. The literal is the honest output; the comment is what tells you
  * which half of it is yours to replace.
  *
  * Spelled by the flavor rather than written out, because it sits in markup
@@ -99,7 +100,7 @@ const NAME_NOTE = "everything below comes from the name unless it is pinned";
 
 export function snippet({ api, name, pinned, motion }: SnippetInput): string {
   const traits = entries(pinned);
-  const seed = name || "blobatar";
+  const seed = name || "blobavatar";
 
   return api === "string"
     ? string(seed, traits, motion)
@@ -145,19 +146,19 @@ function component(
     that `animate` is now the app's to drive, which is the real difference a
     reader is about to run into.
   */
-  const tag = native && motion ? "AnimatedBlobatar" : "Blobatar";
+  const tag = native && motion ? "AnimatedBlobavatar" : "Blobavatar";
 
   const imports = [
     native && motion
-      ? `import { AnimatedBlobatar } from "${pkg}/animated";`
-      : `import { Blobatar } from "${pkg}";`,
+      ? `import { AnimatedBlobavatar } from "${pkg}/animated";`
+      : `import { Blobavatar } from "${pkg}";`,
   ];
   // The trade the library documents, stated where it is taken rather than in
-  // prose beside the box: animating is what moves the blobatar out of a single
+  // prose beside the box: animating is what moves the blobavatar out of a single
   // `<img>` and into a dozen inline SVG nodes.
   if (motion && !native)
     imports.push(
-      `import "blobatar/motion.css"; // animate renders inline SVG, not one <img>`,
+      `import "blobavatar/motion.css"; // animate renders inline SVG, not one <img>`,
     );
 
   const lines: string[] = [];
@@ -197,12 +198,12 @@ function string(
   traits: (readonly [string, number | number[]])[],
   motion: Motion,
 ) {
-  const lines = [`import { blobatar } from "blobatar";`];
+  const lines = [`import { blobavatar } from "blobavatar";`];
   lines.push("");
 
   // `animate` is honored by the adapters only — the string API returns static
   // markup whatever it is passed. Dropping it silently on the way over would
-  // make this snippet a quieter blobatar than the one on screen, so it is
+  // make this snippet a quieter blobavatar than the one on screen, so it is
   // dropped out loud. Named for the option rather than for one package: there
   // are five adapters now, and the reader is on whichever tab they are on.
   if (motion)
@@ -211,7 +212,7 @@ function string(
 
   // Named `seed` here where the component takes `name`: same value, and the
   // words differ because they are read in different positions. See CONTEXT.md.
-  const call = `const svg = blobatar(${JSON.stringify(seed)}`;
+  const call = `const svg = blobavatar(${JSON.stringify(seed)}`;
 
   if (!traits.length) return [...lines, `${call});`].join("\n");
 
@@ -237,17 +238,17 @@ function string(
  * not be: those are a geometry vocabulary, and putting forty trait positions in
  * a query string would make every one of them a public parameter of a service
  * anybody can link. So this emits what survives, and names what does not
- * directly above the URL. A snippet that quietly rendered a different blobatar
+ * directly above the URL. A snippet that quietly rendered a different blobavatar
  * than the preview would be worse than one that says which axes it dropped.
  *
  * `gen` is pinned, unlike in the two library snippets, and for the mirror of
  * the reason they do not: there, the installed major selects the vocabulary and
  * the lockfile holds it still. A URL has no lockfile — an unversioned one
  * follows whatever the endpoint currently serves — so naming the generation is
- * how a pasted link keeps rendering the blobatar that was on screen. It is also
+ * how a pasted link keeps rendering the blobavatar that was on screen. It is also
  * what earns the year-long immutable cache. See the endpoint's usage text.
  */
-const ENDPOINT = "https://blobatar.dev/avatar/";
+const ENDPOINT = `${API_ORIGIN}/avatar/`;
 
 /** The generation the editor previews, which is the package it is built on. */
 const GEN = 2;

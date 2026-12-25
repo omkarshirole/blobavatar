@@ -8,7 +8,7 @@
  * declarations, which are types by definition. The entry itself is JS so a
  * bundler that resolves this package needs nothing but a Svelte plugin.
  *
- * Named rather than default, so `import { Blobatar }` reads the same here as in
+ * Named rather than default, so `import { Blobavatar }` reads the same here as in
  * every other adapter.
  */
-export { default as Blobatar } from "./Blobatar.svelte";
+export { default as Blobavatar } from "./Blobavatar.svelte";

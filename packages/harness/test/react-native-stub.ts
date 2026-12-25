@@ -1,5 +1,5 @@
 /**
- * Teaches Bun to load `@blobatar/react-native` at all.
+ * Teaches Bun to load `@blobavatar/react-native` at all.
  *
  * This is the same job `svelte-plugin.ts` does, for the same reason and with a
  * different obstacle. There, the published artifact is source and the consumer
@@ -67,7 +67,7 @@ import { plugin } from "bun";
 /**
  * The second stub, and it proves less than the first one does.
  *
- * `@blobatar/react-native/animated` drives its loops through
+ * `@blobavatar/react-native/animated` drives its loops through
  * `react-native-reanimated`, which is a native module and cannot load here for
  * the same reason `react-native` cannot. What is replaced below is the shape of
  * its API: shared values are plain boxes, derived values and animated props are
@@ -77,7 +77,7 @@ import { plugin } from "bun";
  * reason Reanimated is used. What it *can* say is the thing worth asserting
  * from a server render anyway: with no frame callback and no timing, the clock
  * sits at zero and the amplitude sits where it was initialised, so an animated
- * blobatar that has not been told to animate must render as exactly the still
+ * blobavatar that has not been told to animate must render as exactly the still
  * one. Every ambient layer is multiplied by that amplitude, and a missed `*
  * amp` is invisible on a device and obvious here.
  *

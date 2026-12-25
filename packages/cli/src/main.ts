@@ -7,8 +7,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import process from "node:process";
 
 import { Resvg } from "@resvg/resvg-js";
-import { blobatar as blobatar2 } from "blobatar/blob";
-import { blobatar as blobatar1 } from "blobatar-v1/blob";
+import { blobavatar as blobavatar2 } from "blobavatar/blob";
+import { blobatar as blobavatar1 } from "blobavatar-v1/blob";
 
 import { version } from "../package.json";
 import { run, type RenderOptions } from "./cli";
@@ -27,11 +27,11 @@ const RENDERERS: Record<1 | 2, Renderer> = {
   // because every value that reaches a renderer came out of the option table,
   // which only speaks what both majors accept; the smoke test spawns the
   // built bin against both entries for real.
-  1: blobatar1 as unknown as Renderer,
-  2: blobatar2,
+  1: blobavatar1 as unknown as Renderer,
+  2: blobavatar2,
 };
 
-// `blobatar name | head -c 100`: the downstream end closes early and node
+// `blobavatar name | head -c 100`: the downstream end closes early and node
 // raises EPIPE on the next stdout write. The Unix convention is a quiet
 // success — the reader got everything it wanted.
 process.stdout.on("error", (err: NodeJS.ErrnoException) => {

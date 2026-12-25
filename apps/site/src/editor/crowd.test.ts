@@ -42,7 +42,7 @@ describe("other names, same config", () => {
 
   test("every name it hands back is one the list actually holds", () => {
     // The walk is modular arithmetic over `NAMES.length`; an off-by-one there
-    // is an `undefined` in a `name` prop and a blobatar of the empty string.
+    // is an `undefined` in a `name` prop and a blobavatar of the empty string.
     // Widened, because `NAMES` is a tuple of string literals and `toContain`
     // types its argument as the element type: without this the assertion only
     // compiles for values the compiler already knows are in the list, which is

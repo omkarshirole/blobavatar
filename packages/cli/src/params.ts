@@ -13,12 +13,12 @@
  * not appear here on its own. Keeping the two in step is a review job now,
  * which is why every option below is spelled the way the endpoint spells it.
  */
-import type { BlobatarOptions } from "blobatar/blob";
-import type { Expression } from "blobatar/expression";
+import type { BlobavatarOptions } from "blobavatar/blob";
+import type { Expression } from "blobavatar/expression";
 import {
   happy, idle, love, mad, sad, scared, shy, sick, sleepy, smug, surprised, thinking,
   unsure, wink,
-} from "blobatar/expression";
+} from "blobavatar/expression";
 
 /** A caller error, carrying the text printed to stderr. */
 export class BadRequest extends Error {}
@@ -45,7 +45,7 @@ const GENERATIONS: Record<string, Generation> = { 1: 1, 2: 2 };
 /**
  * The option surface a flag can state.
  *
- * A subset of `BlobatarOptions` for the same reason the endpoint's is: one
+ * A subset of `BlobavatarOptions` for the same reason the endpoint's is: one
  * renderer type has to accept both generations, and they are two packages that
  * agree on everything a flag can spell and are free to diverge on everything it
  * cannot. `traits` and `palette` are absent here as there — a sparse map of
@@ -53,7 +53,7 @@ const GENERATIONS: Record<string, Generation> = { 1: 1, 2: 2 };
  * library, not for argv.
  */
 export type UrlOptions = Pick<
-  BlobatarOptions,
+  BlobavatarOptions,
   "size" | "background" | "hue" | "tone" | "expression" | "title"
 >;
 
@@ -118,8 +118,8 @@ export function parseOptions(params: Map<string, string>): RenderRequest {
    * Clamped, where every other option here is validated — the same asymmetry
    * the endpoint makes, and for the surviving half of the same reason: size is
    * the one option that cannot make the answer *wrong*. A clamped `--size 2048`
-   * is the right blobatar at the wrong scale, which is a resize away; an error
-   * is no blobatar at all.
+   * is the right blobavatar at the wrong scale, which is a resize away; an error
+   * is no blobavatar at all.
    */
   if (size !== null) {
     const n = Number(size.trim() === "" ? NaN : size);

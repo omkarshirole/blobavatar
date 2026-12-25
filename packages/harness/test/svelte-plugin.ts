@@ -2,7 +2,7 @@
  * Teaches Bun to load a `.svelte` file, so the Svelte adapter can be rendered
  * here at all.
  *
- * `@blobatar/svelte` is source-resolved (ADR-0010): what it publishes is Svelte,
+ * `@blobavatar/svelte` is source-resolved (ADR-0010): what it publishes is Svelte,
  * and the compiler that turns it into renderable code belongs to the consumer.
  * That makes this file the harness's copy of the job a consumer's bundler does
  * — which is the point. Without it the only thing this package could assert

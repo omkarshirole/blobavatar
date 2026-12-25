@@ -3,15 +3,15 @@ import { MIGRATABLE, transform } from "../src/index";
 
 describe("rewriting specifiers", () => {
   const FORMS: [string, string, string][] = [
-    ["named import", 'import { Blobatar } from "blobatar/react";', 'import { Blobatar } from "@blobatar/react";'],
-    ["single quotes", "import { Blobatar } from 'blobatar/vue';", "import { Blobatar } from '@blobatar/vue';"],
-    ["side-effect import", 'import "blobatar/react";', 'import "@blobatar/react";'],
-    ["dynamic import", 'const m = await import("blobatar/vue");', 'const m = await import("@blobatar/vue");'],
-    ["require", 'const { Blobatar } = require("blobatar/react");', 'const { Blobatar } = require("@blobatar/react");'],
-    ["export from", 'export { Blobatar } from "blobatar/react";', 'export { Blobatar } from "@blobatar/react";'],
-    ["type import", 'import type { BlobatarProps } from "blobatar/react";', 'import type { BlobatarProps } from "@blobatar/react";'],
-    ["a json dependency key", '{ "blobatar/react": "2.x" }', '{ "@blobatar/react": "2.x" }'],
-    ["prose in a comment", "// see blobatar/react for the union", "// see @blobatar/react for the union"],
+    ["named import", 'import { Blobavatar } from "blobavatar/react";', 'import { Blobavatar } from "@blobavatar/react";'],
+    ["single quotes", "import { Blobavatar } from 'blobavatar/vue';", "import { Blobavatar } from '@blobavatar/vue';"],
+    ["side-effect import", 'import "blobavatar/react";', 'import "@blobavatar/react";'],
+    ["dynamic import", 'const m = await import("blobavatar/vue");', 'const m = await import("@blobavatar/vue");'],
+    ["require", 'const { Blobavatar } = require("blobavatar/react");', 'const { Blobavatar } = require("@blobavatar/react");'],
+    ["export from", 'export { Blobavatar } from "blobavatar/react";', 'export { Blobavatar } from "@blobavatar/react";'],
+    ["type import", 'import type { BlobavatarProps } from "blobavatar/react";', 'import type { BlobavatarProps } from "@blobavatar/react";'],
+    ["a json dependency key", '{ "blobavatar/react": "2.x" }', '{ "@blobavatar/react": "2.x" }'],
+    ["prose in a comment", "// see blobavatar/react for the union", "// see @blobavatar/react for the union"],
   ];
 
   for (const [what, before, after] of FORMS) {
@@ -19,10 +19,10 @@ describe("rewriting specifiers", () => {
   }
 
   test("reports the line each rewrite landed on", () => {
-    const { changes } = transform('a\nimport "blobatar/react";\nb\nimport "blobatar/vue";\n');
+    const { changes } = transform('a\nimport "blobavatar/react";\nb\nimport "blobavatar/vue";\n');
     expect(changes.map((c) => [c.line, c.to])).toEqual([
-      [2, "@blobatar/react"],
-      [4, "@blobatar/vue"],
+      [2, "@blobavatar/react"],
+      [4, "@blobavatar/vue"],
     ]);
   });
 });
@@ -34,33 +34,33 @@ describe("what it must not touch", () => {
    * migrate one directory, get interrupted, and come back.
    */
   test("running it on already-migrated code is a no-op", () => {
-    const migrated = 'import { Blobatar } from "@blobatar/react";';
+    const migrated = 'import { Blobavatar } from "@blobavatar/react";';
     expect(transform(migrated).code).toBe(migrated);
     expect(transform(migrated).changes).toEqual([]);
   });
 
   test("transforming twice is the same as transforming once", () => {
-    const src = 'import { Blobatar } from "blobatar/react";';
+    const src = 'import { Blobavatar } from "blobavatar/react";';
     const once = transform(src).code;
     expect(transform(once).code).toBe(once);
   });
 
   test("leaves core entry points alone", () => {
-    for (const kept of ["blobatar", "blobatar/blob", "blobatar/uri", "blobatar/expression", "blobatar/motion.css", "blobatar/internal"]) {
+    for (const kept of ["blobavatar", "blobavatar/blob", "blobavatar/uri", "blobavatar/expression", "blobavatar/motion.css", "blobavatar/internal"]) {
       const src = `import x from "${kept}";`;
       expect(transform(src).code).toBe(src);
     }
   });
 
   test("does not fire on a longer word that merely starts the same", () => {
-    // `blobatar/reactive` is not `@blobatar/react`, and a word-boundary-free
-    // regex would have quietly produced `@blobatar/reactive`.
-    const src = 'import x from "blobatar/reactive";';
+    // `blobavatar/reactive` is not `@blobavatar/react`, and a word-boundary-free
+    // regex would have quietly produced `@blobavatar/reactive`.
+    const src = 'import x from "blobavatar/reactive";';
     expect(transform(src).code).toBe(src);
   });
 
   test("does not fire inside a longer package name", () => {
-    const src = 'import x from "not-blobatar/react";';
+    const src = 'import x from "not-blobavatar/react";';
     expect(transform(src).changes).toEqual([]);
   });
 });

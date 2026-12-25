@@ -3,7 +3,7 @@
  * `docs/media/sheet.png`.
  *
  * They make different claims and are built differently because of it. The crowd
- * is the hero: a field of blobatars from a list of names, arguing by density
+ * is the hero: a field of blobavatars from a list of names, arguing by density
  * that no two come out alike. The sheet is the legend: one cell per option, each
  * labelled with the argument that produced it. Regenerate both with
  * `bun run media` whenever the shape bands, the palette, the tone set or an
@@ -23,7 +23,7 @@
 import { mkdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { blobatar } from "../packages/blobatar/src/blobatar";
+import { blobavatar } from "../packages/blobavatar/src/blobavatar";
 import {
   happy,
   love,
@@ -39,8 +39,8 @@ import {
   unsure,
   wink,
   type Expression,
-} from "../packages/blobatar/src/expression";
-import type { BlobatarOptions } from "../packages/blobatar/src/render";
+} from "../packages/blobavatar/src/expression";
+import type { BlobavatarOptions } from "../packages/blobavatar/src/render";
 
 const ROOT = join(import.meta.dir, "..");
 const MEDIA = join(ROOT, "docs/media");
@@ -96,8 +96,8 @@ const CROWD = { width: 1400, height: 520, out: join(MEDIA, "crowd.png") };
 /**
  * A jittered grid, not raw coordinates.
  *
- * Pure randomness clumps — three blobatars overlapping in one corner and an
- * empty quadrant beside it — whereas one blobatar per cell, nudged off centre,
+ * Pure randomness clumps — three blobavatars overlapping in one corner and an
+ * empty quadrant beside it — whereas one blobavatar per cell, nudged off centre,
  * reads as scattered while staying evenly spread. Same reasoning as the site's
  * wall, and the same failure if you skip it.
  */
@@ -194,10 +194,10 @@ function crowd() {
   const cellH = CROWD.height / ROWS;
   const cells: string[] = [];
   /**
-   * Every box already on the field, blobatar and caption together.
+   * Every box already on the field, blobavatar and caption together.
    *
    * The jitter is capped below half a cell so neighbours cannot swap places,
-   * but a big near blobatar in one cell still reaches into the next, and the
+   * but a big near blobavatar in one cell still reaches into the next, and the
    * first field this produced had a caption reading `…os` from behind the
    * creature parked on top of it. A grid keeps the field even; only an actual
    * overlap test keeps it legible.
@@ -216,7 +216,7 @@ function crowd() {
       const pick = Math.floor(rand() * DEPTHS.length);
       // On the creature, not on the pair. The site tilts the whole column
       // because the wall is in motion and a tilted caption reads as the
-      // blobatar carrying its name; frozen in a PNG it just reads as text set
+      // blobavatar carrying its name; frozen in a PNG it just reads as text set
       // crooked, and mono at 11px is exactly the size that makes that obvious.
       const rotate = (rand() - 0.5) * 16;
       const skip = rand() < SKIP;
@@ -228,7 +228,7 @@ function crowd() {
       const seed = `${name}${100 + Math.floor(rand() * 900)}`;
       if (skip) continue;
 
-      // A near blobatar reaches past its cell, so the first pass at rejection
+      // A near blobavatar reaches past its cell, so the first pass at rejection
       // simply dropped the loser and left holes where the field was busiest —
       // the opposite of what a crowd shot wants. Falling back through the
       // depths instead turns a collision into distance: the cell keeps its
@@ -270,7 +270,7 @@ function crowd() {
       cells.push(`
   <div class="c" style="left:${put.x.toFixed(1)}px;top:${put.y.toFixed(1)}px">
     <div class="r">
-      <div style="width:${put.depth.size}px;height:${put.depth.size}px;transform:rotate(${rotate.toFixed(1)}deg)">${blobatar(seed)}</div>
+      <div style="width:${put.depth.size}px;height:${put.depth.size}px;transform:rotate(${rotate.toFixed(1)}deg)">${blobavatar(seed)}</div>
       ${put.depth.label ? `<span>${name}</span>` : ""}
     </div>
   </div>`);
@@ -278,7 +278,7 @@ function crowd() {
     }
   }
 
-  console.log(`  ${n} blobatars`);
+  console.log(`  ${n} blobavatars`);
 
   return page(
     CROWD.width,
@@ -308,7 +308,7 @@ const hits = (a: Box, b: Box) =>
 // The sheet
 // ---------------------------------------------------------------------------
 
-type Cell = { label: string; name: string; opts?: BlobatarOptions };
+type Cell = { label: string; name: string; opts?: BlobavatarOptions };
 type Row = { cells: Cell[]; size: number };
 
 /**
@@ -385,7 +385,7 @@ const SHEET_ROWS: Row[] = [
     cells: row.map((e) => ({
       label: e.label,
       name: "emil",
-      opts: { expression: e.value } as BlobatarOptions,
+      opts: { expression: e.value } as BlobavatarOptions,
     })),
   })),
   {
@@ -393,7 +393,7 @@ const SHEET_ROWS: Row[] = [
     cells: BACKGROUNDS.map((bg) => ({
       label: bg,
       name: "gita",
-      opts: { background: bg === "none" ? false : bg } as BlobatarOptions,
+      opts: { background: bg === "none" ? false : bg } as BlobavatarOptions,
     })),
   },
 ];
@@ -414,7 +414,7 @@ const SHEET_HEIGHT =
 
 const sheetCell = (c: Cell, size: number) => `
   <figure style="width:${size + 56}px;height:${size + SHEET_CAP_GAP + SHEET_CAP_LINE}px">
-    <div style="width:${size}px;height:${size}px">${blobatar(c.name, c.opts)}</div>
+    <div style="width:${size}px;height:${size}px">${blobavatar(c.name, c.opts)}</div>
     <figcaption>${c.label}</figcaption>
   </figure>`;
 
@@ -466,7 +466,7 @@ const GEN1 = ["round", "organic", "boxy", "nub", "cloud", "sun"];
 /**
  * The six are drawn from the same gen2 band midpoints as the ten below.
  *
- * Reaching for `blobatar@1` to draw the top row would be the literal reading
+ * Reaching for `blobavatar@1` to draw the top row would be the literal reading
  * and the wrong one: a silhouette that both generations carry is the same
  * silhouette, and the row is illustrating the vocabulary, not the mapping. The
  * mapping is what the caption is for.
@@ -484,7 +484,7 @@ const NEW_LABEL = "#e8e8e8";
  */
 const rosterCell = (label: string, size: number, hue: number, isNew: boolean) => `
   <figure style="width:${size + 32}px">
-    <div style="width:${size}px;height:${size}px">${blobatar("shape", {
+    <div style="width:${size}px;height:${size}px">${blobavatar("shape", {
       traits: { shape: shapeAt(label) },
       hue,
     })}</div>
@@ -541,7 +541,7 @@ const roster = () =>
 // Rasterizing
 // ---------------------------------------------------------------------------
 
-const tmp = join(process.env.TMPDIR ?? "/tmp", `blobatar-media-${process.pid}`);
+const tmp = join(process.env.TMPDIR ?? "/tmp", `blobavatar-media-${process.pid}`);
 mkdirSync(tmp, { recursive: true });
 mkdirSync(MEDIA, { recursive: true });
 

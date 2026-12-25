@@ -6,7 +6,7 @@ import { dirname, join, posix } from "node:path";
 /**
  * What each adapter *ships*, read rather than run.
  *
- * This moved here from `blobatar`'s `scripts/smoke.mjs` when the adapters left
+ * This moved here from `blobavatar`'s `scripts/smoke.mjs` when the adapters left
  * core, and it had to move rather than be dropped: it is the only check that
  * sees a build-mode mistake. A package built against the development JSX
  * transform passes every rendering assertion in this repo — Node resolves
@@ -27,7 +27,7 @@ const require_ = createRequire(import.meta.url);
  * the one ADR-0010 names.
  *
  * A built adapter has a `dist` Node can resolve, so `require.resolve` finds the
- * exact file a consumer loads. A source-resolved one does not: `@blobatar/svelte`
+ * exact file a consumer loads. A source-resolved one does not: `@blobavatar/svelte`
  * publishes Svelte behind the `svelte` export condition, which Node does not
  * apply and never will, so `require.resolve` throws on it. Skipping it there
  * would leave the one package whose published artifact is *source* as the only
@@ -59,7 +59,7 @@ const manifest = (pkg: string) =>
  *
  * A built package is read the same way but through its `exports` map, because
  * an adapter can publish more than one entry and the extra one is where the
- * interesting imports are. `@blobatar/react-native` is the first:
+ * interesting imports are. `@blobavatar/react-native` is the first:
  * `./animated` is the only part that touches Reanimated, which is the whole
  * reason it is a subpath, and reading `.` alone would leave the entry with the
  * optional peers in it as the one nothing checks.
@@ -90,61 +90,61 @@ const read = (pkg: string): string => {
 const sourceEntry = (pkg: string) => manifest(pkg).exports?.["."]?.svelte;
 
 const ADAPTERS: [string, string[]][] = [
-  // `blobatar/gaze` is reachable only from `./gaze` — in this package and in the
+  // `blobavatar/gaze` is reachable only from `./gaze` — in this package and in the
   // three below it — the same promise `./animated` makes further down: a
-  // consumer importing `Blobatar` links no pointer driver. This list cannot tell
+  // consumer importing `Blobavatar` links no pointer driver. This list cannot tell
   // the two entries apart, since it reads every export and concatenates, so the
   // rows that actually hold that line are the `alone` ones in `scripts/size.ts`,
   // budgeted in the low hundreds of bytes against the driver's 1.2 kB.
   [
-    "@blobatar/react",
+    "@blobavatar/react",
     [
-      "blobatar",
-      "blobatar/react",
-      "blobatar/gaze",
-      "blobatar/internal",
-      "blobatar/uri",
+      "blobavatar",
+      "blobavatar/react",
+      "blobavatar/gaze",
+      "blobavatar/internal",
+      "blobavatar/uri",
       "react",
       "react/jsx-runtime",
     ],
   ],
-  ["@blobatar/vue", ["blobatar", "blobatar/vue", "blobatar/gaze", "blobatar/internal", "blobatar/uri", "vue"]],
-  ["@blobatar/solid", ["blobatar", "blobatar/gaze", "blobatar/internal", "blobatar/uri", "solid-js", "solid-js/web"]],
-  ["@blobatar/preact", ["blobatar", "blobatar/gaze", "blobatar/internal", "blobatar/uri", "preact", "preact/hooks", "preact/jsx-runtime"]],
-  // `blobatar/gaze` is reachable only from `./gaze`, the same promise the React
+  ["@blobavatar/vue", ["blobavatar", "blobavatar/vue", "blobavatar/gaze", "blobavatar/internal", "blobavatar/uri", "vue"]],
+  ["@blobavatar/solid", ["blobavatar", "blobavatar/gaze", "blobavatar/internal", "blobavatar/uri", "solid-js", "solid-js/web"]],
+  ["@blobavatar/preact", ["blobavatar", "blobavatar/gaze", "blobavatar/internal", "blobavatar/uri", "preact", "preact/hooks", "preact/jsx-runtime"]],
+  // `blobavatar/gaze` is reachable only from `./gaze`, the same promise the React
   // adapter's entry of that name makes. This list cannot tell the two entries
   // apart for a source-resolved package — it reads the whole published `src` and
   // concatenates — so what holds that line here is the consumer's own bundler:
   // `index.js` names nothing in `gaze.js`, and a Svelte toolchain that resolves
   // this package resolves that entry only when something imports it.
-  ["@blobatar/svelte", ["blobatar", "blobatar/gaze", "blobatar/internal", "blobatar/uri", "svelte", "svelte/elements"]],
+  ["@blobavatar/svelte", ["blobavatar", "blobavatar/gaze", "blobavatar/internal", "blobavatar/uri", "svelte", "svelte/elements"]],
   // Built by ng-packagr rather than `Bun.build`, so the one thing worth
-  // pinning is that it still externalizes core and Angular. `@blobatar/angular`
+  // pinning is that it still externalizes core and Angular. `@blobavatar/angular`
   // is the gaze entry importing the component the way a consumer would, which
   // keeps the component one class rather than a copy per entry.
   [
-    "@blobatar/angular",
+    "@blobavatar/angular",
     [
-      "blobatar/gaze",
-      "blobatar/internal",
-      "blobatar/uri",
+      "blobavatar/gaze",
+      "blobavatar/internal",
+      "blobavatar/uri",
       "@angular/core",
       "@angular/common",
       "@angular/platform-browser",
-      "@blobatar/angular",
+      "@blobavatar/angular",
     ],
   ],
-  // Two entries, and the second one's imports are the point: `blobatar/idle`
+  // Two entries, and the second one's imports are the point: `blobavatar/idle`
   // and `react-native-reanimated` are reachable only from `./animated`, which
   // is exactly the promise that subpath makes: a consumer drawing a still
   // avatar in a list links neither.
   [
-    "@blobatar/react-native",
+    "@blobavatar/react-native",
     [
-      "blobatar",
-      "blobatar/idle",
-      "blobatar/internal",
-      "blobatar/uri",
+      "blobavatar",
+      "blobavatar/idle",
+      "blobavatar/internal",
+      "blobavatar/uri",
       "react",
       "react/jsx-runtime",
       "react-native-svg",
@@ -183,12 +183,12 @@ describe("what the adapters ship", () => {
       //
       // Asserted as "some entry point of core", not a specific one, because the
       // two are legitimately different right now: an adapter that re-exports a
-      // deprecated subpath imports `blobatar/react`, and one written against
-      // the split imports `blobatar/internal`. Both are core. Naming one would
+      // deprecated subpath imports `blobavatar/react`, and one written against
+      // the split imports `blobavatar/internal`. Both are core. Naming one would
       // make this test fail on a shape it should accept, and naming neither
       // would let a bundled copy through.
       expect(
-        external.some((s) => s === "blobatar" || s.startsWith("blobatar/")),
+        external.some((s) => s === "blobavatar" || s.startsWith("blobavatar/")),
         `${pkg} inlines the renderer instead of importing it`,
       ).toBe(true);
     });
@@ -200,7 +200,7 @@ describe("what the adapters ship", () => {
  *
  * `fixed` in `.changeset/config.json` keeps the published versions in step. It
  * does nothing about *installs*: npm resolves each package independently, so
- * `@blobatar/react@4` next to `blobatar@3` is a clean install and a wrong
+ * `@blobavatar/react@4` next to `blobavatar@3` is a clean install and a wrong
  * picture, because under ADR-0008 the major names the generation.
  *
  * The exact-major peer range is what refuses that install. It is asserted here
@@ -215,16 +215,16 @@ describe("what the adapters ship", () => {
  * and guard nothing.
  */
 describe("the adapters pin core to one major", () => {
-  const core = require_("blobatar/package.json") as { version: string };
+  const core = require_("blobavatar/package.json") as { version: string };
   const major = core.version.split(".")[0];
 
   for (const [pkg] of ADAPTERS) {
-    test(`${pkg} peer-depends on blobatar@${major}.x exactly`, () => {
+    test(`${pkg} peer-depends on blobavatar@${major}.x exactly`, () => {
       const manifest = require_(`${pkg}/package.json`) as {
         version: string;
         peerDependencies?: Record<string, string>;
       };
-      expect(manifest.peerDependencies?.blobatar).toBe(`${major}.x`);
+      expect(manifest.peerDependencies?.blobavatar).toBe(`${major}.x`);
       // Lockstep: the adapter's own version must be core's version.
       expect(manifest.version).toBe(core.version);
     });
@@ -234,17 +234,17 @@ describe("the adapters pin core to one major", () => {
    * The CLI is in lockstep too, and is the one member the adapter reasoning
    * does not cover: it has semantics of its own — flags, output, exit codes —
    * and still publishes on core's number, because `fixed` in the changesets
-   * config names `@blobatar/*` as a glob and the scope is the membership. A
+   * config names `@blobavatar/*` as a glob and the scope is the membership. A
    * rule the glossary states and nothing enforces is the drift this file
    * exists to refuse, so it is asserted here rather than assumed.
    *
    * A real dependency rather than a peer range, and exact rather than a major
    * range — the two follow from each other. The audience runs
-   * `npx @blobatar/cli` with nothing else installed, so an unmet peer would be
+   * `npx @blobavatar/cli` with nothing else installed, so an unmet peer would be
    * a broken command, and the install resolves this range fresh every time
    * rather than reusing a library the project already has. Under lockstep the
-   * exact version is the honest one: `@blobatar/cli@2.4.0` is the bin that was
-   * built and smoke-tested against `blobatar@2.4.0`, so that is the pairing it
+   * exact version is the honest one: `@blobavatar/cli@2.4.0` is the bin that was
+   * built and smoke-tested against `blobavatar@2.4.0`, so that is the pairing it
    * should hand a caller, rather than whatever `2.x` resolves to that day.
    *
    * `changeset version` writes it, which is why it is asserted rather than
@@ -252,12 +252,12 @@ describe("the adapters pin core to one major", () => {
    * every release, where the adapters' peer ranges are held at `${major}.x` by
    * `onlyUpdatePeerDependentsWhenOutOfRange`. Two shapes, deliberately.
    */
-  test("@blobatar/cli depends on core's exact version and publishes it", () => {
-    const manifest = require_("@blobatar/cli/package.json") as {
+  test("@blobavatar/cli depends on core's exact version and publishes it", () => {
+    const manifest = require_("@blobavatar/cli/package.json") as {
       version: string;
       dependencies?: Record<string, string>;
     };
-    expect(manifest.dependencies?.blobatar).toBe(core.version);
+    expect(manifest.dependencies?.blobavatar).toBe(core.version);
     expect(manifest.version).toBe(core.version);
   });
 });

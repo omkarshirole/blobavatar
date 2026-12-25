@@ -14,7 +14,7 @@
  *
  * Both loops resolve to the identity at their amplitude's initial value, which
  * is the same bargain `mo-shake` and `mo-rock` already make and the reason they
- * are allowed to run on every blobatar: nothing to start, nothing to stop, and
+ * are allowed to run on every blobavatar: nothing to start, nothing to stop, and
  * nothing to snap when an expression is cleared mid-morph.
  */
 
@@ -46,7 +46,7 @@
 }
 
 /*
- * The phases. Both initial values are their loop's 0% stop, so a blobatar with
+ * The phases. Both initial values are their loop's 0% stop, so a blobavatar with
  * the animations removed — `prefers-reduced-motion`, which `motion.css` already
  * covers for `.mo-eyes` — holds exactly the frame `bake` emits rather than a
  * resting pose nobody designed. `--mo-rockp` is built this way for this reason.
@@ -173,7 +173,7 @@
  *
  * The honest cost, and the thing to weigh if B or C wins: this un-pauses
  * `.mo-eyes`, which also carries the ambient saccade, so a phone pays for that
- * loop again on any blobatar wearing an expression. `mo-rock` got to be cheap
+ * loop again on any blobavatar wearing an expression. `mo-rock` got to be cheap
  * here because `.mo-eye` carries nothing else. A real implementation would need
  * to move the candidate loop onto an element of its own, or accept the cost —
  * which is a genuine argument in A's favour that costs nothing to notice now

@@ -5,7 +5,7 @@
  * `<div id="root">` and a script tag. Every claim the site makes about this
  * library is assembled in the browser, so for anything that reads HTML without
  * executing it — an LLM fetching a URL, a link unfurler, a crawler on a budget
- * — this file is the only description of blobatar at the domain.
+ * — this file is the only description of blobavatar at the domain.
  *
  * Derived from the package README rather than written beside it, because a
  * second hand-maintained description of the same API is a second thing to get
@@ -16,14 +16,14 @@ import { dirname, join } from "node:path";
 import { PAGES } from "./manifest";
 import { absolute } from "./origin";
 
-const REPO = "https://github.com/Alain00/blobatar";
+const REPO = "https://github.com/omkarshirole/blobavatar";
 
 /** Resolved through the package's own exports rather than by relative path,
  * for the reason the README gives for the apps doing the same: a path that goes
  * through `exports` breaks loudly if the package is restructured, and
  * `./package.json` is an export precisely so tooling can find the root. */
 const README = join(
-  dirname(Bun.resolveSync("blobatar/package.json", import.meta.dir)),
+  dirname(Bun.resolveSync("blobavatar/package.json", import.meta.dir)),
   "README.md",
 );
 
@@ -49,7 +49,7 @@ function links(): string {
   );
 
   return [
-    "## On blobatar.dev",
+    "## On omkarshirole.github.io/blobavatar",
     "",
     ...pages,
     `- [OpenAPI spec](${absolute("/openapi.json")}): the avatar endpoint as OpenAPI 3.1 — every parameter, its accepted values, and the error codes. Generated from the endpoint's own parser.`,
@@ -62,7 +62,7 @@ export async function writeLlmsTxt() {
   const readme = await Bun.file(README).text();
 
   // Everything before "## Development" — build commands, the workspace layout
-  // and the tuning grid describe contributing to blobatar, not using it, and
+  // and the tuning grid describe contributing to blobavatar, not using it, and
   // an agent reading this is doing the latter.
   const [usage] = readme.split("\n## Development");
 
@@ -73,16 +73,16 @@ export async function writeLlmsTxt() {
     // two facts a reader of the file rather than the repo would otherwise lack:
     // how to install it, and where the source is.
     .replace(
-      /^(# blobatar\n\n)(.+)\n/,
+      /^(# blobavatar\n\n)(.+)\n/,
       (_, heading, tagline) =>
-        `${heading}> ${tagline}\n\nInstall: \`bun add blobatar\` (or npm/pnpm/yarn). ` +
+        `${heading}> ${tagline}\n\nInstall: \`bun add blobavatar\` (or npm/pnpm/yarn). ` +
         `Source and issues: ${REPO}. MIT.\n`,
     )
     // Relative links resolve against the repo, not against this URL. Left
     // alone they would point at `/docs/...` on the site, which does not exist.
     .replace(
       /\]\(\.\/(docs\/[^)]+)\)/g,
-      `](${REPO}/blob/main/packages/blobatar/$1)`,
+      `](${REPO}/blob/main/packages/blobavatar/$1)`,
     );
 
   await Bun.write(LLMS_PATH, `${text.trimEnd()}\n\n${links()}`);

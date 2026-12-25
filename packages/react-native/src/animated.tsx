@@ -1,7 +1,7 @@
 /**
- * `AnimatedBlobatar`, on its own entry point.
+ * `AnimatedBlobavatar`, on its own entry point.
  *
- * `@blobatar/react-native/animated` rather than the package root, because this
+ * `@blobavatar/react-native/animated` rather than the package root, because this
  * is the only part of the adapter that touches `react-native-reanimated`. That
  * is a native module with a build step on the far side of the bridge, and a
  * root import of it would make every consumer install and link it, including
@@ -13,8 +13,8 @@
  */
 
 import { useEffect, useMemo, useRef, type ComponentType } from "react";
-import { poseTransforms, _posed, type BlobatarOptions, type Pose } from "blobatar/internal";
-import { idleSeeds, type IdleFrame } from "blobatar/idle";
+import { poseTransforms, _posed, type BlobavatarOptions, type Pose } from "blobavatar/internal";
+import { idleSeeds, type IdleFrame } from "blobavatar/idle";
 import Reanimated, {
   Easing,
   useAnimatedProps,
@@ -24,7 +24,7 @@ import Reanimated, {
   withTiming,
 } from "react-native-reanimated";
 import { G, Path, type GProps, type SvgProps } from "react-native-svg";
-import { Body, Frame, split, useMorph, type BlobatarProps } from "./parts";
+import { Body, Frame, split, useMorph, type BlobavatarProps } from "./parts";
 import { bobT, breatheT, eyesT, glanceT, idleFrame, rockT, rootT, type Mat } from "./worklets";
 
 /**
@@ -57,7 +57,7 @@ function Animated({
   seed: string;
   size: number;
   title?: string;
-  opts: Omit<BlobatarOptions, "animate" | "size">;
+  opts: Omit<BlobavatarOptions, "animate" | "size">;
   on: boolean;
   rest: SvgProps;
 }) {
@@ -101,7 +101,7 @@ function Animated({
   }, true);
 
   // Amplitude ramps rather than switching, which is `.mo-root`'s own
-  // `transition: --mo-amp 400ms ease-out`. A blobatar that starts breathing at
+  // `transition: --mo-amp 400ms ease-out`. A blobavatar that starts breathing at
   // full depth mid-breath reads as a fault rather than as something waking up.
   const amp = useSharedValue(on ? 1 : 0);
   useEffect(() => {
@@ -127,15 +127,15 @@ function Animated({
     // deliberate difference from the stylesheet rather than an oversight.
     //
     // `shake` is a pose channel, so `motion.css` runs `mo-shake` regardless of
-    // `--mo-amp`: a `mad` blobatar on the web trembles whether or not anything
+    // `--mo-amp`: a `mad` blobavatar on the web trembles whether or not anything
     // is hovering it, and on touch the loop is merely *paused*, at a keyframe
     // whose offset is not zero. Ported literally that makes
-    // `animate={false}` draw a `mad` blobatar about a tenth of a unit off from
+    // `animate={false}` draw a `mad` blobavatar about a tenth of a unit off from
     // the still one, which breaks the promise this component's own prop makes
     // and which `packages/harness` caught the moment it was asserted.
     //
     // So the tremor fades with everything else. At full amplitude it is exactly
-    // what the stylesheet does; at zero the blobatar is exactly what `Blobatar`
+    // what the stylesheet does; at zero the blobavatar is exactly what `Blobavatar`
     // draws; in between it ramps rather than snapping. Core keeps the faithful
     // model, because core is describing the stylesheet.
     idleFrame(seeds, clock.value, amp.value, shake.value * amp.value),
@@ -166,10 +166,10 @@ function Animated({
             re-render (which the morph does on every frame of its 300ms) drops
             each group back to what React last said. For every other group that
             is the identity, which is exactly what the still renderer draws, so
-            the worst case is one frame of a motionless blobatar. The bob is
+            the worst case is one frame of a motionless blobavatar. The bob is
             different: its matrix also carries the pose's own lift, and
             forgetting that for a frame would drop the body rather than merely
-            stop it. So the still lift is passed the way `Blobatar` passes it,
+            stop it. So the still lift is passed the way `Blobavatar` passes it,
             as a string React parses, and the loop writes over it.
           */}
           <AG animatedProps={bobP} transform={`translate(0 ${bdy})`}>
@@ -201,7 +201,7 @@ function Animated({
  *
  * A component of its own because `useAnimatedProps` is a hook and there are two
  * eyes: called in a loop in the parent it would break the rules of hooks the
- * first time somebody drew a blobatar with a different number of them.
+ * first time somebody drew a blobavatar with a different number of them.
  *
  * The middle level is the seesaw and the inner one is the blink and the
  * glance's foreshortening. The pose sits between them as a plain string,
@@ -255,9 +255,9 @@ function Eye({
  * holds at its pre-morph number, and an indirection it does not need is exactly
  * what that row exists to notice.
  */
-export function AnimatedBlobatar({
+export function AnimatedBlobavatar({
   animate = false,
   ...props
-}: BlobatarProps & { animate?: boolean }) {
-  return <Animated {...split(props as BlobatarProps)} on={animate} />;
+}: BlobavatarProps & { animate?: boolean }) {
+  return <Animated {...split(props as BlobavatarProps)} on={animate} />;
 }

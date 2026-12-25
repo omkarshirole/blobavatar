@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:blobatar/blobatar.dart' as core;
-import 'package:blobatar/flutter.dart';
-import 'package:blobatar_example/main.dart';
-import 'package:blobatar_example/web_seed_marks.dart';
+import 'package:blobavatar/blobavatar.dart' as core;
+import 'package:blobavatar/flutter.dart';
+import 'package:blobavatar_example/main.dart';
+import 'package:blobavatar_example/web_seed_marks.dart';
 
 void main() {
   test('web seed aliases resolve to their matching marks', () {
@@ -26,8 +26,8 @@ void main() {
     );
     await tester.pump();
 
-    AnimatedBlobatar preview = tester.widget<AnimatedBlobatar>(
-      find.byKey(const ValueKey<String>('preview-blobatar')),
+    AnimatedBlobavatar preview = tester.widget<AnimatedBlobavatar>(
+      find.byKey(const ValueKey<String>('preview-blobavatar')),
     );
     expect(preview.name, 'ada');
     expect(
@@ -55,15 +55,15 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    preview = tester.widget<AnimatedBlobatar>(
-      find.byKey(const ValueKey<String>('preview-blobatar')),
+    preview = tester.widget<AnimatedBlobavatar>(
+      find.byKey(const ValueKey<String>('preview-blobavatar')),
     );
     expect(preview.options.traits, <String, Object>{'shape': 0.99});
     expect(preview.options.expression, core.thinking);
     expect(preview.options.hue, 140);
     expect(preview.options.background, core.Backdrop.circle);
     expect(find.text('triangle · thinking'), findsNWidgets(2));
-    expect(find.byType(AnimatedBlobatar), findsNWidgets(15));
+    expect(find.byType(AnimatedBlobavatar), findsNWidgets(15));
     for (int index = 0; index < 12; index++) {
       expect(
         find.byKey(ValueKey<String>('gallery-avatar-$index')),
@@ -85,25 +85,25 @@ void main() {
   ) async {
     await _pumpStudio(tester);
 
-    AnimatedBlobatar preview = tester.widget<AnimatedBlobatar>(
-      find.byKey(const ValueKey<String>('preview-blobatar')),
+    AnimatedBlobavatar preview = tester.widget<AnimatedBlobavatar>(
+      find.byKey(const ValueKey<String>('preview-blobavatar')),
     );
-    expect(preview.animation, BlobatarAnimation.always);
+    expect(preview.animation, BlobavatarAnimation.always);
     expect(preview.active, isTrue);
 
     await tester.tap(find.text('hover'));
     await tester.pump();
-    preview = tester.widget<AnimatedBlobatar>(
-      find.byKey(const ValueKey<String>('preview-blobatar')),
+    preview = tester.widget<AnimatedBlobavatar>(
+      find.byKey(const ValueKey<String>('preview-blobavatar')),
     );
-    expect(preview.animation, BlobatarAnimation.hover);
+    expect(preview.animation, BlobavatarAnimation.hover);
 
     await tester.tap(
       find.byKey(const ValueKey<String>('motion-active-switch')),
     );
     await tester.pump();
-    preview = tester.widget<AnimatedBlobatar>(
-      find.byKey(const ValueKey<String>('preview-blobatar')),
+    preview = tester.widget<AnimatedBlobavatar>(
+      find.byKey(const ValueKey<String>('preview-blobavatar')),
     );
     expect(preview.active, isFalse);
   });
@@ -124,7 +124,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.byKey(const ValueKey<String>('preview-blobatar')),
+      find.byKey(const ValueKey<String>('preview-blobavatar')),
       findsNothing,
     );
     expect(
@@ -137,7 +137,7 @@ void main() {
     );
     expect(
       tester
-          .widget<SegmentedButton<BlobatarAnimation>>(
+          .widget<SegmentedButton<BlobavatarAnimation>>(
             find.byKey(const ValueKey<String>('motion-mode-picker')),
           )
           .onSelectionChanged,
@@ -182,6 +182,6 @@ Future<void> _pumpStudio(WidgetTester tester) async {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
-  await tester.pumpWidget(const BlobatarExampleApp());
+  await tester.pumpWidget(const BlobavatarExampleApp());
   await tester.pump();
 }

@@ -1,5 +1,5 @@
-name: blobatar_example
-description: Interactive studio for the local blobatar Dart and Flutter SDK.
+name: blobavatar_example
+description: Interactive studio for the local blobavatar Dart and Flutter SDK.
 publish_to: none
 version: 1.0.0+1
 
@@ -7,7 +7,7 @@ environment:
   sdk: ^3.6.0
 
 dependencies:
-  blobatar:
+  blobavatar:
     path: ../
   flutter:
     sdk: flutter

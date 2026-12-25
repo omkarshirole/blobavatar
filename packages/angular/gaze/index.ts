@@ -1,49 +1,49 @@
 /**
- * `@blobatar/angular/gaze` — the pointer-driven gaze layer (§4.5), as a
+ * `@blobavatar/angular/gaze` — the pointer-driven gaze layer (§4.5), as a
  * directive.
  *
- * `@blobatar/react/gaze`'s `useGaze`, re-expressed: the same tuning, the same
+ * `@blobavatar/react/gaze`'s `useGaze`, re-expressed: the same tuning, the same
  * declarative target, the same imperative `lookAt` and `remeasure`. The long
  * account of why it is shaped this way lives in that file.
  *
- * **It is a subpath**, the same bargain every adapter makes: `blobatar/gaze` is
- * 1.2 kB, and importing `Blobatar` links none of it.
+ * **It is a subpath**, the same bargain every adapter makes: `blobavatar/gaze` is
+ * 1.2 kB, and importing `Blobavatar` links none of it.
  *
- * Import `Blobatar` from `@blobatar/angular` and `BlobatarGaze` from here, and
- * load `blobatar/motion.css` and `blobatar/gaze.css` in the global stylesheet.
+ * Import `Blobavatar` from `@blobavatar/angular` and `BlobavatarGaze` from here, and
+ * load `blobavatar/motion.css` and `blobavatar/gaze.css` in the global stylesheet.
  * (Written as prose, not as import lines: ng-packagr keeps comments, and
  * `packages/harness` reads anything shaped like an import line in the bundle
  * as one.)
  *
  * ```ts
  * @Component({
- *   imports: [Blobatar, BlobatarGaze],
- *   template: `<blobatar [name]="user.email" animate="always" gaze="pointer" [gazeTravel]="3" />`,
+ *   imports: [Blobavatar, BlobavatarGaze],
+ *   template: `<blobavatar [name]="user.email" animate="always" gaze="pointer" [gazeTravel]="3" />`,
  * })
  * ```
  *
  * Or aim it yourself, through the exported instance:
  *
  * ```html
- * <blobatar name="ori" animate="always" gaze #g="blobatarGaze" />
+ * <blobavatar name="ori" animate="always" gaze #g="blobavatarGaze" />
  * <input (focus)="g.lookAt($event.target)" (blur)="g.lookAt('rest')" />
  * ```
  */
 
 import { Directive, PLATFORM_ID, effect, inject, input } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
-import { gaze, type Gaze, type GazeTarget } from "blobatar/gaze";
-import { Blobatar } from "@blobatar/angular";
+import { gaze, type Gaze, type GazeTarget } from "blobavatar/gaze";
+import { Blobavatar } from "@blobavatar/angular";
 
 export type { GazeTarget };
 
 @Directive({
-  selector: "blobatar[gaze]",
+  selector: "blobavatar[gaze]",
   standalone: true,
-  exportAs: "blobatarGaze",
+  exportAs: "blobavatarGaze",
 })
-export class BlobatarGaze {
-  private readonly host = inject(Blobatar);
+export class BlobavatarGaze {
+  private readonly host = inject(Blobavatar);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private driver: Gaze | null = null;
   /* The last target asked for, held so it survives both not having a driver
@@ -58,7 +58,7 @@ export class BlobatarGaze {
    * **A bare `gaze` attribute and `null` are different.** Bare means "I will
    * aim this myself" through `lookAt`, and the directive then never writes over
    * what those calls asked for; `null` is a target like any other, meaning look
-   * at nothing. A blobatar looks at nothing until it is aimed, `"pointer"`
+   * at nothing. A blobavatar looks at nothing until it is aimed, `"pointer"`
    * included.
    */
   readonly gaze = input<GazeTarget | "" | undefined>(undefined);
@@ -67,7 +67,7 @@ export class BlobatarGaze {
    * The excursion, in viewBox units. Omit and the stylesheet owns it.
    *
    * `--mo-track-travel` is registered at `0px`, so a page that loads
-   * `blobatar/gaze.css` and sets the excursion nowhere has a driver running and
+   * `blobavatar/gaze.css` and sets the excursion nowhere has a driver running and
    * no eyes moving. About 1.5 to 4 reads well.
    */
   readonly gazeTravel = input<number | undefined>(undefined);
@@ -77,7 +77,7 @@ export class BlobatarGaze {
   readonly gazeSnap = input<number | undefined>(undefined);
 
   constructor() {
-    /* The driver follows the `<svg>`: a static blobatar is an `<img>`, with
+    /* The driver follows the `<svg>`: a static blobavatar is an `<img>`, with
        nothing in it to look with, and `animate` is the caller's to toggle. */
     effect((onCleanup) => {
       const svg = this.host.svg()?.nativeElement;
@@ -113,7 +113,7 @@ export class BlobatarGaze {
   }
 
   /**
-   * Point the eyes at something. Calling it before the blobatar has an `<svg>`
+   * Point the eyes at something. Calling it before the blobavatar has an `<svg>`
    * is a queued request rather than a no-op.
    */
   lookAt(t: GazeTarget): void {

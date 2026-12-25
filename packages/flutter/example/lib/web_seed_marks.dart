@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:blobatar/blobatar.dart' as core;
+import 'package:blobavatar/blobavatar.dart' as core;
 
 enum WebSeedMark {
   claude('Claude'),

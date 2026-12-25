@@ -21,7 +21,7 @@
  * `document.createElementNS`. Isolation is only worth its cost if it is spent,
  * and this file is where it is spent.
  *
- * Nothing of `blobatar` is inlined, for the reason stated in the React
+ * Nothing of `blobavatar` is inlined, for the reason stated in the React
  * adapter's build: core is a peer resolved at the consumer's install, so a
  * Solid app and a React app on one page share one renderer.
  */
@@ -31,10 +31,10 @@ import { $ } from "bun";
 import { transformFileSync } from "@babel/core";
 
 const EXTERNAL = [
-  "blobatar",
-  "blobatar/gaze",
-  "blobatar/internal",
-  "blobatar/uri",
+  "blobavatar",
+  "blobavatar/gaze",
+  "blobavatar/internal",
+  "blobavatar/uri",
   "solid-js",
   "solid-js/web",
   "solid-js/store",

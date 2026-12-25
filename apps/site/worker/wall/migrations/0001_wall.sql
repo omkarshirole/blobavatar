@@ -5,11 +5,11 @@
 -- code, because a SELECT-then-INSERT does not survive two Worker invocations
 -- arriving at once and a failed INSERT does. See ADR 0011.
 --
--- Nothing is seeded. The first blobatar is placed by a person and goes at the
+-- Nothing is seeded. The first blobavatar is placed by a person and goes at the
 -- origin by rule; an empty wall is a state the rules express, and it lasts
 -- exactly one placement.
 
--- A blobatar, where somebody left it.
+-- A blobavatar, where somebody left it.
 --
 -- Keyed by absolute cell, which makes "two people racing for one cell" a
 -- primary key violation rather than a paragraph of logic. `cx`/`cy` are the
@@ -71,7 +71,7 @@ CREATE TABLE chunks (
   PRIMARY KEY (cx, cy)
 );
 
--- One integer the client cannot derive: how many blobatars exist at all.
+-- One integer the client cannot derive: how many blobavatars exist at all.
 --
 -- Zero is "not populated", which is the only state in which the origin is
 -- placeable and reach means nothing. A table rather than a `COUNT(*)` because

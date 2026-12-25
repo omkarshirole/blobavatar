@@ -2,7 +2,7 @@
  * Metro configuration, and it exists for exactly one problem.
  *
  * This app lives inside the workspace that builds the adapter, so
- * `@blobatar/react-native` is a symlink into `packages/react-native` rather
+ * `@blobavatar/react-native` is a symlink into `packages/react-native` rather
  * than a copy under this app's `node_modules`. Metro resolves a bare specifier
  * by walking up from the *importing file*, so `import { useMemo } from "react"`
  * inside the adapter's built `dist` finds `packages/react-native/node_modules/react`,
@@ -24,7 +24,7 @@
  *
  * The duplication is this app's problem, so it is this app's config that solves
  * it. **No consumer needs any of this**: `react`, `react-native` and
- * `react-native-svg` are peer dependencies of `@blobatar/react-native`, so an
+ * `react-native-svg` are peer dependencies of `@blobavatar/react-native`, so an
  * ordinary install has exactly one copy of each and nothing to deduplicate.
  *
  * ## Why a targeted redirect rather than `disableHierarchicalLookup`
@@ -62,7 +62,7 @@ config.watchFolders = [workspaceRoot];
  * `packages/react-native` and finds that package's own copy: a second set of
  * shared values and a second frame-callback registry, neither of which the
  * worklets runtime the app started knows anything about. Nothing throws. The
- * blobatars simply render their first frame and never move again, which reads
+ * blobavatars simply render their first frame and never move again, which reads
  * as a broken idle layer rather than as a resolution problem.
  */
 const SINGLETONS = new Set([

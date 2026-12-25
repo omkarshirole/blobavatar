@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Blobatar } from "@blobatar/react";
+import { Blobavatar } from "@blobavatar/react";
 import {
   FLIGHT_MS,
   ZOOM_MS,
@@ -48,7 +48,7 @@ export type Inspected = Placement & Cell;
 /**
  * The one cell that is DOM rather than pixels.
  *
- * Either somebody's blobatar, playing its pose, or the translucent preview of
+ * Either somebody's blobavatar, playing its pose, or the translucent preview of
  * what the visitor would leave here. Both need things a canvas cannot give
  * them: the library animates an expression with CSS, and a name that fades in
  * has to be a real element to transition.
@@ -80,7 +80,7 @@ type Props = {
   /**
    * What the visitor would be placing.
    *
-   * `seed` is what the blobatar is *drawn* from and is never empty — an empty
+   * `seed` is what the blobavatar is *drawn* from and is never empty — an empty
    * cell still has to show something, so it falls back to a chosen seed. `label`
    * is what the plate under it *prints*, and is empty until somebody types:
    * printing the fallback would put a name nobody chose on the wall under a
@@ -128,7 +128,7 @@ type Props = {
    */
   wheelZooms?: boolean;
   /**
-   * The wall changed underneath — how many blobatars it now holds, across the
+   * The wall changed underneath — how many blobavatars it now holds, across the
    * whole wall rather than the part on screen.
    *
    * Zero is a real state with its own copy in the section above — an empty
@@ -547,7 +547,7 @@ export function WallCanvas({
    *
    * The draw loop reads these through a ref, which keeps it stable but also
    * means nothing tells it they moved. Typing a name repaints the held ghost as
-   * the blobatar it is becoming, which is the demo happening inside the
+   * the blobavatar it is becoming, which is the demo happening inside the
    * affordance.
    */
   /**
@@ -620,11 +620,11 @@ export function WallCanvas({
          * A floor on the zoom, and a higher one when the flight is framing a
          * cell for the panel.
          *
-         * "Find mine" only has to put the blobatar on screen, and arriving at
+         * "Find mine" only has to put the blobavatar on screen, and arriving at
          * whatever zoom you were reading at preserves the sense of where it
          * sits. Placing is the opposite: the cell is the subject of everything
          * the panel says, and at 0.45 the thing being talked about is 36px of
-         * silhouette. Pulling in is what makes it a blobatar rather than a dot
+         * silhouette. Pulling in is what makes it a blobavatar rather than a dot
          * with an arrow at it.
          */
         const zoom = Math.max(cameraRef.current.zoom, at ? 1.4 : 1);
@@ -911,14 +911,14 @@ export function WallCanvas({
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-0 will-change-transform"
         >
-          <Blobatar
+          <Blobavatar
             name={spot.kind === "who" ? spot.seed : draft.seed}
             expression={faceOf(spot.kind === "who" ? spot.expression : draft.expression)}
             animate="always"
             className="h-full w-full"
             /* A ghost, but a brighter one while the wall behind it is dimmed:
                0.45 reads as "not yet real" against a lit wall and as "barely
-               there" against a scrim, and this is the moment the blobatar is
+               there" against a scrim, and this is the moment the blobavatar is
                supposed to be the only thing on screen. */
             style={spot.kind === "ghost" ? { opacity: dim ? 0.9 : 0.45 } : undefined}
           />

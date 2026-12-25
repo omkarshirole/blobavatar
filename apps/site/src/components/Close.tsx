@@ -33,7 +33,7 @@ export function Close() {
       <SiteNav className="mt-10" />
 
       <footer className="border-line text-muted mt-32 border-t pt-8 text-xs">
-        MIT licensed. Every blobatar on this page was generated in your browser.
+        MIT licensed. Every blobavatar on this page was generated in your browser.
       </footer>
     </section>
   );

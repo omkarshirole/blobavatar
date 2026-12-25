@@ -1,5 +1,5 @@
 /**
- * `@blobatar/svelte/gaze` — the pointer-driven gaze layer (§4.5), as an
+ * `@blobavatar/svelte/gaze` — the pointer-driven gaze layer (§4.5), as an
  * attachment.
  *
  * ## Why an attachment, when the other adapters hand back a ref
@@ -10,22 +10,22 @@
  * yields the component's exports rather than its DOM, and an action can only be
  * written on the element it applies to. So the pattern every other binding
  * shares — take the element, start the driver on it — had no spelling here, and
- * a Svelte consumer who wanted the gaze had to stop using `<Blobatar>`.
+ * a Svelte consumer who wanted the gaze had to stop using `<Blobavatar>`.
  *
  * `{@attach …}` on a component is a prop under a symbol key, and
- * `Blobatar.svelte` already spreads `{...rest}` onto the element it renders, so
+ * `Blobavatar.svelte` already spreads `{...rest}` onto the element it renders, so
  * this reaches the `<svg>` without the component knowing the file exists. That
  * is why nothing was added to the component: the seam was already there,
  * carrying the caller's `class` and `aria-*`, and an attachment travels it.
  *
  * Attachments arrived in Svelte 5.29. The package still peers `svelte: ">=5"`,
  * because a range is per package rather than per subpath and narrowing it would
- * refuse installs for consumers of `Blobatar` alone, who need nothing of the
+ * refuse installs for consumers of `Blobavatar` alone, who need nothing of the
  * kind. A 5.0 consumer importing this gets an unresolved `svelte/attachments`,
  * which names the problem.
  *
- * A subpath rather than a prop, which is the bargain `@blobatar/react/gaze` and
- * `@blobatar/react-native/animated` already make: the driver is 1.2 kB, and a
+ * A subpath rather than a prop, which is the bargain `@blobavatar/react/gaze` and
+ * `@blobavatar/react-native/animated` already make: the driver is 1.2 kB, and a
  * consumer rendering static avatars in a list should not carry it. Here the
  * consumer's own bundler settles it rather than this package's build, since
  * what ships is source and `index.js` names nothing in this file.
@@ -44,7 +44,7 @@
  * const eyes = gaze({ travel: 3 });
  * $effect(() => eyes.lookAt(watching ? "pointer" : "rest"));
  *
- * <Blobatar {@attach eyes} name="alain@example.com" animate="always" size={200} />
+ * <Blobavatar {@attach eyes} name="alain@example.com" animate="always" size={200} />
  * ```
  *
  * Hold the result in a `const`. Writing `{@attach gaze({ travel })}` inline
@@ -53,7 +53,7 @@
  * every time the thing it was reading moved.
  */
 
-import { gaze as start } from "blobatar/gaze";
+import { gaze as start } from "blobavatar/gaze";
 
 /**
  * A gaze: an attachment with the driver's own seams hung off it.
@@ -70,7 +70,7 @@ export function gaze(options = {}) {
 
   /**
    * The last thing asked for, held so it survives both not having a driver yet
-   * and having a different one later. Aiming before the blobatar mounts is a
+   * and having a different one later. Aiming before the blobavatar mounts is a
    * queued request rather than a no-op, which is what makes the effect above
    * work: it runs before the element exists, and Svelte will not run it again.
    */
@@ -82,7 +82,7 @@ export function gaze(options = {}) {
   /** @type {import("./gaze").GazeAttachment} */
   const attach = (node) => {
     /*
-     * A static blobatar is an `<img>`, and there is nothing in one to look
+     * A static blobavatar is an `<img>`, and there is nothing in one to look
      * with: no `.mo-eyes`, no stylesheet reaching inside, no eyes. Attaching
      * anyway would leave a driver measuring a box and running a frame loop for
      * a picture that cannot move.
@@ -124,7 +124,7 @@ export function gaze(options = {}) {
     return () => {
       /*
        * Guarded rather than assigned, because teardown is not reliably last:
-       * swapping the blobatar for another can attach the new element before
+       * swapping the blobavatar for another can attach the new element before
        * detaching the old, and clearing `driver` unconditionally would drop the
        * live one. Every later `lookAt` would go nowhere with the eyes still
        * moving on their idle loop, which is the failure that looks like nothing

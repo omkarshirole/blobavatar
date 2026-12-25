@@ -1,5 +1,5 @@
 {
-  "name": "blobatar-angular-example",
+  "name": "blobavatar-angular-example",
   "version": "0.0.0",
   "scripts": {
     "vendor": "bun scripts/vendor.ts",
@@ -20,8 +20,8 @@
     "@angular/platform-server": "^19.2.0",
     "@angular/router": "^19.2.0",
     "@angular/ssr": "^19.2.27",
-    "@blobatar/angular": "file:vendor/blobatar-angular.tgz",
-    "blobatar": "file:vendor/blobatar.tgz",
+    "@blobavatar/angular": "file:vendor/blobavatar-angular.tgz",
+    "blobavatar": "file:vendor/blobavatar.tgz",
     "express": "^4.18.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

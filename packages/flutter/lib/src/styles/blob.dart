@@ -1,6 +1,6 @@
-/// The ten-shape vocabulary introduced by Blobatar 2.
+/// The ten-shape vocabulary introduced by Blobavatar 2.
 ///
-/// Dart port of `packages/blobatar/src/styles/blob.ts` at blobatar 2.4.0.
+/// Dart port of `packages/blobavatar/src/styles/blob.ts` at blobavatar 2.4.0.
 ///
 /// Weighted rather than uniform: round and organic are the everyday shapes,
 /// while the louder silhouettes stay finds. These bands, the layout ranges in
@@ -25,5 +25,5 @@ const List<Band> bands = [
   (triangle, 1.0),
 ];
 
-/// Blobatar 2's composed style.
-const BlobatarStyle style = BlobatarStyle(bands, faceFit);
+/// Blobavatar 2's composed style.
+const BlobavatarStyle style = BlobavatarStyle(bands, faceFit);

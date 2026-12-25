@@ -3,10 +3,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:blobatar/blobatar.dart' as core;
-import 'package:blobatar/flutter.dart';
-import 'package:blobatar/src/flutter/path.dart' show colorFromHex, toUiPath;
-import 'package:blobatar/src/shape.dart' show BlobPath;
+import 'package:blobavatar/blobavatar.dart' as core;
+import 'package:blobavatar/flutter.dart';
+import 'package:blobavatar/src/flutter/path.dart' show colorFromHex, toUiPath;
+import 'package:blobavatar/src/shape.dart' show BlobPath;
 
 import '../dart/helpers.dart' show optionsFromJson, vectors;
 
@@ -14,7 +14,7 @@ import '../dart/helpers.dart' show optionsFromJson, vectors;
 ///
 /// Raw pixels (not PNG) keep the comparison free of any codec behavior: the
 /// only transformation between the two paints is the renderer itself.
-Future<ByteData> _raster(BlobatarRenderer r, ui.Size size) async {
+Future<ByteData> _raster(BlobavatarRenderer r, ui.Size size) async {
   final ui.PictureRecorder recorder = ui.PictureRecorder();
   final ui.Canvas canvas = ui.Canvas(recorder);
   r.paint(canvas, size);
@@ -64,14 +64,14 @@ void main() {
 
   final cases =
       (vectors['cases'] as List<dynamic>).cast<Map<String, dynamic>>();
-  group('BlobatarRenderer', () {
+  group('BlobavatarRenderer', () {
     test('paints deterministically and differs across seeds', () async {
       final ByteData a1 = await _raster(
-          BlobatarRenderer(name: 'alain'), const ui.Size(120, 120));
+          BlobavatarRenderer(name: 'alain'), const ui.Size(120, 120));
       final ByteData a2 = await _raster(
-          BlobatarRenderer(name: 'alain'), const ui.Size(120, 120));
+          BlobavatarRenderer(name: 'alain'), const ui.Size(120, 120));
       final ByteData b =
-          await _raster(BlobatarRenderer(name: 'bob'), const ui.Size(120, 120));
+          await _raster(BlobavatarRenderer(name: 'bob'), const ui.Size(120, 120));
       expect(_equal(a1, a2), isTrue,
           reason: 'same seed must rasterize identically');
       expect(_equal(a1, b), isFalse, reason: 'different seeds must differ');
@@ -79,16 +79,16 @@ void main() {
 
     test('a fresh renderer after "restart" paints the same bytes', () async {
       final ByteData first = await _raster(
-          BlobatarRenderer(name: 'user-42'), const ui.Size(96, 96));
+          BlobavatarRenderer(name: 'user-42'), const ui.Size(96, 96));
       final ByteData second = await _raster(
-          BlobatarRenderer(name: 'user-42'), const ui.Size(96, 96));
+          BlobavatarRenderer(name: 'user-42'), const ui.Size(96, 96));
       expect(_equal(first, second), isTrue);
     });
 
     test('every fixture case keeps its drawn paths inside the frame', () {
       for (final Map<String, dynamic> m in cases) {
         final String seed = m['seed'] as String;
-        final core.BlobatarLayout l = core.layoutFor(
+        final core.BlobavatarLayout l = core.layoutFor(
             seed, optionsFromJson(m['options'] as Map<String, dynamic>));
         // The path that reaches the canvas is exactly the fixture's path.
         expect(l.bodyPath().toPathData(), m['bodyPath'], reason: 'seed=$seed');
@@ -107,9 +107,9 @@ void main() {
       for (final core.Expression expression in core.expressions) {
         for (var i = 0; i < 200; i++) {
           final String seed = 'expression-frame-$i';
-          final core.BlobatarLayout layout = core.layoutFor(
+          final core.BlobavatarLayout layout = core.layoutFor(
             seed,
-            core.BlobatarOptions(expression: expression),
+            core.BlobavatarOptions(expression: expression),
           );
           final double dy = layout.bodyOffsetY;
           check(toUiPath(layout.bodyPath()), dy, '${expression.name} $seed');
@@ -134,9 +134,9 @@ void main() {
 
     test('backdrop: none keeps the corners transparent', () async {
       final ByteData bytes = await _raster(
-        BlobatarRenderer(
+        BlobavatarRenderer(
           name: 'alain',
-          options: const core.BlobatarOptions(background: core.Backdrop.none),
+          options: const core.BlobavatarOptions(background: core.Backdrop.none),
         ),
         const ui.Size(100, 100),
       );
@@ -151,8 +151,8 @@ void main() {
         core.Backdrop.squircle,
       ]) {
         final ByteData bytes = await _raster(
-          BlobatarRenderer(
-              name: 'alain', options: core.BlobatarOptions(background: bg)),
+          BlobavatarRenderer(
+              name: 'alain', options: core.BlobavatarOptions(background: bg)),
           const ui.Size(100, 100),
         );
         final ui.Color centre = _pixelAt(bytes, 100, 50, 50);
@@ -166,8 +166,8 @@ void main() {
 
     test('the body pixel is exactly the fixture palette head color', () async {
       final ByteData bytes = await _raster(
-          BlobatarRenderer(name: 'alain'), const ui.Size(100, 100));
-      final core.BlobatarLayout layout = core.layoutFor('alain');
+          BlobavatarRenderer(name: 'alain'), const ui.Size(100, 100));
+      final core.BlobavatarLayout layout = core.layoutFor('alain');
       // Find a sample point inside the drawn body but inside no eye, scanning
       // down from the body's centre - interior pixels are never antialiased,
       // so the sampled pixel must equal the head hex exactly.

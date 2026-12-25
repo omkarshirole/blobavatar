@@ -28,23 +28,22 @@ export function NotFound() {
       <Section id="pages" title="Where to look">
         <P>
           The <A href="/">landing page</A> is the introduction and the wall.{" "}
-          <A href="/docs">Docs</A> covers the avatar endpoint and the packages,{" "}
+          <A href="/docs">Docs</A> covers the packages and the avatar endpoint,{" "}
           <A href="/editor">the editor</A> tunes one by hand, and{" "}
           <A href="/about">about</A>, <A href="/contact">contact</A> and{" "}
           <A href="/privacy">privacy</A> are what they sound like. Every page on
           the site is linked at the bottom of this one.
         </P>
         <P>
-          If you were after an avatar, the route is{" "}
-          <A href={`${ORIGIN}/avatar/alain`}>/avatar/&lt;name&gt;</A> — a name
-          with a slash in it has to be percent-encoded as %2F, which is the
-          usual reason a URL that looks right lands here.
+          If you were after an avatar URL, this site does not serve one.{" "}
+          <A href="/docs#self-hosting">Run your own endpoint</A> and it answers
+          at /avatar/&lt;name&gt;.
         </P>
       </Section>
 
       <Section id="machine-readable" title="If you are a program">
         <P>
-          Three files describe this site and the endpoint it serves, at fixed
+          Three files describe this site and the endpoint you can run, at fixed
           paths, none of which need JavaScript to read:
         </P>
         <Code>{`${ORIGIN}/sitemap.xml     every indexable page here

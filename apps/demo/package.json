@@ -8,8 +8,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@blobatar/react": "workspace:*",
-    "blobatar": "workspace:*",
+    "@blobavatar/react": "workspace:*",
+    "blobavatar": "workspace:*",
     "react": "^19",
     "react-dom": "^19"
   },

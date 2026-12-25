@@ -1,20 +1,20 @@
-# @blobatar/solid
+# @blobavatar/solid
 
-Solid adapter for [blobatar](https://github.com/Alain00/blobatar) — deterministic geometric avatars.
+Solid adapter for [blobavatar](https://github.com/omkarshirole/blobavatar) — deterministic geometric avatars.
 
 ## Installation
 
 ```sh
-bun add @blobatar/solid blobatar
+bun add @blobavatar/solid blobavatar
 ```
 
 ## Usage
 
 ```tsx
-import { Blobatar } from "@blobatar/solid";
+import { Blobavatar } from "@blobavatar/solid";
 
 function App() {
-  return <Blobatar name="username" />;
+  return <Blobavatar name="username" />;
 }
 ```
 
@@ -25,13 +25,13 @@ that needs JavaScript, so it is a separate subpath and costs nothing unless you
 import it:
 
 ```tsx
-import { Blobatar } from "@blobatar/solid";
-import { createGaze } from "@blobatar/solid/gaze";
-import "blobatar/motion.css";
-import "blobatar/gaze.css"; // required — the eyes hold still without it
+import { Blobavatar } from "@blobavatar/solid";
+import { createGaze } from "@blobavatar/solid/gaze";
+import "blobavatar/motion.css";
+import "blobavatar/gaze.css"; // required — the eyes hold still without it
 
 const eyes = createGaze({ travel: 3, target: "pointer" });
-<Blobatar ref={eyes} name={user.email} animate="always" size={200} />;
+<Blobavatar ref={eyes} name={user.email} animate="always" size={200} />;
 ```
 
 The whole binding is the ref: a function with the driver's seams hung off it,
@@ -39,12 +39,12 @@ which a function can carry because it is an object. Solid does not re-render, so
 there is no callback ref to keep and no dependency array to key on — the
 component body runs once and so does this.
 
-`travel` is the excursion, and it is what opts a blobatar into the layer:
+`travel` is the excursion, and it is what opts a blobavatar into the layer:
 `--mo-track-travel` starts at `0px`, so a page with the stylesheet loaded and
 the excursion set nowhere has a driver running and no eyes moving. It is in
-viewBox units — the blobatar is 100 across, so `3` is 3% of the face — and about
+viewBox units — the blobavatar is 100 across, so `3` is 3% of the face — and about
 1.5 to 4 reads well. Leave it out and the stylesheet owns it instead, which is
-the better route for a whole field of blobatars, since the property inherits, or
+the better route for a whole field of blobavatars, since the property inherits, or
 for anything responsive:
 
 ```css
@@ -66,7 +66,7 @@ Both take the same things: a point in client coordinates, an element
 (`eyes.lookAt(button)`), `"pointer"` for the cursor, `"rest"` to park the eyes in
 the middle without resuming the idle glance, or `null` for nothing, which hands
 it back. The last thing asked for wins, whichever asked, and aiming before the
-blobatar has mounted is remembered rather than dropped — so a caret can be driven
+blobavatar has mounted is remembered rather than dropped — so a caret can be driven
 straight through `lookAt` with no re-render per keystroke.
 
 ## What this package ships
@@ -81,7 +81,7 @@ what keep that from happening.
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `name` | `string` | **Required.** Who the blobatar is for. |
+| `name` | `string` | **Required.** Who the blobavatar is for. |
 | `size` | `number` | Width and height in pixels. |
 | `animate` | `"always" \| "hover"` | Enable animation. |
 | `background` | `string \| false` | Background style. |

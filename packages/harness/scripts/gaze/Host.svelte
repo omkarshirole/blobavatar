@@ -1,5 +1,5 @@
 <!--
-  The Svelte fixture's component, written the way `@blobatar/svelte`'s README
+  The Svelte fixture's component, written the way `@blobavatar/svelte`'s README
   says to write it: `{@attach eyes}` on the component, in a template, compiled
   by the Svelte compiler.
 
@@ -10,9 +10,9 @@
   change under us.
 -->
 <script>
-  import { Blobatar } from "@blobatar/svelte";
+  import { Blobavatar } from "@blobavatar/svelte";
 
   let { name, eyes } = $props();
 </script>
 
-<Blobatar {@attach eyes} {name} animate="always" size={200} />
+<Blobavatar {@attach eyes} {name} animate="always" size={200} />

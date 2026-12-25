@@ -148,7 +148,7 @@ export async function chunkState(db: D1Database, chunk: Chunk): Promise<ChunkSta
  * thing it changes from anything else it holds: an occupancy predicate that
  * answers false everywhere means "nothing here" on an empty wall and "nothing
  * fetched yet" on a full one, and only the first of those puts the first
- * blobatar at the origin. One integer settles it.
+ * blobavatar at the origin. One integer settles it.
  */
 export async function regionIndex(db: D1Database, region: Region) {
   const box = regionBounds(region);
@@ -172,7 +172,7 @@ export async function regionIndex(db: D1Database, region: Region) {
   };
 }
 
-/** How many blobatars are on the wall at all. `0` is the state the rules call
+/** How many blobavatars are on the wall at all. `0` is the state the rules call
  * "not populated", and it lasts exactly one placement. */
 export async function wallSize(db: D1Database): Promise<number> {
   const row = await db.prepare("SELECT v FROM meta WHERE k = 'placements'").first<{ v: number }>();
@@ -202,7 +202,7 @@ export async function placementAtCell(db: D1Database, at: Cell): Promise<Row | n
 }
 
 /**
- * The blobatars a token has placed, newest first.
+ * The blobavatars a token has placed, newest first.
  *
  * This is "Find mine" after a cleared browser or on a second device. The token
  * grants *finding*, not editing — there is no query in this file that takes one

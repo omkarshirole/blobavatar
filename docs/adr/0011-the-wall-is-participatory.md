@@ -1,17 +1,17 @@
 # The wall is participatory
 
-The second section of the landing page is a field of blobatars. Today that field
+The second section of the landing page is a field of blobavatars. Today that field
 is generated: `apps/site/src/components/Wall.tsx` scatters ~63 blobs on a
 jittered grid from `Math.random()` and a local name list. It is decoration
 standing in for an argument — the section claims the library produces endless
 distinct avatars, and backs the claim with data it made up.
 
 It becomes a real wall. A visitor clicks an empty cell, types a name, picks an
-expression, and their blobatar is there — for everyone, permanently.
+expression, and their blobavatar is there — for everyone, permanently.
 
 The reason is not community features. It is that a seed-derived avatar library
 has exactly one thing to demonstrate, and this demonstrates it: you type a
-string, and the blobatar that appears is deterministically *yours*, the same one
+string, and the blobavatar that appears is deterministically *yours*, the same one
 the library would give your app for that string. No copy makes that point as
 well as watching it happen. The generated field asserts; the wall shows.
 
@@ -44,7 +44,7 @@ rather than a defence against abuse.
 There is no button introducing it. The affordance is the wall itself: hovering
 an empty cell renders a translucent ghost blob in it, which reads as "this could
 be yours" without a word of copy. Once a name is typed the ghost becomes the
-actual blobatar, live and in place, before anything is committed — the product
+actual blobavatar, live and in place, before anything is committed — the product
 demo happens inside the interaction rather than next to it.
 
 Empty and occupied cells are different targets. Occupied shows whose it is;
@@ -52,9 +52,9 @@ empty places.
 
 > **Picking a cell dims the wall.** The panel that asks for a name was a popover
 > anchored to the cell, and a popover has to compete with several hundred
-> blobatars for the eye — it can only win by shouting. Dimming ends the
+> blobavatars for the eye — it can only win by shouting. Dimming ends the
 > competition instead: a scrim between the canvas and the one cell that is DOM
-> rather than pixels, so the picked blobatar is the only lit thing on screen and
+> rather than pixels, so the picked blobavatar is the only lit thing on screen and
 > everything else recedes to context. The wall stays visible through it at three
 > quarters, because "you found a nice spot" means nothing if you cannot see what
 > the spot is next to.
@@ -67,7 +67,7 @@ empty places.
 > The copy goes with it. One hand-lettered heading ("You found a nice spot!"),
 > the name as a signature under it rather than a labelled field, and the
 > expression asked as a question with all fourteen faces in a strip below —
-> fourteen blobatars of the name being typed, changing together as you type,
+> fourteen blobavatars of the name being typed, changing together as you type,
 > which is the library's whole argument happening inside the control. The
 > hand-lettered face is 8 KB, subset to the characters of that one sentence.
 >
@@ -114,7 +114,7 @@ ground — an affordance about to be refused should never have been offered.
 > re-walked under another, which is why the number was settled while the wall
 > was still empty.
 
-Nothing is seeded. The first blobatar is placed by a person, and it goes at the
+Nothing is seeded. The first blobavatar is placed by a person, and it goes at the
 origin by rule, which is what anchors the wall's coordinate system to it rather
 than to an arbitrary zero. Seeding a founding drawing was considered and
 rejected: on a dense lattice a generated blob is indistinguishable from a real
@@ -165,7 +165,7 @@ placement anywhere invalidates every URL at once.
 > "frozen" from an absent entry meaning "empty". The index also carries the
 > wall's total placement count, which is the one thing occupancy cannot answer
 > for a browser: no cells here means an empty wall to the Worker and an
-> unfetched one to a client, and only the first of those puts the next blobatar
+> unfetched one to a client, and only the first of those puts the next blobavatar
 > at the origin.
 
 This matters because `apps/site/wrangler.jsonc` is built around assets being
@@ -223,7 +223,7 @@ renders an OG image of its neighbourhood.
 `Wall.tsx` already carries a comment explaining that 60 inline SVGs at hydration
 was enough to show up in Total Blocking Time, which is why the current field
 waits for the viewport. Hundreds of DOM nodes panning at 60fps is not a smaller
-version of that problem. The wall rasterises `blobatar()` output to a single
+version of that problem. The wall rasterises `blobavatar()` output to a single
 canvas; DOM is reserved for the hovered cell and its tooltip.
 
 > **The section never captures the wheel.** It is one viewport tall and sits in
@@ -244,7 +244,7 @@ visibly the foreground.
 
 > **Reversed once the wall was on the page.** The "larger and labelled" half
 > never shipped — the canvas draws no plate under a placement — so on a
-> cold-start wall the *invented* blobatars were the labelled ones, floating over
+> cold-start wall the *invented* blobavatars were the labelled ones, floating over
 > a lattice of real ones. The backdrop was arguing against the section. The
 > field is gone: component, parallax, and float animation. An empty lattice
 > reads as "be the first", which is true, where sixty made-up names read as a

@@ -1,11 +1,11 @@
 # Configuration is trait overrides, not props
 
-Making the blobatar configurable — so a consumer can fix the eye separation, the
+Making the blobavatar configurable — so a consumer can fix the eye separation, the
 eye size, the silhouette, any of it — we added **one option that pins traits by
 their existing keys**, rather than a named prop per knob:
 
 ```ts
-blobatar(user.email, { traits: { shape: 0.95, "eye.ratio": 0 } });
+blobavatar(user.email, { traits: { shape: 0.95, "eye.ratio": 0 } });
 ```
 
 Each value is the position in `[0, 1)` the hash would otherwise have produced
@@ -20,7 +20,7 @@ The seam is four lines in `traits.ts` — a lookup before `stream()`, and a clam
 
 The layout already addressed every value by string key, for an unrelated reason:
 keying by string is what makes the trait namespace append-only, so a new trait in
-a minor cannot disturb existing blobatars (see `hash.ts`). That decision turns out
+a minor cannot disturb existing blobavatars (see `hash.ts`). That decision turns out
 to have already built the configuration surface. Every knob anyone could want was
 already named, already declared over a range, already read in one place.
 
@@ -43,7 +43,7 @@ first framing considered, and is worse than it looks. It makes the return shape,
 the containment arithmetic (`fit`, the lean bound), and the per-shape decoration
 all public API, frozen at 1.0. And a caller who got the arithmetic slightly wrong
 would get eyes outside the body with nothing to stop them. Overriding the input
-keeps every invariant in `styles/blob.ts` running over configured blobatars.
+keeps every invariant in `styles/blob.ts` running over configured blobavatars.
 
 **Overriding the layout's output** — patching final coordinates — has the same
 problem in a more tempting package. It is what `expression.bake` does, but a pose
@@ -64,7 +64,7 @@ shipped.
 **Sparse is the default and the point.** Keys left out still come from the seed,
 so `{ shape: 0.95 }` means "always a sun, everything else per seed" — lock what
 carries the brand, and every user still gets their own creature. Pin every trait
-and the seed stops mattering, which is the "one fixed blobatar" case.
+and the seed stops mattering, which is the "one fixed blobavatar" case.
 
 **Containment survives configuration, and the tests had to be extended to say
 so.** 6000 seeds sample the interior of the space densely and its corners barely
@@ -83,13 +83,13 @@ broken.
 **Overrides are clamped, not trusted.** `t.pick` and `t.int` index and floor, so
 exactly `1` selects one past the end of an array and one past `max`. That value
 looks entirely reasonable to whoever typed it, and it is the top of every slider.
-NaN falls to `0` through the same comparison, so a bad parse renders a blobatar
+NaN falls to `0` through the same comparison, so a bad parse renders a blobavatar
 rather than a path full of `NaN`.
 
 **Trait keys become public surface, and so do the ranges.** The keys were already
 append-only-stable. The ranges were not previously load-bearing in public: a
 stated position is relative to them, so retuning `t.num("eye.gap", 0.1, 0.24)`
-now moves configured blobatars as well as seeded ones. Both were already frozen per
+now moves configured blobavatars as well as seeded ones. Both were already frozen per
 major; this makes the second one explicit and harder to forget.
 
 **`shape` is still derived.** There is no `shape` option and CONTEXT.md's rule

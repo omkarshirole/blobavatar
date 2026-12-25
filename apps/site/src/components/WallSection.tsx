@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Blobatar } from "@blobatar/react";
+import { Blobavatar } from "@blobavatar/react";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { WallCanvas, type At, type Inspected, type WallApi } from "@/components/WallCanvas";
 import { WallPanel, anchor } from "@/components/WallPanel";
@@ -10,26 +10,27 @@ import { EMPTY_SEED } from "@/wall/copy";
 import { FIRST, type Cell } from "@/wall/geometry";
 import { createSource, findMine, submit, type Placed } from "@/wall/source";
 import { fixtureSource } from "@/wall/fixture";
+import { LOCAL, localSource } from "@/wall/local";
 
 /**
  * The landing page's second section: the wall.
  *
- * It replaced a field of sixty blobatars scattered from `Math.random()` under
+ * It replaced a field of sixty blobavatars scattered from `Math.random()` under
  * the words "Millions of options" — decoration standing in for an argument. The
  * section claimed the library produces endless distinct avatars and backed the
  * claim with data it made up. Now a visitor types a name and watches the
- * blobatar for it appear, permanently, on a wall other people are on. The
+ * blobavatar for it appear, permanently, on a wall other people are on. The
  * generated field asserts; the wall shows. See ADR 0011.
  *
  * The field it replaced is gone entirely, backdrop and all. ADR 0011 kept it
  * for cold start, on the argument that an empty wall on launch day is worse
  * than sixty blobs; what it actually produced was a section whose decoration
- * was labelled and whose real placements were not, so the invented blobatars
+ * was labelled and whose real placements were not, so the invented blobavatars
  * read as the wall and the wall read as noise over them. An empty lattice says
  * "be the first" without saying anything untrue.
  */
 
-/** Where this browser remembers its own blobatar, so "Find mine" needs no
+/** Where this browser remembers its own blobavatar, so "Find mine" needs no
  * request on the device that placed it. The cookie behind `/wall/mine` is the
  * slow path, for a second device or a cleared browser. */
 const REMEMBERED = "wall:mine";
@@ -50,15 +51,17 @@ export function WallSection() {
    * Live by default, the fixture on request.
    *
    * `?wall=fixture` renders the section against the wall that never existed —
-   * five thousand blobatars — which is the only way to see this section busy
+   * five thousand blobavatars — which is the only way to see this section busy
    * before anybody has filled it, and the surface the renderer is profiled
-   * against. The real page asks the Worker and gets, on day one, nothing.
+   * against. The real page asks its own storage, or the Worker where there is one.
    */
   const fixture =
     typeof location !== "undefined" && new URLSearchParams(location.search).get("wall") === "fixture";
   // Once. A source holds every chunk this browser has fetched, and rebuilding
   // it on a render would throw the wall away and fetch it again.
-  const source = useMemo(() => (fixture ? fixtureSource() : createSource()), [fixture]);
+  const source = useMemo(() => (fixture ? fixtureSource() : LOCAL ? localSource() : createSource()), [fixture]);
+  /** No server behind it, so a placement has nobody to ask. */
+  const serverless = fixture || LOCAL;
 
   const [face, setFace] = useState(FACE_NAMES[0]!);
   const [name, setName] = useState("");
@@ -117,7 +120,7 @@ export function WallSection() {
   }, []);
 
   /*
-   * Where this browser's own blobatar is: local first, cookie second. The
+   * Where this browser's own blobavatar is: local first, cookie second. The
    * round trip happens only on a device that has nothing remembered, which is
    * the case the token exists for.
    */
@@ -127,8 +130,8 @@ export function WallSection() {
       setMine(JSON.parse(remembered) as Cell);
       return;
     }
-    if (!fixture) void findMine().then(cells => cells[0] && setMine(cells[0]));
-  }, [fixture]);
+    if (!serverless) void findMine().then(cells => cells[0] && setMine(cells[0]));
+  }, [serverless]);
 
   /**
    * Scrolling away closes the panel.
@@ -159,7 +162,7 @@ export function WallSection() {
    *
    * The panel is docked to one side, so a cell left where it was clicked is
    * underneath the panel as often as not. Flying it to a known point makes the
-   * composition the same every time: panel here, blobatar there, arrow between.
+   * composition the same every time: panel here, blobavatar there, arrow between.
    * Measured off the canvas rather than the window, because in a section the
    * two are not the same rectangle.
    */
@@ -185,7 +188,7 @@ export function WallSection() {
    * Draw it, remember it, close the panel, and centre on it. The centring is
    * the part that is easy to leave out and the part that makes the placement
    * legible: picking a cell framed it off to one side, against the panel (see
-   * `anchor`), so a panel that simply closes leaves the new blobatar sitting in
+   * `anchor`), so a panel that simply closes leaves the new blobavatar sitting in
    * the margin where the arrow used to point. Flying it to the middle of the
    * now-empty section is what turns "the form submitted" into "there it is",
    * and the ring around `mine` is what says which one it is.
@@ -203,7 +206,7 @@ export function WallSection() {
    * The optimistic draw happens after the server answers rather than before,
    * which is the one place this deviates from the optimistic-placement story:
    * the answer can move the cell — refused for being taken, or walked back to
-   * placeable ground — and a blobatar that appears and then vanishes is worse
+   * placeable ground — and a blobavatar that appears and then vanishes is worse
    * than one that takes a moment. Against the fixture there is no server and it
    * is immediate.
    */
@@ -211,7 +214,7 @@ export function WallSection() {
     if (focus?.kind !== "place" || sending) return;
     setRefused(null);
 
-    if (fixture) {
+    if (serverless) {
       landed(focus.cell, draft.seed);
       return;
     }
@@ -277,7 +280,7 @@ export function WallSection() {
       {/*
         A clearing behind the heading, as its own layer.
 
-        Over a lattice of blobatars a padded box reads as a rectangle laid on
+        Over a lattice of blobavatars a padded box reads as a rectangle laid on
         top of them, where a fade to nothing makes the wall look like it thins
         around the words. Anchored to the corner the heading is in rather than to the
         middle, because that is where the heading went.
@@ -301,17 +304,13 @@ export function WallSection() {
           id="wall-heading"
           className="max-w-[18ch] text-[clamp(2rem,5vw,3.5rem)] leading-[0.95] font-medium tracking-[-0.05em]"
         >
-          Leave your blobatar
+          Leave your blobavatar
           <br />
           on the wall
         </h2>
         <p className="text-muted mt-3 max-w-[34ch] text-sm">
-          {/*
-            Every blobatar on this wall is somebody's name — true now that the
-            generated field is gone, and the sentence the section is for.
-          */}
-          Every blobatar here is somebody&apos;s name, and nobody chose their colour. Click an
-          empty cell to leave yours.
+          Every blobavatar here is a name somebody typed, and nobody chose their colour. Click an
+          empty cell to leave one.{LOCAL && " It stays in this browser."}
         </p>
       </div>
 
@@ -378,7 +377,7 @@ export function WallSection() {
         <PopoverContent side="top" sideOffset={40} className="w-auto">
           {card && (
             <div className="flex items-center gap-3">
-              <Blobatar
+              <Blobavatar
                 name={card.placement.seed}
                 expression={faceOf(card.placement.expression)}
                 style={{ width: 44, height: 44 }}
@@ -410,7 +409,7 @@ export function WallSection() {
           onFace={setFace}
           seed={draft.seed}
           first={size === 0}
-          live={!fixture}
+          live={!serverless}
           sending={sending}
           refused={refused}
           onTurnstile={value => (token.current = value)}

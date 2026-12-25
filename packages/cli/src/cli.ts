@@ -7,7 +7,7 @@
  * because the published artifact's audience is npx. A deliberate, documented
  * exception to the repo's Bun-first preference.
  */
-import { normalizeSeed } from "blobatar";
+import { normalizeSeed } from "blobavatar";
 import {
   BadRequest,
   parseOptions,
@@ -43,7 +43,7 @@ export interface CliIO {
 }
 
 export interface CliDeps {
-  /** `blobatar()` from the pinned generation's package — opaque bytes here. */
+  /** `blobavatar()` from the pinned generation's package — opaque bytes here. */
   render(name: string, options: RenderOptions, generation: Generation): string;
   /** SVG markup to PNG bytes at a pixel width. */
   rasterize(svg: string, size: number): Promise<Uint8Array>;
@@ -52,10 +52,10 @@ export interface CliDeps {
 }
 
 export const USAGE = `Usage:
-  blobatar <name>                          SVG to stdout
-  blobatar <name> -o alain.svg             to a file; format from the extension
-  blobatar <name> -o alain.png --size 512
-  blobatar --stdin -d ./blobatars/         batch: one name per line on stdin
+  blobavatar <name>                          SVG to stdout
+  blobavatar <name> -o alain.svg             to a file; format from the extension
+  blobavatar <name> -o alain.png --size 512
+  blobavatar --stdin -d ./blobavatars/         batch: one name per line on stdin
 
 Options:
   --size <n>          8-1024, clamped. PNG: raster width (default 256). SVG: width/height attributes
@@ -67,7 +67,7 @@ Options:
   --gen <n>           pin a generation, 1 or 2 (default 2)
   --title <text>      accessible name carried in the markup
   --no-normalize      keep the name's case/spacing (for case-sensitive ids)
-  -o, --out <file>    write one blobatar to <file> (.svg or .png)
+  -o, --out <file>    write one blobavatar to <file> (.svg or .png)
   -d, --dir <dir>     batch only: directory for one file per name
   --stdin             read names from stdin, one per line (requires -d)
   --format <v>        svg | png - for stdout pipes and batch (default svg)
@@ -159,7 +159,7 @@ function parseArgv(argv: string[]): Parsed | { error: string } {
       } else if (flag === "-o" || flag === "--out") parsed.out = value;
       else parsed.dir = value;
     } else if (flag.startsWith("-") && flag !== "-") {
-      return { error: `unknown option ${flag} (see blobatar --help)` };
+      return { error: `unknown option ${flag} (see blobavatar --help)` };
     } else {
       const err = positional(token);
       if (err) return err;
@@ -170,7 +170,7 @@ function parseArgv(argv: string[]): Parsed | { error: string } {
 
 export async function run(io: CliIO, deps: CliDeps): Promise<0 | 1> {
   const fail = (message: string): 1 => {
-    io.writeStderr(`blobatar: ${message}\n`);
+    io.writeStderr(`blobavatar: ${message}\n`);
     return 1;
   };
 
@@ -203,7 +203,7 @@ export async function run(io: CliIO, deps: CliDeps): Promise<0 | 1> {
     return fail("--stdin reads names from stdin; drop the positional name");
   if (parsed.stdin && parsed.dir === undefined) return fail("--stdin requires -d <dir>");
   if (!parsed.stdin && parsed.dir !== undefined)
-    return fail("-d is for batches and requires --stdin (write one blobatar with -o)");
+    return fail("-d is for batches and requires --stdin (write one blobavatar with -o)");
 
   if (parsed.stdin) {
     // Verbatim: trimming trailing slashes turns "-d /" into mkdir("") and a
@@ -211,7 +211,7 @@ export async function run(io: CliIO, deps: CliDeps): Promise<0 | 1> {
     // separator instead.
     const dir = parsed.dir!;
     const format = parsed.format ?? "svg";
-    // An exact duplicate is the same blobatar twice — deduped, not an error.
+    // An exact duplicate is the same blobavatar twice — deduped, not an error.
     // A Set keeps insertion order, so output order still follows the input.
     const seen = new Set<string>();
     for (const line of (await io.readStdin()).split("\n")) {
@@ -222,7 +222,7 @@ export async function run(io: CliIO, deps: CliDeps): Promise<0 | 1> {
     if (names.length === 0) return fail("stdin carried no names");
 
     // Every filename is precomputed before anything touches disk: a collision
-    // aborts the whole batch instead of silently overwriting a blobatar. The
+    // aborts the whole batch instead of silently overwriting a blobavatar. The
     // grouping key is lowercased because on default macOS/Windows volumes two
     // casings are one file — the preflight must catch what the filesystem
     // would merge, which matters exactly when --no-normalize preserves case.
@@ -256,7 +256,7 @@ export async function run(io: CliIO, deps: CliDeps): Promise<0 | 1> {
   }
 
   const name = parsed.name;
-  if (name === undefined) return fail("missing name (see blobatar --help)");
+  if (name === undefined) return fail("missing name (see blobavatar --help)");
 
   let format: "svg" | "png";
   const out = parsed.out;

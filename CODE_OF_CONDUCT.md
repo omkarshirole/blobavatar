@@ -60,7 +60,7 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-alain00.alvarez@gmail.com.
+[a private report](https://github.com/omkarshirole/blobavatar/security/advisories/new).
 
 All complaints will be reviewed and investigated promptly and fairly.
 

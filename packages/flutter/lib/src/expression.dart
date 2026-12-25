@@ -1,4 +1,4 @@
-/// Expression poses for the generation-2 blobatar engine.
+/// Expression poses for the generation-2 blobavatar engine.
 library;
 
 import 'color.dart';
@@ -309,8 +309,8 @@ const List<Expression> expressions = [
 ];
 
 /// Bakes a static pose into the eye geometry and body offset.
-BlobatarLayout bakePose(BlobatarLayout layout, Pose pose) {
-  return BlobatarLayout(
+BlobavatarLayout bakePose(BlobavatarLayout layout, Pose pose) {
+  return BlobavatarLayout(
     shape: layout.shape,
     body: layout.body,
     face: layout.face,

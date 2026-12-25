@@ -20,7 +20,7 @@ sets the root directory to that path, and runs install and deploy there.
 
 1. It carries the landing page. Somebody who wants an avatar endpoint would get
    a copy of our marketing site along with it.
-2. It depends on `blobatar` as `workspace:*`. That protocol resolves against a
+2. It depends on `blobavatar` as `workspace:*`. That protocol resolves against a
    root `package.json` the install never sees, so the install fails.
 3. Its `wrangler.jsonc` claims `blobatar.dev` and `www.blobatar.dev` as custom
    domains. Nobody else owns those, so the deploy fails on a hostname the
@@ -42,17 +42,17 @@ direction it goes — `apps/site` is deployed by us, from the repository root,
 where every path resolves.
 
 The isolation requirement only binds `apps/api`, and it points outward: nothing
-in `apps/api` may reach into the workspace. That is why it depends on `blobatar`
+in `apps/api` may reach into the workspace. That is why it depends on `blobavatar`
 by version range rather than `workspace:*`, and why it is the one app with no
 tsconfig alias to the library source. Inside the repo bun links the local
 package anyway, since its version satisfies the range; outside it, npm installs
-the published one. The cost is that its tests need `bun --filter blobatar build`
+the published one. The cost is that its tests need `bun --filter blobavatar build`
 first — which is worth paying, because it means they run against the same built
 JS a deployer will get instead of against source we alias in.
 
 ## What a deployer gets
 
-`blobatar-api.<subdomain>.workers.dev`, no bound resources, and the free plan's
+`blobavatar-api.<subdomain>.workers.dev`, no bound resources, and the free plan's
 100,000 requests a day against a render that measures 12µs and 357 gzipped
 bytes. A custom domain is theirs to add afterwards. The `Cache-Control` on the
 response does the rest, and it is the same reasoning as ADR-0004: a Worker is

@@ -1,13 +1,13 @@
-# blobatar-codemod
+# blobavatar-codemod
 
-Migrates `blobatar/react` and `blobatar/vue` imports to the `@blobatar/react`
-and `@blobatar/vue` packages, which is the whole of the v2 → v3 change for
+Migrates `blobavatar/react` and `blobavatar/vue` imports to the `@blobavatar/react`
+and `@blobavatar/vue` packages, which is the whole of the v2 → v3 change for
 adapter consumers.
 
 ```sh
-bunx blobatar-codemod .            # rewrite in place
-bunx blobatar-codemod . --dry-run  # print what would change
-bunx blobatar-codemod src app      # or name the paths yourself
+bunx blobavatar-codemod .            # rewrite in place
+bunx blobavatar-codemod . --dry-run  # print what would change
+bunx blobavatar-codemod src app      # or name the paths yourself
 ```
 
 Then add the adapters you use. The codemod deliberately does not install
@@ -16,12 +16,12 @@ package manager, and a codemod that installs things is one you would be right
 to be wary of.
 
 ```sh
-bun add @blobatar/react   # and/or @blobatar/vue
+bun add @blobavatar/react   # and/or @blobavatar/vue
 ```
 
 ## What it touches
 
-Every `blobatar/react` and `blobatar/vue` specifier, in any form — `import`,
+Every `blobavatar/react` and `blobavatar/vue` specifier, in any form — `import`,
 `export … from`, `require`, dynamic `import()`, a `package.json` dependency
 key, or prose in a comment. A specifier rewrite has no reason to care which of
 those it is in, and trying to care is how a codemod misses the one form your
@@ -33,14 +33,14 @@ and dotfiles.
 
 ## What it will not do
 
-- **Fire twice.** `@blobatar/react` contains the literal `blobatar/react`, and
+- **Fire twice.** `@blobavatar/react` contains the literal `blobavatar/react`, and
   the transform excludes it. Running on a migrated or half-migrated tree is a
   no-op, which is the property that lets you re-run it without thinking.
-- **Touch a package that merely looks similar.** `not-blobatar/react`,
-  `myblobatar/react`, `vendor/blobatar/react` and `blobatar/reactive` are all
+- **Touch a package that merely looks similar.** `not-blobavatar/react`,
+  `myblobavatar/react`, `vendor/blobavatar/react` and `blobavatar/reactive` are all
   left alone.
-- **Touch core entry points.** `blobatar`, `blobatar/blob`, `blobatar/uri`,
-  `blobatar/expression`, `blobatar/internal` and `blobatar/motion.css` did not
+- **Touch core entry points.** `blobavatar`, `blobavatar/blob`, `blobavatar/uri`,
+  `blobavatar/expression`, `blobavatar/internal` and `blobavatar/motion.css` did not
   move.
 
 ## One caveat worth knowing
@@ -49,4 +49,4 @@ It rewrites prose as well as code, which is right for your own docs and wrong
 for anything that is a historical record — a changelog, an ADR, a decision log.
 Those describe what was true when they were written. Give the tool the paths
 you want changed rather than the repository root if that distinction matters to
-you; it was written after doing exactly this to the blobatar repo's own ADRs.
+you; it was written after doing exactly this to the blobavatar repo's own ADRs.

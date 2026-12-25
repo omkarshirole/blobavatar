@@ -29,7 +29,7 @@ export function Prose({
         href="/"
         className="text-muted hover:text-ink text-sm underline underline-offset-4 transition-colors"
       >
-        ← blobatar
+        ← blobavatar
       </a>
 
       <h1 className="mt-10 text-[clamp(2rem,6vw,3.25rem)] leading-[1.05] font-medium tracking-[-0.04em]">

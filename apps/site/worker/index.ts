@@ -1,8 +1,8 @@
 import { PREFIX, avatar } from "../../api/src/avatar";
-import { PREFIX as WALL, wall, type BlobatarEnv } from "./wall/index";
+import { PREFIX as WALL, wall, type BlobavatarEnv } from "./wall/index";
 
 /**
- * blobatar.dev, whole.
+ * omkarshirole.github.io/blobavatar, whole.
  *
  * The static site and the avatar endpoint are one Worker on one domain because
  * they are one thing to deploy and one thing to reason about. Splitting them
@@ -11,7 +11,7 @@ import { PREFIX as WALL, wall, type BlobatarEnv } from "./wall/index";
  * The endpoint itself lives in `apps/api`, which is the same Worker without the
  * site attached and the thing the Deploy to Cloudflare button publishes. It is
  * imported rather than copied so that the endpoint anyone can host and the
- * endpoint blobatar.dev serves cannot drift into two different answers.
+ * endpoint omkarshirole.github.io/blobavatar serves cannot drift into two different answers.
  *
  * The wall is the other half, and it deliberately does *not* live in
  * `apps/api`: ADR 0005 keeps that Worker free of anything account-specific so
@@ -29,7 +29,7 @@ import { PREFIX as WALL, wall, type BlobatarEnv } from "./wall/index";
 export default {
   async fetch(
     request: Request,
-    env: BlobatarEnv & { ASSETS: { fetch(request: Request): Promise<Response> } },
+    env: BlobavatarEnv & { ASSETS: { fetch(request: Request): Promise<Response> } },
     // Handed down so the wall's cache writes need not be awaited on the way
     // out. Optional there, because the dev server has no such thing.
     ctx?: { waitUntil(promise: Promise<unknown>): void },

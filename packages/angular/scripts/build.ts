@@ -11,7 +11,7 @@
  * `tsconfig.lib.json` is the library format: the consumer's build links it
  * against whichever Angular it runs.
  *
- * Nothing of `blobatar` is inlined, the same as every adapter: core is a peer
+ * Nothing of `blobavatar` is inlined, the same as every adapter: core is a peer
  * dependency, and ng-packagr externalizes every bare import by default.
  *
  * ng-packagr writes its own `package.json` into `dist`, expecting `npm publish

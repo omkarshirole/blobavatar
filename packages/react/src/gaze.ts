@@ -1,23 +1,23 @@
 /**
  * `useGaze` — the pointer-driven gaze layer (§4.5), as a hook.
  *
- * ## Why this is a subpath and not a prop on `<Blobatar>`
+ * ## Why this is a subpath and not a prop on `<Blobavatar>`
  *
- * A prop would put `blobatar/gaze` in this package's import graph for everyone.
+ * A prop would put `blobavatar/gaze` in this package's import graph for everyone.
  * The adapter is 76 B of its own code and the driver is 1.2 kB, so every
  * consumer rendering static avatars in a list would start paying for a pointer
  * driver they never run. That is the same trade the rest of the library makes
  * everywhere it can: expressions are values you import rather than strings you
  * pass, `motion.css` is a file you choose to load, and `gaze.css` is a second
- * one. `@blobatar/react-native/animated` is this exact shape already.
+ * one. `@blobavatar/react-native/animated` is this exact shape already.
  *
- * The gate that keeps it honest is `@blobatar/react alone` in
+ * The gate that keeps it honest is `@blobavatar/react alone` in
  * `packages/harness/scripts/size.ts`, budgeted at 110 B. Importing this module
  * from `index.tsx` would blow it immediately, which is the point.
  *
  * A prop would also not have saved you anything. Two of the three steps stay
- * whatever the API looks like: `import "blobatar/gaze.css"`, and setting
- * `--mo-track-travel` on the blobatars that should follow the pointer, which is
+ * whatever the API looks like: `import "blobavatar/gaze.css"`, and setting
+ * `--mo-track-travel` on the blobavatars that should follow the pointer, which is
  * what opts them in. A prop would have been the third of three while looking
  * like the only one, and the failure mode of getting it wrong is a face that
  * renders perfectly and never moves.
@@ -31,18 +31,18 @@
  * keystroke would have eyes that jump between every pair of letters.
  *
  * ```tsx
- * import { Blobatar } from "@blobatar/react";
- * import { useGaze } from "@blobatar/react/gaze";
- * import "blobatar/motion.css";
- * import "blobatar/gaze.css";
+ * import { Blobavatar } from "@blobavatar/react";
+ * import { useGaze } from "@blobavatar/react/gaze";
+ * import "blobavatar/motion.css";
+ * import "blobavatar/gaze.css";
  *
  * const { ref } = useGaze({ travel: 3 });
- * <Blobatar ref={ref} name={user.email} animate="always" size={200} />;
+ * <Blobavatar ref={ref} name={user.email} animate="always" size={200} />;
  * ```
  *
- * `travel` is the excursion, and it is what opts a blobatar in. Leave it out
+ * `travel` is the excursion, and it is what opts a blobavatar in. Leave it out
  * and the stylesheet owns it instead, which is the better route for a whole
- * field of blobatars or for anything responsive:
+ * field of blobavatars or for anything responsive:
  *
  * ```css
  * .hero .mo-eyes { --mo-track-travel: 3px; }
@@ -50,7 +50,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { gaze, type Gaze, type GazeOptions, type GazeTarget } from "blobatar/gaze";
+import { gaze, type Gaze, type GazeOptions, type GazeTarget } from "blobavatar/gaze";
 
 export type { GazeTarget };
 
@@ -78,7 +78,7 @@ export type UseGazeOptions = Pick<GazeOptions, "settle" | "snap"> & {
    *
    * It takes the same `GazeTarget` union as the function, and it is re-applied
    * whenever it changes rather than only on mount — including on the render
-   * where the blobatar first appears, so there is no window in which a
+   * where the blobavatar first appears, so there is no window in which a
    * declared target has not been asked for yet. A point is compared by its
    * coordinates rather than by identity, so an inline `{ x, y }` re-aims when
    * the numbers move and not merely because the object is new.
@@ -98,9 +98,9 @@ export type UseGazeOptions = Pick<GazeOptions, "settle" | "snap"> & {
   /**
    * The excursion, in viewBox units. Omit and the stylesheet owns it.
    *
-   * This is what opts a blobatar into the layer at all: `--mo-track-travel` is
+   * This is what opts a blobavatar into the layer at all: `--mo-track-travel` is
    * registered with an initial value of `0px`, so a page that loads
-   * `blobatar/gaze.css` and sets it nowhere has a driver running and no eyes
+   * `blobavatar/gaze.css` and sets it nowhere has a driver running and no eyes
    * moving. That is the layer's likeliest failure, and its cause is a CSS
    * property rather than anything visible from here, which is the argument for
    * the option existing.
@@ -121,13 +121,13 @@ export type UseGazeOptions = Pick<GazeOptions, "settle" | "snap"> & {
    * collide, because the hook writes nothing.
    *
    * CSS keeps three things this cannot do, so it is the better route whenever
-   * one of them applies: setting the excursion on *many* blobatars from one
+   * one of them applies: setting the excursion on *many* blobavatars from one
    * ancestor, since the property inherits; making it responsive through a media
    * or container query; and keeping the geometry beside the rest of a
-   * component's geometry. The option is a convenience for the single-blobatar
+   * component's geometry. The option is a convenience for the single-blobavatar
    * case, not a replacement for the property.
    *
-   * The scale: the blobatar is 100 units across, so `3` is 3% of the face, not
+   * The scale: the blobavatar is 100 units across, so `3` is 3% of the face, not
    * three screen pixels. The idle glance's widest stop is a median 1.4 units,
    * so the range worth trying is about 1.5 to 4, and the ceiling is the eyes
    * crossing the silhouette — which `motion.css` is explicit is allowed and
@@ -138,15 +138,15 @@ export type UseGazeOptions = Pick<GazeOptions, "settle" | "snap"> & {
 
 export interface UseGazeResult {
   /**
-   * Attach to the `<Blobatar>`. A callback ref, not an object one.
+   * Attach to the `<Blobavatar>`. A callback ref, not an object one.
    *
-   * It takes the `<img>` of a static blobatar as well as the `<svg>` of an
+   * It takes the `<img>` of a static blobavatar as well as the `<svg>` of an
    * animated one, because `animate` is the caller's to change and a ref that
    * stopped type-checking when it went off would make toggling animation a
    * compile error. The layer is simply inert there: an `<img>` has no eyes.
    *
    * The driver's life then follows the element's exactly, which an object ref
-   * cannot express: a blobatar that is conditionally rendered, or swapped for
+   * cannot express: a blobavatar that is conditionally rendered, or swapped for
    * something else, mounts and unmounts without anything in a dependency array
    * changing, so an effect keyed on options alone would hold a driver pointed
    * at a detached node. React calls this with the element and with `null`, so
@@ -157,9 +157,9 @@ export interface UseGazeResult {
    * Point the eyes at something: a point in client coordinates, an element,
    * `"pointer"`, `"rest"`, or `null` for nothing. See `GazeTarget`.
    *
-   * **A blobatar looks at nothing until this is called**, `"pointer"` included:
+   * **A blobavatar looks at nothing until this is called**, `"pointer"` included:
    * a driver is armed by mounting and aimed by asking. One line in an effect is
-   * the cursor-following blobatar most pages are after:
+   * the cursor-following blobavatar most pages are after:
    *
    * ```tsx
    * const { ref, lookAt } = useGaze({ travel: 3 });
@@ -176,7 +176,7 @@ export interface UseGazeResult {
    * and safe to hand to a child — and the effect above is exactly why it has to
    * be: a `lookAt` that changed identity would re-aim on every render.
    *
-   * Calling it before the blobatar has mounted is a queued request rather than
+   * Calling it before the blobavatar has mounted is a queued request rather than
    * a no-op. The target is remembered and handed to the driver the moment there
    * is one, which is what makes the effect above work at all: it runs a render
    * before the driver exists, and it never runs again.
@@ -242,11 +242,11 @@ export function useGaze({
   useEffect(() => {
     /*
      * The `instanceof` is not defensive typing. `animate` is the caller's to
-     * change, and with it off `<Blobatar>` renders an `<img>` — which has no
+     * change, and with it off `<Blobavatar>` renders an `<img>` — which has no
      * `.mo-eyes`, no stylesheet reaching inside it and no eyes. A driver built
      * on one measures a box, attaches its listeners and runs a frame loop
      * forever for a picture that cannot move, which is invisible in every way
-     * except the battery. Caught by `no driver on a static blobatar` in
+     * except the battery. Caught by `no driver on a static blobavatar` in
      * `packages/harness/scripts/probe-gaze.ts`.
      */
     if (!node || !(node instanceof SVGSVGElement)) return;
@@ -267,7 +267,7 @@ export function useGaze({
    * Separate from that effect rather than folded into it, which would be
    * shorter and wrong: `travel` in the driver's dependency list would rebuild
    * the driver whenever it changed, and a new driver starts with the eyes at
-   * centre. Changing how far a blobatar looks should not make it stop looking.
+   * centre. Changing how far a blobavatar looks should not make it stop looking.
    *
    * The cleanup removes the property rather than restoring a previous value.
    * There is nothing to restore: the hook only ever wrote it if `travel` was

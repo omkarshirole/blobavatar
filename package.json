@@ -1,5 +1,5 @@
 {
-  "name": "blobatar-workspace",
+  "name": "blobavatar-workspace",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -11,16 +11,16 @@
   ],
   "//packageManager": "Turborepo refuses to resolve the workspace without it. Pinned to the bun the repo already assumes everywhere (CLAUDE.md, every script, `bun.lock`) rather than introducing a second package manager by omission.",
   "packageManager": "bun@1.3.14",
-  "//turbo": "Turborepo owns the task graph, `bun --filter` no longer does. The difference matters once the library is several packages: `bun --filter` runs a script across matching workspaces in dependency order but knows nothing about *which* tasks depend on which, so every cross-package `build` ordering had to be spelled out by hand in the scripts below — `bun --filter blobatar build && bun --filter blobatar-api dev` is that, written out. `turbo.json` states each dependency once.",
+  "//turbo": "Turborepo owns the task graph, `bun --filter` no longer does. The difference matters once the library is several packages: `bun --filter` runs a script across matching workspaces in dependency order but knows nothing about *which* tasks depend on which, so every cross-package `build` ordering had to be spelled out by hand in the scripts below — `bun --filter blobavatar build && bun --filter blobavatar-api dev` is that, written out. `turbo.json` states each dependency once.",
   "scripts": {
     "dev": "turbo run dev --filter=demo",
     "site": "turbo run dev --filter=site",
-    "//api": "The `&& bun --filter blobatar build` that used to be here is now `dependsOn: [\"^build\"]` on the `dev` task. `apps/api` resolves `blobatar` through its `exports` map — built JS that is not in the repo — so unlike the site, which aliases the library to source, it cannot start against a fresh clone.",
-    "api": "turbo run dev --filter=blobatar-api",
+    "//api": "The `&& bun --filter blobavatar build` that used to be here is now `dependsOn: [\"^build\"]` on the `dev` task. `apps/api` resolves `blobavatar` through its `exports` map — built JS that is not in the repo — so unlike the site, which aliases the library to source, it cannot start against a fresh clone.",
+    "api": "turbo run dev --filter=blobavatar-api",
     "build:site": "turbo run build --filter=site",
     "preview": "turbo run preview --filter=site",
     "deploy": "turbo run deploy --filter=site",
-    "deploy:api": "turbo run deploy --filter=blobatar-api",
+    "deploy:api": "turbo run deploy --filter=blobavatar-api",
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",

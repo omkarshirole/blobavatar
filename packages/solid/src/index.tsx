@@ -1,5 +1,5 @@
 /**
- * `@blobatar/solid` — the Solid adapter.
+ * `@blobavatar/solid` — the Solid adapter.
  *
  * Written in Solid JSX and compiled by `babel-preset-solid`, which is the
  * thing ADR-0009 split the packages to make possible. An earlier attempt at
@@ -15,8 +15,8 @@
  */
 
 import { Show, createMemo, splitProps, type JSX } from "solid-js";
-import { _parts, type Animate, type BlobatarOptions } from "blobatar/internal";
-import { blobatarUri } from "blobatar/uri";
+import { _parts, type Animate, type BlobavatarOptions } from "blobavatar/internal";
+import { blobavatarUri } from "blobavatar/uri";
 
 /**
  * Two rendering modes, and the props follow the mode — the same union core's
@@ -33,27 +33,27 @@ type AnimatedProps = { animate: Animate } & Omit<
   "children" | "innerHTML" | "viewBox"
 >;
 
-export type BlobatarProps = {
+export type BlobavatarProps = {
   /**
-   * Who the blobatar is for. A username, a display name, an email, a bot's
+   * Who the blobavatar is for. A username, a display name, an email, a bot's
    * handle, a user id — any string, and the same string always renders the
-   * same blobatar. The only required prop.
+   * same blobavatar. The only required prop.
    */
   name: string;
-} & BlobatarOptions &
+} & BlobavatarOptions &
   (StaticProps | AnimatedProps);
 
 /**
  * Split by name rather than destructured, and this is not stylistic.
  *
  * Destructuring a Solid component's props reads every one of them once, at
- * setup, and drops the getters that make them reactive — a blobatar written
+ * setup, and drops the getters that make them reactive — a blobavatar written
  * that way renders the first `name` it is given and then never changes again.
  * `splitProps` is the same separation done without the read.
  *
  * The list is also what keeps options off the DOM: whatever is left in `rest`
  * is spread onto the element, and a `traits` object on an `<img>` is a
- * malformed attribute per blobatar.
+ * malformed attribute per blobavatar.
  */
 const OPTIONS = [
   "name",
@@ -73,10 +73,10 @@ const OPTIONS = [
   "traits",
 ] as const;
 
-export function Blobatar(props: BlobatarProps) {
-  const [own, rest] = splitProps(props as BlobatarProps & Record<string, unknown>, OPTIONS);
+export function Blobavatar(props: BlobavatarProps) {
+  const [own, rest] = splitProps(props as BlobavatarProps & Record<string, unknown>, OPTIONS);
 
-  const opts = createMemo<BlobatarOptions>(() => ({
+  const opts = createMemo<BlobavatarOptions>(() => ({
     size: own.size,
     background: own.background,
     backgroundColor: own.backgroundColor,
@@ -96,7 +96,7 @@ export function Blobatar(props: BlobatarProps) {
     own.animate ? _parts(own.name, { ...opts(), animate: own.animate }) : null,
   );
 
-  const src = createMemo(() => (own.animate ? "" : blobatarUri(own.name, opts())));
+  const src = createMemo(() => (own.animate ? "" : blobavatarUri(own.name, opts())));
 
   /*
    * `<Show>` rather than the ternary this used to be, and the difference is not

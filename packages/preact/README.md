@@ -1,20 +1,20 @@
-# @blobatar/preact
+# @blobavatar/preact
 
-Preact adapter for [blobatar](https://github.com/Alain00/blobatar) — deterministic geometric avatars.
+Preact adapter for [blobavatar](https://github.com/omkarshirole/blobavatar) — deterministic geometric avatars.
 
 ## Installation
 
 ```sh
-bun add @blobatar/preact blobatar
+bun add @blobavatar/preact blobavatar
 ```
 
 ## Usage
 
 ```tsx
-import { Blobatar } from "@blobatar/preact";
+import { Blobavatar } from "@blobavatar/preact";
 
 function App() {
-  return <Blobatar name="username" />;
+  return <Blobavatar name="username" />;
 }
 ```
 
@@ -25,29 +25,29 @@ that needs JavaScript, so it is a separate subpath and costs nothing unless you
 import it:
 
 ```tsx
-import { Blobatar } from "@blobatar/preact";
-import { useGaze } from "@blobatar/preact/gaze";
-import "blobatar/motion.css";
-import "blobatar/gaze.css"; // required — the eyes hold still without it
+import { Blobavatar } from "@blobavatar/preact";
+import { useGaze } from "@blobavatar/preact/gaze";
+import "blobavatar/motion.css";
+import "blobavatar/gaze.css"; // required — the eyes hold still without it
 
 const { ref } = useGaze({ travel: 3, lookAt: "pointer" });
-<Blobatar elementRef={ref} name={user.email} animate="always" size={200} />;
+<Blobavatar elementRef={ref} name={user.email} animate="always" size={200} />;
 ```
 
 `elementRef`, not `ref`, and it is the one place this adapter reads differently
-from `@blobatar/react`. Preact takes `ref` out of a function component's props
+from `@blobavatar/react`. Preact takes `ref` out of a function component's props
 before the component sees them and hands it the component's internal instance
 rather than any DOM node; the React-style behaviour lives in `preact/compat`, and
 importing compat here would put it in the graph of every consumer, including the
 ones rendering a static list. So the adapter carries a second name for the same
 thing, and it lands on whichever element the mode renders.
 
-`travel` is the excursion, and it is what opts a blobatar into the layer:
+`travel` is the excursion, and it is what opts a blobavatar into the layer:
 `--mo-track-travel` starts at `0px`, so a page with the stylesheet loaded and
 the excursion set nowhere has a driver running and no eyes moving. It is in
-viewBox units — the blobatar is 100 across, so `3` is 3% of the face — and about
+viewBox units — the blobavatar is 100 across, so `3` is 3% of the face — and about
 1.5 to 4 reads well. Leave it out and the stylesheet owns it instead, which is
-the better route for a whole field of blobatars, since the property inherits, or
+the better route for a whole field of blobavatars, since the property inherits, or
 for anything responsive:
 
 ```css
@@ -69,7 +69,7 @@ keystroke. `lookAt` and `remeasure` are stable across renders.
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `name` | `string` | **Required.** Who the blobatar is for. |
+| `name` | `string` | **Required.** Who the blobavatar is for. |
 | `size` | `number` | Width and height in pixels. |
 | `animate` | `"always" \| "hover"` | Enable animation. |
 | `background` | `string \| false` | Background style. |

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  *
  * The pin is the whole interaction model. An unpinned axis still has a value —
  * the one the name produced — and the row shows it, greyed, so the panel reads
- * as the blobatar's current state rather than as an empty form. Touching the
+ * as the blobavatar's current state rather than as an empty form. Touching the
  * track pins it, because there is no way to *move* a value that comes from a
  * hash without replacing it, and making that require two gestures would be
  * ceremony. Pinned axes are the ones that appear in the snippet.
@@ -89,7 +89,7 @@ export function Control({
             min={0}
             // Not 1: the library clamps exactly 1 down to 0.999999, so a slider
             // that can reach it emits a value the layout will quietly rewrite —
-            // and the snippet would then say something the blobatar disagrees
+            // and the snippet would then say something the blobavatar disagrees
             // with. The top of the range is the top of what a trait can state.
             max={0.999}
             step={0.001}

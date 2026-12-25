@@ -18,7 +18,7 @@
  * than omitted — `security: []` is how a spec says "public", where an absent
  * security section only says nobody wrote one.
  */
-import { VERSION } from "blobatar";
+import { VERSION } from "blobavatar";
 import { DOCS, ERROR_CODES } from "./errors";
 import {
   BACKGROUNDS,
@@ -54,7 +54,7 @@ const query = () => [
   {
     name: "size",
     in: "query",
-    description: `Pixel size of the rendered SVG, ${MIN_SIZE}–${MAX_SIZE}. Clamped into range rather than rejected, because a blobatar at the wrong scale is fixable with CSS and a 400 is a broken image. Omit to let the consumer size it.`,
+    description: `Pixel size of the rendered SVG, ${MIN_SIZE}–${MAX_SIZE}. Clamped into range rather than rejected, because a blobavatar at the wrong scale is fixable with CSS and a 400 is a broken image. Omit to let the consumer size it.`,
     required: false,
     schema: { type: "integer", minimum: MIN_SIZE, maximum: MAX_SIZE },
   },
@@ -70,7 +70,7 @@ const query = () => [
     name: "background",
     in: "query",
     description:
-      "Shape drawn behind the body. Omit or pass `none` for a transparent backdrop, which is the default — the body is the blobatar.",
+      "Shape drawn behind the body. Omit or pass `none` for a transparent backdrop, which is the default — the body is the blobavatar.",
     required: false,
     schema: { type: "string", enum: Object.keys(BACKGROUNDS) },
   },
@@ -94,14 +94,14 @@ const query = () => [
     name: "expression",
     in: "query",
     description:
-      "A pose the blobatar holds. Decorative: it never adds a mark, so it does not reach assistive technology and does not change the accessible name.",
+      "A pose the blobavatar holds. Decorative: it never adds a mark, so it does not reach assistive technology and does not change the accessible name.",
     required: false,
     schema: { type: "string", enum: Object.keys(EXPRESSIONS), default: "idle" },
   },
   {
     name: "title",
     in: "query",
-    description: `Accessible name, ${MAX_TITLE} characters or fewer. Emitted as a <title> inside the SVG. Names who the blobatar stands for, not what it looks like.`,
+    description: `Accessible name, ${MAX_TITLE} characters or fewer. Emitted as a <title> inside the SVG. Names who the blobavatar stands for, not what it looks like.`,
     required: false,
     schema: { type: "string", maxLength: MAX_TITLE },
   },
@@ -109,7 +109,7 @@ const query = () => [
     name: "gen",
     in: "query",
     description:
-      "Pins the shape vocabulary. A generation is one frozen name-to-blobatar mapping and is never retired, so a pinned URL cannot come back different — which is why pinned responses are cached for a year as immutable. Unpinned follows the current major.",
+      "Pins the shape vocabulary. A generation is one frozen name-to-blobavatar mapping and is never retired, so a pinned URL cannot come back different — which is why pinned responses are cached for a year as immutable. Unpinned follows the current major.",
     required: false,
     schema: { type: "string", enum: Object.keys(GENERATIONS) },
   },
@@ -127,7 +127,7 @@ const query = () => [
  * The spec, for one origin.
  *
  * Parameterised because the same endpoint runs on two deployments — the one at
- * blobatar.dev and whatever hostname a fork's `apps/api` lands on — and a
+ * omkarshirole.github.io/blobavatar and whatever hostname a fork's `apps/api` lands on — and a
  * `servers` entry naming somebody else's domain is worse than none: a
  * generated client would call the wrong host.
  */
@@ -135,18 +135,18 @@ export function openapi(origin: string) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "blobatar",
+      title: "blobavatar",
       version: VERSION,
       summary: "Deterministic geometric avatars over HTTP.",
       description: [
-        "One route renders an SVG avatar from any string — a username, a display name, an email, an id, or a Gravatar digest. The same name always renders the same blobatar within a generation, so a URL is a stable identity for a person and needs no storage behind it.",
+        "One route renders an SVG avatar from any string — a username, a display name, an email, an id, or a Gravatar digest. The same name always renders the same blobavatar within a generation, so a URL is a stable identity for a person and needs no storage behind it.",
         "",
         "Reach for it when an application needs an avatar for somebody who has not uploaded one, when it needs a deterministic placeholder that will not change between page loads, or as a drop-in for Gravatar: swap the host and keep the rest of the URL.",
         "",
         "No authentication, no accounts, no rate limit to negotiate. Responses are cacheable and safe to hotlink from an `<img>` tag.",
       ].join("\n"),
       license: { name: "MIT", identifier: "MIT" },
-      contact: { name: "blobatar issues", url: "https://github.com/Alain00/blobatar/issues" },
+      contact: { name: "blobavatar issues", url: "https://github.com/omkarshirole/blobavatar/issues" },
     },
     externalDocs: { description: "Endpoint documentation", url: DOCS },
     servers: [{ url: origin }],
@@ -158,7 +158,7 @@ export function openapi(origin: string) {
           operationId: "getAvatar",
           summary: "Render an avatar for a name",
           description:
-            "Returns an SVG document. Names are NFC-normalized, trimmed and lowercased before hashing, so /avatar/Alain and /avatar/alain render the same blobatar — prefer one spelling, since each is cached separately. Responses carry an ETag and may be revalidated with If-None-Match.",
+            "Returns an SVG document. Names are NFC-normalized, trimmed and lowercased before hashing, so /avatar/Alain and /avatar/alain render the same blobavatar — prefer one spelling, since each is cached separately. Responses carry an ETag and may be revalidated with If-None-Match.",
           parameters: [
             {
               name: "name",
@@ -172,7 +172,7 @@ export function openapi(origin: string) {
           ],
           responses: {
             "200": {
-              description: "The rendered blobatar.",
+              description: "The rendered blobavatar.",
               headers: {
                 ETag: {
                   description: "Hash of the body. Send it back as If-None-Match.",

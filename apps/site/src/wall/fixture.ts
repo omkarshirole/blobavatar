@@ -1,6 +1,7 @@
 import { NAMES } from "@/names";
 import { FIRST, REACH, cell, cellIndex, chunkKey, chunkOf, type Cell } from "./geometry";
-import { chunkMap, type ChunkBody, type Placement } from "./chunk";
+import type { ChunkBody, Placement } from "./chunk";
+import { memorySource } from "./local";
 import { FACE_NAMES } from "./expressions";
 import type { Source } from "./source";
 
@@ -56,7 +57,7 @@ const OPENED = 1_767_225_600; // 2026-01-01
  * Attempts, not placements: a good half of them land on a cell somebody already
  * has or out past the soft edge, and both of those are the model working — a
  * wall where every arrival finds an empty cell is a wall with no clumps in it.
- * The number of blobatars this actually produces is asserted in `chunk.test.ts`,
+ * The number of blobavatars this actually produces is asserted in `chunk.test.ts`,
  * because "thousands" is the whole point of the fixture and a change that
  * quietly halved it would otherwise go unnoticed.
  */
@@ -327,17 +328,4 @@ export function fixtureChunks(): ChunkBody[] {
  * behaved like a slow server would be simulating the one thing there is no
  * point simulating.
  */
-export function fixtureSource(): Source {
-  const chunks = chunkMap(fixtureChunks());
-  let size = [...chunks.values()].reduce((total, body) => total + body.cells.length, 0);
-  return {
-    load: async () => false,
-    wall: () => ({ chunks, size }),
-    claim(chunk, placement) {
-      const key = chunkKey(chunk);
-      const body = chunks.get(key) ?? { key, version: 0, cells: [] };
-      chunks.set(key, { ...body, version: body.version + 1, cells: [...body.cells, placement] });
-      size += 1;
-    },
-  };
-}
+export const fixtureSource = (): Source => memorySource(fixtureChunks());

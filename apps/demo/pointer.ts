@@ -1,12 +1,12 @@
 /**
  * Pointer gaze, as an instrument. The layer itself shipped: the pursuit, the
- * near field, the saccade branch and the write threshold are `blobatar/gaze`,
- * imported below, and `blobatar/gaze.css` carries the geometry. What is left
+ * near field, the saccade branch and the write threshold are `blobavatar/gaze`,
+ * imported below, and `blobavatar/gaze.css` carries the geometry. What is left
  * here is the harness around it, which is the part that was always a question
  * rather than an answer.
  *
  * Two questions, specifically, and neither can be settled by looking at one
- * blobatar, which is why this lands on the tuning grid at 400 rather than in a
+ * blobavatar, which is why this lands on the tuning grid at 400 rather than in a
  * story at 1: whether a *field* of these reads as delightful or as surveilled,
  * and what it costs at wall density. The gate, the falloff radius, the
  * off-screen culling and the cost readout all exist to answer those, and none
@@ -15,7 +15,7 @@
  * ## Written to the eyes, not to the root
  *
  * The channels are set on `.mo-eyes`. Setting them once on `.mo-root` and
- * letting them inherit reads better and is an invalidation of the blobatar's
+ * letting them inherit reads better and is an invalidation of the blobavatar's
  * whole twelve-element subtree every frame for a value three elements read. The
  * style recalculation that provokes is most of what the layer costs; the JS
  * never was, at 0.2ms against frames of 40ms and up. That measurement is why
@@ -24,12 +24,12 @@
  * ## The driver writes custom properties and nothing else
  *
  * No classes, no attributes, and that is a finding rather than a style. The
- * first version marked each blobatar with a class so the stylesheet had a hook,
+ * first version marked each blobavatar with a class so the stylesheet had a hook,
  * and React silently ate it: `.mo-root`'s `className` is composed by the adapter
  * from `animate` and the expression, so it is rewritten wholesale whenever
  * either changes, taking any imperatively added class with it. The failure is
  * the worst kind. The driver keeps running, the readout keeps reporting a live
- * field, and every blobatar stops moving, because the only thing that broke is
+ * field, and every blobavatar stops moving, because the only thing that broke is
  * the stylesheet's hook.
  *
  * Moving the class to the `<svg>` fixed it here and would break on the landing
@@ -65,13 +65,13 @@
  *
  * ## The two questions this is built to answer
  *
- * Both are gating, and neither can be settled by looking at one blobatar, which
+ * Both are gating, and neither can be settled by looking at one blobavatar, which
  * is why it lands on the tuning grid at 400 rather than in a story at 1.
  *
  * 1. **Does a field of these read as delightful or as surveilled?** `animate.ts`
  *    already rules that "ambient motion seen constantly is motion worth
  *    removing", and gaze at `all` is ambient motion by definition: every
- *    blobatar on the page moving, all the time, because the pointer moved. The
+ *    blobavatar on the page moving, all the time, because the pointer moved. The
  *    `near` gate is the alternative, where attention falls off with distance and
  *    the page has a small live neighbourhood around the cursor instead.
  * 2. **What does it cost at wall density?** Reported per frame rather than
@@ -85,7 +85,7 @@
  * Headless Chrome on software raster, so read the shape:
  *
  *   as first built                          11 fps
- *   + unhovered blobatars paused            31 fps
+ *   + unhovered blobavatars paused            31 fps
  *   + channels written direct, not inherited 40 fps  (see `Tracked.targets`)
  *   ...with `reach` at 80px instead of 260   43 fps
  *
@@ -97,7 +97,7 @@
  *
  * The last line is the one worth keeping in mind while tuning: **`reach` is a
  * performance dial as much as a taste one**, because it decides how many
- * blobatars are legitimately in motion. Measured at n=200, peak writes per frame
+ * blobavatars are legitimately in motion. Measured at n=200, peak writes per frame
  * against reach: 600px/1020, 260px/370, 140px/90, 80px/60. The readout shows
  * that number live, so the cost of a wider neighbourhood is visible while you
  * are choosing one rather than discovered afterwards.
@@ -111,13 +111,13 @@ import {
   smoothstep,
   step,
   threshold,
-} from "blobatar/gaze";
+} from "blobavatar/gaze";
 
 export type Gate = "near" | "all";
 
 export interface TrackOptions {
   /**
-   * `all`: every tracked blobatar looks at the pointer, at full excursion,
+   * `all`: every tracked blobavatar looks at the pointer, at full excursion,
    * wherever it is. `near`: excursion falls off with distance and reaches zero
    * at `reach`.
    */
@@ -146,7 +146,7 @@ export interface TrackOptions {
    * the eyes stop pursuing and jump. Above this the target is not something an
    * eye tracks, it is one that has been replaced.
    *
-   * In units of the normalised direction, which is `blobatar/gaze`'s space and
+   * In units of the normalised direction, which is `blobavatar/gaze`'s space and
    * no longer this file's. It used to be CSS pixels, compared after scaling by
    * `travel`, which meant retuning the excursion silently retuned the saccade
    * threshold with it and the same named constant meant different things here
@@ -182,7 +182,7 @@ export interface TrackOptions {
    * Whether to also write the unsigned magnitudes the sphere cues read.
    *
    * A flag rather than something always on, because it is two more style writes
-   * per blobatar per frame and the readout is supposed to answer what this
+   * per blobavatar per frame and the readout is supposed to answer what this
    * costs. Off, the layer is a pure translate and the magnitudes are never
    * touched, so `pointer.css`'s wrap rule resolves to the identity.
    */
@@ -191,17 +191,17 @@ export interface TrackOptions {
 
 /** What the driver reports back, for the cost half of the question. */
 export interface TrackStats {
-  /** Blobatars currently on screen and being written to. */
+  /** Blobavatars currently on screen and being written to. */
   live: number;
-  /** Blobatars registered, on screen or not. */
+  /** Blobavatars registered, on screen or not. */
   total: number;
   /**
-   * Property writes issued on the last frame, summed over every blobatar.
+   * Property writes issued on the last frame, summed over every blobavatar.
    *
    * The number the frame interval is a consequence of, and the one worth
-   * watching while tuning: three elements per blobatar and two or four
-   * properties each, so a single settling blobatar is up to ten. If this reads
-   * in the hundreds while a handful of blobatars are anywhere near the pointer,
+   * watching while tuning: three elements per blobavatar and two or four
+   * properties each, so a single settling blobavatar is up to ten. If this reads
+   * in the hundreds while a handful of blobavatars are anywhere near the pointer,
    * the threshold is wrong rather than the layer.
    */
   writes: number;
@@ -238,14 +238,14 @@ interface Tracked {
    *
    * **Written to directly, because inheritance is not free.** The channels used
    * to be registered `inherits: true` and set once on `.mo-root`, which is two
-   * style writes per blobatar instead of ten and reads much better. It is also
-   * an invalidation of that blobatar's entire twelve-element subtree, every
+   * style writes per blobavatar instead of ten and reads much better. It is also
+   * an invalidation of that blobavatar's entire twelve-element subtree, every
    * frame, for a value three of those elements read — and the style recalc that
    * provokes is most of what the layer costs. The JS was never the bill: it
    * measures 0.2ms against frames of 40ms and up.
    *
    * Resolved once per scan rather than per frame. `querySelector` inside the
-   * loop would put a DOM traversal per blobatar per frame back in exactly the
+   * loop would put a DOM traversal per blobavatar per frame back in exactly the
    * place this is trying to take work out of.
    */
   targets: SVGElement[];
@@ -264,11 +264,11 @@ interface Tracked {
    *
    * Follows the gate's falloff, so it is a constant 1 under `all` and the
    * cross-fade under `near`. Smoothed on the same time constant as the
-   * excursion, because a blobatar handing its eyes over should do it at the
+   * excursion, because a blobavatar handing its eyes over should do it at the
    * speed it takes them, not instantly.
    */
   h: number;
-  /** Last value written, so a settled blobatar costs no style writes. */
+  /** Last value written, so a settled blobavatar costs no style writes. */
   wx: number;
   wy: number;
   wh: number;
@@ -277,25 +277,25 @@ interface Tracked {
 
 /*
  * `VISIBLE_PX`, `EPS_MIN`, `EPS_MAX` and the derivation that turns them into a
- * per-blobatar threshold are `blobatar/gaze`'s `threshold` now, and the whole
+ * per-blobavatar threshold are `blobavatar/gaze`'s `threshold` now, and the whole
  * argument for them is in its comments. What is worth keeping here is the
  * measurement that produced them, because this is where it was made: the flat
  * 0.002 on the unit vector they replaced was most of what this layer cost at
- * n=200, a forty-frame write tail per blobatar converging on movement no
+ * n=200, a forty-frame write tail per blobavatar converging on movement no
  * display could resolve.
  */
 
 /*
  * The falloff uses the library's `smoothstep`, for the reason it was always
  * this shape: a linear ramp puts a visible discontinuity at `reach`, where the
- * blobatar at the edge of the neighbourhood is still turning at a constant rate
+ * blobavatar at the edge of the neighbourhood is still turning at a constant rate
  * when its amplitude hits zero, so it stops mid-movement. Flat at both ends,
- * blobatars join and leave the neighbourhood without a corner.
+ * blobavatars join and leave the neighbourhood without a corner.
  */
 
 /*
  * The near field is `DEADZONE`, imported. It used to be filed here as the one
- * thing a single large blobatar needs that a grid of small ones does not, and
+ * thing a single large blobavatar needs that a grid of small ones does not, and
  * this harness is what disproved that: the same twitch appears at any cell size
  * the pointer can get inside, which is reached by about 100px and well past at
  * 164. That finding is why the constant is in the library rather than in either
@@ -306,7 +306,7 @@ interface Tracked {
  * `HOLD_EPS` is imported. It is coarse on purpose: this scales the idle rove's
  * seeds, and a 1% change in the amplitude of a glance nobody is watching for is
  * not something anyone can see. It is also the only channel written to
- * `.mo-root`, so each write invalidates that blobatar's whole subtree, which is
+ * `.mo-root`, so each write invalidates that blobavatar's whole subtree, which is
  * the cost `Tracked.targets` exists to avoid.
  */
 
@@ -367,7 +367,7 @@ export function track(
 
   /*
    * Culling, and the reason it is here rather than being an optimisation to add
-   * later: the tuning grid pages 400 blobatars and the wall (ADR-0011) is
+   * later: the tuning grid pages 400 blobavatars and the wall (ADR-0011) is
    * unbounded, so "how many are on screen" and "how many exist" are different
    * numbers by an order of magnitude, and only the first should cost anything
    * per frame.
@@ -425,11 +425,11 @@ export function track(
       const box = el.closest("svg") ?? el;
       const eyes = el.querySelector<SVGElement>(".mo-eyes");
       /*
-       * One element, where this used to resolve three. `blobatar/gaze.css`
+       * One element, where this used to resolve three. `blobavatar/gaze.css`
        * registers the channels `inherits: true`, so the two `.mo-eye` groups
        * read the sphere magnitudes off their parent instead of being written to
        * individually, and the invalidation is still scoped to the eyes rather
-       * than to the blobatar's whole subtree, which is the measurement this
+       * than to the blobavatar's whole subtree, which is the measurement this
        * harness made and the library kept.
        */
       const targets = eyes ? [eyes] : [];
@@ -494,8 +494,8 @@ export function track(
        * decides whether the idle rove stands down. Under `all` it is 1
        * everywhere, which is what `all` means.
        *
-       * It goes in as `gain`, which is the seam `blobatar/gaze` leaves for
-       * exactly this: whether a blobatar is looking, as opposed to where. The
+       * It goes in as `gain`, which is the seam `blobavatar/gaze` leaves for
+       * exactly this: whether a blobavatar is looking, as opposed to where. The
        * driver on the landing page has no gate and passes nothing.
        */
       const gain = gate === "all" ? 1 : smoothstep(Math.max(0, 1 - d / reach));
@@ -515,8 +515,8 @@ export function track(
       it.y = s.y;
 
       /*
-       * The threshold, derived per blobatar from how big it actually is on
-       * screen. Per blobatar rather than per grid because the grid does not have
+       * The threshold, derived per blobavatar from how big it actually is on
+       * screen. Per blobavatar rather than per grid because the grid does not have
        * one answer: the same field at 24px and at 200px wants thresholds an
        * order of magnitude apart.
        */
@@ -525,7 +525,7 @@ export function track(
       /*
        * Arrival, and it has to be decided against the target rather than
        * inferred from the write below. The write threshold measures distance
-       * from the *last written value*, not from the target, so a blobatar
+       * from the *last written value*, not from the target, so a blobavatar
        * mid-pursuit is silent on every frame its increment lands under `eps`,
        * and one silent frame across the whole field parks the rAF loop, freezing
        * everyone where they happened to be. The residual that strands is up to
@@ -545,12 +545,12 @@ export function track(
        *
        * `gain` rather than the combined amplitude: the near-field ease is about
        * the excursion having no direction to point in, not about the gaze
-       * letting go, and feeding it in here would make a blobatar start roving
+       * letting go, and feeding it in here would make a blobavatar start roving
        * idly the moment the pointer landed on top of it. The rove coming *back*
        * under the cursor is a stranger thing to watch than the wild flick it
        * replaced.
        *
-       * `s.f` and not `k`, so a blobatar whose eyes just saccaded hands its rove
+       * `s.f` and not `k`, so a blobavatar whose eyes just saccaded hands its rove
        * over on the same frame rather than gliding through the jump.
        */
       it.h += (gain - it.h) * f;

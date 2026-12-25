@@ -5,7 +5,7 @@ import {
   type Expression,
   type Pose,
   type Posable,
-} from "blobatar/expression";
+} from "blobavatar/expression";
 
 /**
  * The three `thinking` candidates, for the poll.
@@ -29,7 +29,7 @@ import {
  * ### The static frame is frame zero of the loop
  *
  * `thinking` already holds this rule and it is worth restating, because it is
- * what keeps a candidate honest: a blobatar with the stylesheet missing, or
+ * what keeps a candidate honest: a blobavatar with the stylesheet missing, or
  * under `prefers-reduced-motion`, holds *one frame of the swing* rather than a
  * separate resting pose nobody designed. So each `bake` below reproduces its
  * loop's 0% stop exactly — B parked away, C at the top of the circle — and each
@@ -68,7 +68,7 @@ const bakeShifted =
 /**
  * **A — Seesaw.** The shipped pose, unchanged, listed here only so the poll
  * compares three things in one place. Two eyes at two heights trading places on
- * a 900ms ease — the two-dot loader, drawn with the two dots a blobatar already
+ * a 900ms ease — the two-dot loader, drawn with the two dots a blobavatar already
  * has.
  */
 export const seesaw = thinking;

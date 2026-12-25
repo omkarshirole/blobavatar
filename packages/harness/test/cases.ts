@@ -5,7 +5,7 @@
  * because that one cannot join the roster in that file. It renders no `<img>`,
  * so the static assertion there does not hold for it, and it has no `animate`
  * at all, so half the table's cases do not exist on its platform. It gets its
- * own file and a different instrument, the way `@blobatar/svelte` needed the
+ * own file and a different instrument, the way `@blobavatar/svelte` needed the
  * ship gate to grow a second way of measuring (ADR-0010).
  *
  * What it must not get is a different *matrix*. Two adapters compared over two

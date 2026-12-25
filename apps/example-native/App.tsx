@@ -1,7 +1,7 @@
 /**
  * What `packages/harness` cannot tell you.
  *
- * The harness renders `@blobatar/react-native` through a stub, because
+ * The harness renders `@blobavatar/react-native` through a stub, because
  * `react-native`'s entry is Flow-typed source Bun cannot parse. That proves the
  * adapter chooses the right props and draws the same figure React draws, and
  * it proves nothing at all about whether `react-native-svg` puts pixels on a
@@ -45,7 +45,7 @@
  *    at a different height than the same pose on the web, it is being applied
  *    twice.
  * 4. **The tinted pose.** `mad` recolours the head and leaves the eyes alone.
- * 5. **Motion.** Two blobatars, running the idle layer and cycling through the
+ * 5. **Motion.** Two blobavatars, running the idle layer and cycling through the
  *    roster. Two rather than one because the single most load-bearing property
  *    in the whole motion layer is that a grid does not move in unison: if these
  *    two breathe together, the seeded phase is not reaching the loops.
@@ -65,7 +65,7 @@
  *    out from.
  *
  *    Toggling to still has to ramp the motion out over 400ms rather than
- *    cutting it, and has to land on exactly the still blobatar.
+ *    cutting it, and has to land on exactly the still blobavatar.
  *
  * Everything written on this screen is drawn in a colour derived from the
  * device theme. It is not decoration. React Native gives `<Text>` no colour of
@@ -83,8 +83,8 @@ import {
   useColorScheme,
   View,
 } from "react-native";
-import { Blobatar } from "@blobatar/react-native";
-import { AnimatedBlobatar } from "@blobatar/react-native/animated";
+import { Blobavatar } from "@blobavatar/react-native";
+import { AnimatedBlobavatar } from "@blobavatar/react-native/animated";
 import {
   happy,
   mad,
@@ -94,21 +94,21 @@ import {
   thinking,
   wink,
   type Expression,
-} from "blobatar/expression";
+} from "blobavatar/expression";
 
 /**
- * Colours for the chrome around the blobatars, in whichever theme the device is
+ * Colours for the chrome around the blobavatars, in whichever theme the device is
  * in.
  *
  * React Native gives `<Text>` no colour of its own, so an unstyled label is
  * black, and this app spent its first release with every heading, caption and
- * control invisible on a dark-mode phone. Nothing was wrong with the blobatars,
+ * control invisible on a dark-mode phone. Nothing was wrong with the blobavatars,
  * which carry their own backdrops and were the only thing on screen: the labels
  * were being drawn in black on black. That is worth a hook rather than a
  * constant, because a device switching theme while the app is open should not
  * be the thing that hides the controls again.
  *
- * The blobatars themselves are untouched by this. Their palette comes from the
+ * The blobavatars themselves are untouched by this. Their palette comes from the
  * seed and is the library's business; nothing here may tint one.
  */
 function useInk() {
@@ -187,8 +187,8 @@ function Morph() {
           creature breathing proves the loop runs; two creatures breathing on
           different offsets proves the crowd is a crowd.
         */}
-        {["alain00", "ada"].map(n => (
-          <AnimatedBlobatar
+        {["omkar", "ada"].map(n => (
+          <AnimatedBlobavatar
             key={n}
             name={n}
             size={140}
@@ -253,7 +253,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** A label under a blobatar, in a colour the device can actually show. */
+/** A label under a blobavatar, in a colour the device can actually show. */
 function Caption({ children }: { children: ReactNode }) {
   const ink = useInk();
   return <Text style={[styles.caption, { color: ink.fg }]}>{children}</Text>;
@@ -267,7 +267,7 @@ export default function App() {
       <Section title="Every silhouette in gen2">
         {SHAPES.map(([name, v]) => (
           <View key={name} style={styles.cell}>
-            <Blobatar name="alain00" size={64} traits={{ shape: v }} />
+            <Blobavatar name="omkar" size={64} traits={{ shape: v }} />
             <Caption>{name}</Caption>
           </View>
         ))}
@@ -276,27 +276,27 @@ export default function App() {
       <Section title="Backdrops: the plate sits behind, and does not move with the figure">
         {(["square", "circle", "squircle"] as const).map(bg => (
           <View key={bg} style={styles.cell}>
-            <Blobatar name="alain00" size={64} background={bg} />
+            <Blobavatar name="omkar" size={64} background={bg} />
             <Caption>{bg}</Caption>
           </View>
         ))}
         <View style={styles.cell}>
-          <Blobatar name="alain00" size={64} background={false} />
+          <Blobavatar name="omkar" size={64} background={false} />
           <Caption>none</Caption>
         </View>
       </Section>
 
       <Section title="Poses: happy lifts the body, mad tints the head only">
         <View style={styles.cell}>
-          <Blobatar name="alain00" size={64} background="squircle" />
+          <Blobavatar name="omkar" size={64} background="squircle" />
           <Caption>idle</Caption>
         </View>
         <View style={styles.cell}>
-          <Blobatar name="alain00" size={64} background="squircle" expression={happy} />
+          <Blobavatar name="omkar" size={64} background="squircle" expression={happy} />
           <Caption>happy</Caption>
         </View>
         <View style={styles.cell}>
-          <Blobatar name="alain00" size={64} background="squircle" expression={mad} />
+          <Blobavatar name="omkar" size={64} background="squircle" expression={mad} />
           <Caption>mad</Caption>
         </View>
       </Section>
@@ -305,7 +305,7 @@ export default function App() {
 
       <Section title="A crowd: every name a different creature">
         {Array.from({ length: 24 }, (_, i) => (
-          <Blobatar key={i} name={`user-${i}`} size={44} title={`user-${i}`} />
+          <Blobavatar key={i} name={`user-${i}`} size={44} title={`user-${i}`} />
         ))}
       </Section>
     </ScrollView>

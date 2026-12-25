@@ -5,9 +5,9 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
     "paths": {
-      "blobatar": ["../blobatar/src/index.ts"],
-      "blobatar/internal": ["../blobatar/src/internal.ts"],
-      "blobatar/uri": ["../blobatar/src/uri.ts"]
+      "blobavatar": ["../blobavatar/src/index.ts"],
+      "blobavatar/internal": ["../blobavatar/src/internal.ts"],
+      "blobavatar/uri": ["../blobavatar/src/uri.ts"]
     }
   },
   "include": ["src", "scripts"]

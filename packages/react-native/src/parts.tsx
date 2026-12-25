@@ -1,11 +1,11 @@
 /**
  * The pieces all three components share.
  *
- * Split out when the idle layer arrived, because `AnimatedBlobatar` moved to an
+ * Split out when the idle layer arrived, because `AnimatedBlobavatar` moved to an
  * entry point of its own: `react-native-reanimated` is a native module with a
  * build step, and a package that imports it at the top of its only entry makes
  * every consumer install it, including the ones that only ever draw a still
- * blobatar. Reaching it through `@blobatar/react-native/animated` is what keeps
+ * blobavatar. Reaching it through `@blobavatar/react-native/animated` is what keeps
  * that peer dependency genuinely optional.
  *
  * Each entry bundles what it uses, so a consumer of both carries two copies of
@@ -19,17 +19,17 @@ import {
   fadeHex,
   lerpPose,
   _posed,
-  type BlobatarOptions,
+  type BlobavatarOptions,
   type Mark,
   type Pose,
-} from "blobatar/internal";
+} from "blobavatar/internal";
 import Svg, { Circle, G, Path, type SvgProps } from "react-native-svg";
 
-export type BlobatarProps = {
+export type BlobavatarProps = {
   /**
-   * Who the blobatar is for. A username, a display name, an email, a bot's
+   * Who the blobavatar is for. A username, a display name, an email, a bot's
    * handle, a user id. Any string, and the same string always renders the
-   * same blobatar.
+   * same blobavatar.
    */
   name: string;
   /**
@@ -50,7 +50,7 @@ export type BlobatarProps = {
   size: number;
   // `defs` and `paint` are absent for the same reason `animate` is: they are SVG
   // markup and paint servers, and `react-native-svg` draws from elements.
-} & Omit<BlobatarOptions, "animate" | "size" | "defs" | "paint"> &
+} & Omit<BlobavatarOptions, "animate" | "size" | "defs" | "paint"> &
   /**
    * `title` is dropped from the passthrough because `SvgProps` declares one of
    * its own and it is not this one. Ours is the screen-reader label every
@@ -59,9 +59,9 @@ export type BlobatarProps = {
    * `<title>`.
    *
    * `viewBox` is dropped because the geometry is drawn in a fixed 100×100 space
-   * and a caller who changes it gets a cropped blobatar, not a resized one:
+   * and a caller who changes it gets a cropped blobavatar, not a resized one:
    * `size` is the prop for that. `children` because there is nothing to put
-   * inside a blobatar.
+   * inside a blobavatar.
    */
   Omit<SvgProps, "viewBox" | "children" | "title">;
 
@@ -186,7 +186,7 @@ function Frame({
 }
 
 /**
- * The still blobatar, unchanged since this package's first release and
+ * The still blobavatar, unchanged since this package's first release and
  * deliberately still on `_marks`.
  *
  * It could have been the morphing body frozen at `t = 1`, and that would have
@@ -194,14 +194,14 @@ function Frame({
  * path rounds after composing the pose and a transformed one rounds before, so
  * the two agree to a hundredth of a unit rather than exactly. A hundredth of a
  * unit is invisible and the equivalence this package is held to is not: the
- * harness compares this adapter's output against `@blobatar/react`'s primitive
+ * harness compares this adapter's output against `@blobavatar/react`'s primitive
  * for primitive, and "equal" there means equal. Adding a morph is not a reason
- * to move a still blobatar by a rounding step.
+ * to move a still blobavatar by a rounding step.
  */
 function useMorph(
   figure: ReturnType<typeof _posed>,
   seed: string,
-  opts: Omit<BlobatarOptions, "animate" | "size">,
+  opts: Omit<BlobavatarOptions, "animate" | "size">,
 ) {
   // Where the morph is heading. `hot` is already the finished colour at the
   // pose's own `heat`, so there is no mix left to do here. The travel is from
@@ -226,7 +226,7 @@ function useMorph(
   // 300ms morph from a pose to itself. The colours are in the key because a
   // palette change *is* something to fade, and the same key drives both.
   const key = JSON.stringify([figure.pose ?? null, to]);
-  // Which blobatar this is, which is every option except the expression.
+  // Which blobavatar this is, which is every option except the expression.
   //
   // A morph is a change of *expression* on one creature. Handing a component a
   // different `name` is not that: it is a different creature in the same slot,
@@ -293,7 +293,7 @@ function useMorph(
 }
 
 /**
- * The morphing blobatar.
+ * The morphing blobavatar.
  *
  * The whole of the animation is here and none of the motion is: what travels is
  * the thirteen numbers of a `Pose` plus two colours, and core turns those into
@@ -336,7 +336,7 @@ export type Parts = {
   seed: string;
   size: number;
   title?: string;
-  opts: Omit<BlobatarOptions, "animate" | "size">;
+  opts: Omit<BlobavatarOptions, "animate" | "size">;
   rest: SvgProps;
 };
 
@@ -354,7 +354,7 @@ function split({
   expression,
   traits,
   ...rest
-}: BlobatarProps): Parts {
+}: BlobavatarProps): Parts {
   return {
     seed,
     size,
@@ -365,12 +365,12 @@ function split({
 }
 
 /**
- * A blobatar.
+ * A blobavatar.
  *
  * There is no `animate` prop, and its absence is the API rather than an
  * oversight.
  *
- * Blobatar's *idle* motion is a stylesheet: `motion.css`, a root class, and a
+ * Blobavatar's *idle* motion is a stylesheet: `motion.css`, a root class, and a
  * dozen seeded custom properties the CSS reads. React Native has no stylesheet,
  * no custom properties and no CSS transitions, so there is nothing here for
  * `animate` to switch on. Re-expressing the idle spec against Reanimated would
@@ -386,7 +386,7 @@ function split({
  * `expression` works fully, and statically: a pose bakes into the geometry
  * before it reaches the marks, which is why it survives here for the same
  * reason it survives in the string API. Setting a new one cuts to it. To
- * animate that change instead, reach for `MorphingBlobatar`, and read there
+ * animate that change instead, reach for `MorphingBlobavatar`, and read there
  * why it is a second component rather than a prop on this one.
  */
 export { Frame, Body, split, useMorph, bezier, IN, OUT, easeOut };

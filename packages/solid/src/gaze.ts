@@ -1,5 +1,5 @@
 /**
- * `@blobatar/solid/gaze` — the pointer-driven gaze layer (§4.5), as a ref.
+ * `@blobavatar/solid/gaze` — the pointer-driven gaze layer (§4.5), as a ref.
  *
  * ## Why this is one object rather than the React hook's three members
  *
@@ -15,17 +15,17 @@
  * off it, which a function can carry because it is an object.
  *
  * ```tsx
- * import { Blobatar } from "@blobatar/solid";
- * import { createGaze } from "@blobatar/solid/gaze";
- * import "blobatar/motion.css";
- * import "blobatar/gaze.css";
+ * import { Blobavatar } from "@blobavatar/solid";
+ * import { createGaze } from "@blobavatar/solid/gaze";
+ * import "blobavatar/motion.css";
+ * import "blobavatar/gaze.css";
  *
  * const eyes = createGaze({ travel: 3, target: "pointer" });
- * <Blobatar ref={eyes} name={user.email} animate="always" size={200} />;
+ * <Blobavatar ref={eyes} name={user.email} animate="always" size={200} />;
  * ```
  *
  * `ref={eyes}` reaches the element with no change to the adapter: a `ref` on a
- * Solid component is an ordinary prop, and `<Blobatar>` already spreads what it
+ * Solid component is an ordinary prop, and `<Blobavatar>` already spreads what it
  * does not read onto the element it renders, where Solid's own `spread` calls
  * it with the node.
  *
@@ -41,12 +41,12 @@
  * createEffect(() => eyes.lookAt(watching() ? "pointer" : "rest"));
  * ```
  *
- * A subpath rather than a prop, the same bargain `@blobatar/react/gaze` makes:
- * the driver is 1.2 kB and importing `Blobatar` links none of it.
+ * A subpath rather than a prop, the same bargain `@blobavatar/react/gaze` makes:
+ * the driver is 1.2 kB and importing `Blobavatar` links none of it.
  */
 
 import { onCleanup } from "solid-js";
-import { gaze, type Gaze, type GazeOptions, type GazeTarget } from "blobatar/gaze";
+import { gaze, type Gaze, type GazeOptions, type GazeTarget } from "blobavatar/gaze";
 
 export type { GazeTarget };
 
@@ -55,29 +55,29 @@ export type { GazeTarget };
  * `target` are the driver's own and are spelled its way: this builds one driver
  * per element and hands them over unchanged, so renaming any of them would be
  * the adapter inventing a second vocabulary for something a caller can already
- * read about in `blobatar/gaze`.
+ * read about in `blobavatar/gaze`.
  */
 export interface CreateGazeOptions extends Pick<GazeOptions, "settle" | "snap" | "target"> {
   /**
    * The excursion, in viewBox units. Omit and the stylesheet owns it.
    *
-   * This is what opts a blobatar into the layer at all: `--mo-track-travel` is
+   * This is what opts a blobavatar into the layer at all: `--mo-track-travel` is
    * registered with an initial value of `0px`, so a page that loads
-   * `blobatar/gaze.css` and sets the excursion nowhere has a driver running and
-   * no eyes moving. The blobatar is 100 units across, so `3` is 3% of the face,
+   * `blobavatar/gaze.css` and sets the excursion nowhere has a driver running and
+   * no eyes moving. The blobavatar is 100 units across, so `3` is 3% of the face,
    * and about 1.5 to 4 reads well.
    *
    * **A rule on `.mo-eyes` beats this, not the other way round.** It is written
    * inline on the `<svg>` and reaches the eyes by inheritance, and a selector
    * matching that group directly is a declaration on the element itself, which
    * always wins over an inherited value. Set one or the other. CSS is the
-   * better route for a whole field of blobatars, since the property inherits,
+   * better route for a whole field of blobavatars, since the property inherits,
    * and for anything responsive.
    */
   travel?: number;
 }
 
-/** A running gaze: the ref to hand `<Blobatar>`, carrying the driver's seams. */
+/** A running gaze: the ref to hand `<Blobavatar>`, carrying the driver's seams. */
 export interface GazeRef {
   (el: SVGSVGElement | HTMLImageElement): void;
   /**
@@ -86,7 +86,7 @@ export interface GazeRef {
    *
    * The last thing asked for wins, whoever asked, so a component can declare
    * its usual `target` and still aim by hand in between — and a caret can be
-   * driven straight through here. Calling it before the blobatar has mounted is
+   * driven straight through here. Calling it before the blobavatar has mounted is
    * a queued request rather than a no-op.
    */
   lookAt(target: GazeTarget): void;
@@ -103,7 +103,7 @@ export function createGaze(options: CreateGazeOptions = {}): GazeRef {
   let driver: Gaze | null = null;
 
   const ref = ((el: SVGSVGElement | HTMLImageElement) => {
-    /* A static blobatar is an `<img>`, and there is nothing in one to look
+    /* A static blobavatar is an `<img>`, and there is nothing in one to look
        with: no `.mo-eyes`, no stylesheet reaching inside, no eyes. The ref
        takes both because `animate` is the caller's to change, and attaching to
        the `<img>` would leave a driver running a frame loop for a picture that

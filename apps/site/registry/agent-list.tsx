@@ -1,13 +1,13 @@
 /**
  * The agents in a run, as a group inside the sidebar an app already has.
  *
- * ## Why a blobatar and not an icon
+ * ## Why a blobavatar and not an icon
  *
  * Agents are spawned, not registered. There is no avatar upload step and no
  * design pass per agent, and the set changes between one run and the next, so
  * whatever identifies them has to be derivable from the only thing they have: a
  * name. Initials collapse ("researcher" and "reviewer" are both R in a 32px
- * circle) and a shared robot glyph identifies nothing at all. A blobatar is a
+ * circle) and a shared robot glyph identifies nothing at all. A blobavatar is a
  * different creature per string, and the same creature every time that string
  * comes back, which is what makes a list of them scannable rather than
  * decorative.
@@ -34,11 +34,11 @@
  * message, and faces that breathe carry it before any label does. That makes
  * each row an inline SVG rather than an image, which is affordable for a fleet
  * and would not be for a directory. It also needs the library's stylesheet,
- * imported once, anywhere in your app: `import "blobatar/motion.css"`.
+ * imported once, anywhere in your app: `import "blobavatar/motion.css"`.
  */
 "use client";
 
-import type { BlobatarOptions } from "blobatar";
+import type { BlobavatarOptions } from "blobavatar";
 import { PresenceAvatar, type PresenceState } from "@/components/ui/presence-avatar";
 import {
   SidebarGroup,
@@ -79,7 +79,7 @@ export type AgentListProps = {
    * three silhouettes, and a list drawn from one set of rules is what makes it
    * read as one fleet.
    */
-  blobatar?: BlobatarOptions;
+  blobavatar?: BlobavatarOptions;
   className?: string;
 };
 
@@ -88,7 +88,7 @@ export function AgentList({
   label = "Agents",
   activeName,
   onSelect,
-  blobatar,
+  blobavatar,
   className,
 }: AgentListProps) {
   /*
@@ -141,7 +141,7 @@ export function AgentList({
                 name={agent.name}
                 state={agent.state}
                 label={agent.title ?? agent.name}
-                blobatar={blobatar}
+                blobavatar={blobavatar}
                 className="size-9"
               />
 

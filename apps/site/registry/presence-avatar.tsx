@@ -1,5 +1,5 @@
 /**
- * A blobatar that also says how its person is doing: online, away, offline,
+ * A blobavatar that also says how its person is doing: online, away, offline,
  * thinking, and how many messages are waiting.
  *
  * ## Why this is a registry item rather than a prop on the adapter
@@ -8,7 +8,7 @@
  * positioned against the avatar's box, they carry an application's vocabulary
  * for presence, and every product spells that vocabulary differently: a support
  * tool has "away", an agent runner has "thinking", a game has neither. Baking
- * any of it into `@blobatar/react` would ship a states enum to everyone who
+ * any of it into `@blobavatar/react` would ship a states enum to everyone who
  * only wanted a face. So the generator stays in the package and the composition
  * gets copied into your project, which is the part you will want to edit.
  *
@@ -20,24 +20,24 @@
  * state is a change of expression on a creature already moving, rather than the
  * only thing on screen that moves.
  *
- * The cost is real and worth stating. A static blobatar renders as one `<img>`;
+ * The cost is real and worth stating. A static blobavatar renders as one `<img>`;
  * an animated one cannot, because content inside an `<img>` is an isolated
  * document where no host stylesheet can reach the shapes. So `animate` switches
  * the adapter to inline SVG, roughly a dozen nodes per face. That is nothing for
  * a sidebar of eight agents and wrong for a directory of four hundred people: at
- * that size drop the prop, or use a plain `<Blobatar>` the way `user-table` does.
+ * that size drop the prop, or use a plain `<Blobavatar>` the way `user-table` does.
  * The motion itself is CSS on seeded offsets, so it is the node count that
  * scales, not a timer per avatar.
  *
  * Animation needs the library's stylesheet, imported once, anywhere in your
- * app: `import "blobatar/motion.css"`. Without it every face here is still
+ * app: `import "blobavatar/motion.css"`. Without it every face here is still
  * correct, it just holds still.
  */
 "use client";
 
-import { Blobatar } from "@blobatar/react";
-import type { BlobatarOptions } from "blobatar";
-import { thinking } from "blobatar/expression";
+import { Blobavatar } from "@blobavatar/react";
+import type { BlobavatarOptions } from "blobavatar";
+import { thinking } from "blobavatar/expression";
 import { cn } from "@/lib/utils";
 
 /**
@@ -104,7 +104,7 @@ export type PresenceAvatarProps = {
    * face in your product to three silhouettes while leaving colour, eyes and
    * everything else per name.
    */
-  blobatar?: BlobatarOptions;
+  blobavatar?: BlobavatarOptions;
   className?: string;
 };
 
@@ -113,7 +113,7 @@ export function PresenceAvatar({
   state = "online",
   unread,
   label,
-  blobatar,
+  blobavatar,
   className,
 }: PresenceAvatarProps) {
   const presence = PRESENCE[state];
@@ -121,10 +121,10 @@ export function PresenceAvatar({
 
   /*
    * No `background`, so what renders is the silhouette itself on whatever the
-   * page is. A blobatar's body *is* the picture: a disc behind it turns ten
+   * page is. A blobavatar's body *is* the picture: a disc behind it turns ten
    * distinct outlines into ten circles with different fills, which throws away
    * the half of the identity you can read at 24px and across the room. Pass
-   * `blobatar={{ background: "circle" }}` where the layout needs a disc, which
+   * `blobavatar={{ background: "circle" }}` where the layout needs a disc, which
    * is mainly overlapping stacks, where two bare silhouettes would merge into
    * one shape.
    *
@@ -133,7 +133,7 @@ export function PresenceAvatar({
    * on a bounding box that no silhouette reaches into.
    *
    * And it is why the face is drawn slightly larger than its own box. A
-   * blobatar keeps a margin inside its viewBox so that no silhouette can touch
+   * blobavatar keeps a margin inside its viewBox so that no silhouette can touch
    * the frame, which is right for the picture and wrong for anything pinned to
    * a corner of it: the badge ends up floating in a gap with nothing under it,
    * reading as a separate object rather than as a mark on this face. Scaling
@@ -147,9 +147,9 @@ export function PresenceAvatar({
    * is shaped to refuse.
    */
   const face = (
-    <Blobatar
+    <Blobavatar
       name={name}
-      {...blobatar}
+      {...blobavatar}
       /*
        * One element for every state now, where this used to be two. The branch
        * existed because `animate` decides whether the adapter renders an `<img>`
@@ -158,7 +158,7 @@ export function PresenceAvatar({
        * there is nothing left to branch on, and the expression rides on top.
        */
       animate="always"
-      expression={state === "thinking" ? thinking : blobatar?.expression}
+      expression={state === "thinking" ? thinking : blobavatar?.expression}
       // Decorative: the accessible name is on the wrapper, and a picture that
       // announced itself here would be read twice.
       aria-hidden="true"

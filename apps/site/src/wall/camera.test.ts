@@ -140,7 +140,7 @@ describe("what to fetch", () => {
    * - A chunk nobody has written to is never requested. The client reads the
    *   region index, sees no entry, and draws nothing (`source.ts`). This is a
    *   count of chunks a viewport *covers*, not of requests it makes: today's
-   *   wall is 92 blobatars in four chunks, so the far end costs four.
+   *   wall is 92 blobavatars in four chunks, so the far end costs four.
    * - The ones it does ask for are edge-cached now, so the twenty-eighth is not
    *   twenty-eight D1 reads.
    * - Nothing down there needs a name or a seed, only a colour — which is what

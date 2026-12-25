@@ -1,8 +1,8 @@
 import {
   happy, idle, love, mad, sad, scared, shy, sick, sleepy, smug, surprised, thinking,
   unsure, wink,
-} from "blobatar/expression";
-import type { Expression } from "blobatar/expression";
+} from "blobavatar/expression";
+import type { Expression } from "blobavatar/expression";
 
 /**
  * The faces the wall offers.
@@ -31,7 +31,7 @@ export const FACE_NAMES = Object.keys(FACES);
  *
  * Falls back to `idle` rather than throwing, because the name arrives from a
  * cached chunk body that may have been written by a version of the wall that
- * offered a face this one no longer does. A blobatar with the wrong face is a
+ * offered a face this one no longer does. A blobavatar with the wrong face is a
  * blemish; a wall that refuses to draw is an outage.
  */
 export const faceOf = (name: string): Expression => FACES[name] ?? idle;

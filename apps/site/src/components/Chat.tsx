@@ -1,4 +1,4 @@
-import { Blobatar } from "@blobatar/react";
+import { Blobavatar } from "@blobavatar/react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Facepile } from "@/components/ui/facepile";
 import { useNearViewport } from "@/lib/near-viewport";
@@ -42,7 +42,7 @@ function grouped(thread: Message[]) {
 export function Chat() {
   const runs = grouped(THREAD);
   /*
-   * The card is nine inline blobatars — the thread's five, the typing
+   * The card is nine inline blobavatars — the thread's five, the typing
    * indicator's one, and four more in the facepile — which makes it the second
    * heaviest thing on the page after the wall, and it sits two screens down.
    *
@@ -65,7 +65,7 @@ export function Chat() {
         </h2>
         <p className="text-muted mt-4 text-balance leading-relaxed">
           One prop per person, and the string does the rest. The same handle
-          always produces the same blobatar, so whoever you learn in a thread is
+          always produces the same blobavatar, so whoever you learn in a thread is
           who you recognise in the sidebar.
         </p>
       </div>
@@ -105,10 +105,10 @@ export function Chat() {
                   them. The page's own rule cancels the lift, so what you get is
                   the creature breathing and blinking, not the row twitching.
                 */}
-                <Blobatar
+                <Blobavatar
                   name={run[0]!.name}
                   animate="hover"
-                  title={`Blobatar for ${run[0]!.name}`}
+                  title={`Blobavatar for ${run[0]!.name}`}
                   className="size-10 shrink-0"
                 />
 
@@ -138,15 +138,15 @@ export function Chat() {
             {/*
               A typing indicator, because the thread has to end somewhere and an
               unanswered question ends it better than one more message would. It
-              is also the only place on the page where a blobatar stands for
+              is also the only place on the page where a blobavatar stands for
               someone who has not said anything yet, which is the case an avatar
               is most useful in.
             */}
             <div className="flex items-center gap-3">
-              <Blobatar
+              <Blobavatar
                 name="tobias"
                 animate="hover"
-                title="Blobatar for tobias"
+                title="Blobavatar for tobias"
                 className="size-10 shrink-0 opacity-50"
               />
               <div className="text-muted flex items-center gap-2 text-xs">

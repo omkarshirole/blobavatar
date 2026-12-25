@@ -1,7 +1,7 @@
 /// Option resolution and the renderer seam.
 ///
 /// Dart port of the deterministic option-resolution half of
-/// `packages/blobatar/src/render.ts` at blobatar 2.4.0. Pose and elapsed-time
+/// `packages/blobavatar/src/render.ts` at blobavatar 2.4.0. Pose and elapsed-time
 /// motion stay in their own modules.
 library;
 
@@ -22,7 +22,7 @@ enum Backdrop { none, square, circle, squircle }
 /// The options the layout and palette resolution read.
 ///
 /// Expressions are resolved by both static and animated renderers.
-class BlobatarOptions {
+class BlobavatarOptions {
   /// Overrides specific palette entries. Overridden colors bypass the
   /// contrast guarantee.
   final Map<String, String>? palette;
@@ -67,7 +67,7 @@ class BlobatarOptions {
   /// The static pose to apply. Omitted and [idle] are equivalent.
   final Expression? expression;
 
-  const BlobatarOptions({
+  const BlobavatarOptions({
     this.palette,
     this.hue,
     this.tone,
@@ -86,7 +86,7 @@ class BlobatarOptions {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    if (other is! BlobatarOptions) return false;
+    if (other is! BlobavatarOptions) return false;
     return normalize == other.normalize &&
         contrast == other.contrast &&
         hue == other.hue &&
@@ -151,9 +151,9 @@ class Resolved {
 /// [styleDefault] is the style's own backdrop, needed because
 /// `backgroundColor` only joins the contrast chain when a plate is actually
 /// drawn: pushing the body off a color that never reaches the screen would
-/// change the blobatar for nothing.
+/// change the blobavatar for nothing.
 Resolved resolve(String seed,
-    [BlobatarOptions opts = const BlobatarOptions(),
+    [BlobavatarOptions opts = const BlobavatarOptions(),
     Backdrop styleDefault = Backdrop.none]) {
   final String? bg = opts.backgroundColor;
   if (bg != null && bg.isNotEmpty && plateHex(bg) == null) {
@@ -207,26 +207,26 @@ BackdropGeometry? backdropFor(Backdrop? background, Palette p,
   }
 }
 
-/// The blobatar in the pieces a renderer needs.
+/// The blobavatar in the pieces a renderer needs.
 ///
 /// The Dart analogue of `_layout` at 2.4.0 (without the pose half, which is a
 /// later phase): the resolved palette next to the full numeric layout, so
 /// color assertions can read the same numbers a renderer paints.
-BlobatarLayout layoutFor(String name,
-    [BlobatarOptions opts = const BlobatarOptions()]) {
+BlobavatarLayout layoutFor(String name,
+    [BlobavatarOptions opts = const BlobavatarOptions()]) {
   final Resolved r = resolve(name, opts);
-  final BlobatarLayout layout = style.layout(r.t);
+  final BlobavatarLayout layout = style.layout(r.t);
   return opts.expression == null
       ? layout
       : bakePose(layout, opts.expression!.pose);
 }
 
 /// Layout and palette together, for renderers that own the drawing.
-(BlobatarLayout, Palette) partsFor(String name,
-    [BlobatarOptions opts = const BlobatarOptions()]) {
+(BlobavatarLayout, Palette) partsFor(String name,
+    [BlobavatarOptions opts = const BlobavatarOptions()]) {
   final Resolved r = resolve(name, opts);
   final Expression? expression = opts.expression;
-  final BlobatarLayout layout = style.layout(r.t);
+  final BlobavatarLayout layout = style.layout(r.t);
   if (expression == null) return (layout, r.palette);
   return (
     bakePose(layout, expression.pose),

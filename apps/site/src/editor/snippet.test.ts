@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { blobatar, type BlobatarOptions } from "blobatar";
+import { blobavatar, type BlobavatarOptions } from "blobavatar";
 import { snippet, type Api, type Motion, type SnippetInput } from "./snippet";
 import { KEY_ORDER, round3 } from "./axes";
 
@@ -98,9 +98,9 @@ describe("what it emits", () => {
     const string = snip({ api: "string", name: NAME, pinned: {}, motion: false });
 
     expect(react).toContain(`name="${NAME}"`);
-    expect(react).toContain(`from "@blobatar/react"`);
-    expect(string).toContain(`blobatar("${NAME}")`);
-    expect(string).toContain(`from "blobatar"`);
+    expect(react).toContain(`from "@blobavatar/react"`);
+    expect(string).toContain(`blobavatar("${NAME}")`);
+    expect(string).toContain(`from "blobavatar"`);
   });
 
   test("a name that cannot be written as a JSX attribute becomes an expression", () => {
@@ -112,13 +112,13 @@ describe("what it emits", () => {
 
   test("animating says so, in the import as well as the prop", () => {
     const code = snip({ api: "react", name: NAME, pinned: {}, motion: "hover" });
-    expect(code).toContain(`import "blobatar/motion.css"`);
+    expect(code).toContain(`import "blobavatar/motion.css"`);
     expect(code).toContain(`animate="hover"`);
     expect(code).toContain("inline SVG");
   });
 
   test("the string API drops `animate` out loud rather than silently", () => {
-    // `blobatar()` returns static markup whatever it is passed — animation is
+    // `blobavatar()` returns static markup whatever it is passed — animation is
     // an adapter option. Emitting it would be a snippet that lies.
     const code = snip({ api: "string", name: NAME, pinned: {}, motion: "always" });
     expect(code).not.toContain("animate:");
@@ -129,7 +129,7 @@ describe("what it emits", () => {
     const code = snip({ api: "http", name: NAME, pinned: {}, motion: false });
     // Nothing pinned and no motion is a URL and nothing else: a comment
     // explaining a URL that is right there is one nobody reads.
-    expect(code).toBe(`https://blobatar.dev/avatar/${NAME}?gen=2`);
+    expect(code).toBe(`https://your-worker.workers.dev/avatar/${NAME}?gen=2`);
   });
 
   test("a name that needs encoding gets it, since it is a path segment", () => {
@@ -171,7 +171,7 @@ describe("what it emits", () => {
 
   test("an empty name falls back rather than emitting nothing", () => {
     const code = snip({ api: "react", name: "", pinned: {}, motion: false });
-    expect(code).toContain(`name="blobatar"`);
+    expect(code).toContain(`name="blobavatar"`);
   });
 });
 
@@ -196,12 +196,12 @@ describe("every adapter", () => {
   test("each imports its own package, and none imports another's", () => {
     for (const api of FRAMEWORKS) {
       const code = snip({ api, name: NAME, pinned: {}, motion: false });
-      expect(code).toContain(`import { Blobatar } from "@blobatar/${api}";`);
+      expect(code).toContain(`import { Blobavatar } from "@blobavatar/${api}";`);
       for (const other of FRAMEWORKS.filter(f => f !== api))
-        // The specifier, not a prefix of one: `@blobatar/react` opens
-        // `@blobatar/react-native`, so a bare substring check calls a correct
+        // The specifier, not a prefix of one: `@blobavatar/react` opens
+        // `@blobavatar/react-native`, so a bare substring check calls a correct
         // snippet wrong.
-        expect(code).not.toMatch(new RegExp(`@blobatar/${other}(?![\\w-])`));
+        expect(code).not.toMatch(new RegExp(`@blobavatar/${other}(?![\\w-])`));
     }
   });
 
@@ -248,7 +248,7 @@ describe("every adapter", () => {
     // The bug this exists for: `//` beside a JSX element is a comment, and the
     // identical line inside a Vue or Svelte template is *text* — it renders.
     // A snippet that pasted its own annotation onto the page beside the
-    // blobatar would be worse than one with no annotation at all.
+    // blobavatar would be worse than one with no annotation at all.
     for (const api of ["vue", "svelte"] as Api[]) {
       const code = snip({ api, name: NAME, pinned: { shape: 0.14 }, motion: false });
       const markup = code.slice(code.indexOf("</script>"));
@@ -290,7 +290,7 @@ describe("every adapter", () => {
   test("animating says so in every flavor, and imports the stylesheet", () => {
     for (const api of WEB) {
       const code = snip({ api, name: NAME, pinned: {}, motion: "hover" });
-      expect(code).toContain(`import "blobatar/motion.css"`);
+      expect(code).toContain(`import "blobavatar/motion.css"`);
       expect(code).toContain(`animate="hover"`);
     }
   });
@@ -314,15 +314,15 @@ describe("every adapter", () => {
     // loops live in worklets behind `/animated` instead, and `animate` is a
     // boolean the app drives.
     const still = snip({ api: "react-native", name: NAME, pinned: {}, motion: false });
-    expect(still).toContain(`import { Blobatar } from "@blobatar/react-native";`);
+    expect(still).toContain(`import { Blobavatar } from "@blobavatar/react-native";`);
     expect(still).not.toContain("animate");
 
     for (const motion of ["hover", "always"] as Motion[]) {
       const code = snip({ api: "react-native", name: NAME, pinned: {}, motion });
       expect(code).toContain(
-        `import { AnimatedBlobatar } from "@blobatar/react-native/animated";`,
+        `import { AnimatedBlobavatar } from "@blobavatar/react-native/animated";`,
       );
-      expect(code).toContain("<AnimatedBlobatar");
+      expect(code).toContain("<AnimatedBlobavatar");
       expect(code).not.toContain("motion.css");
       // Never the web's spelling, in either mode the tab can be in.
       expect(code).not.toContain(`animate="${motion}"`);
@@ -382,7 +382,7 @@ describe("a narrowed silhouette", () => {
   });
 });
 
-describe("paste it and you get the blobatar that was on screen", () => {
+describe("paste it and you get the blobavatar that was on screen", () => {
   /**
    * The acceptance test, mechanically: take the map the preview was rendering,
    * generate the snippet, parse the object literal back out of it, and render
@@ -405,7 +405,7 @@ describe("paste it and you get the blobatar that was on screen", () => {
     test(`case ${i}`, () => {
       for (const api of ["react", "string"] as Api[]) {
         const code = snip({ api, name: NAME, pinned, motion: "hover" });
-        expect(blobatar(NAME, { traits: pasted(code) })).toBe(blobatar(NAME, { traits: pinned }));
+        expect(blobavatar(NAME, { traits: pasted(code) })).toBe(blobavatar(NAME, { traits: pinned }));
       }
     });
   }
@@ -427,7 +427,7 @@ describe("paste it and you get the blobatar that was on screen", () => {
  * The rest of the panel has no URL spelling by design, which the "named rather
  * than dropped quietly" test above is what covers.
  */
-describe("paste the url and you get the blobatar that was on screen", () => {
+describe("paste the url and you get the blobavatar that was on screen", () => {
   const colours: Record<string, number>[] = [
     {},
     { hue: 0.824 },
@@ -441,14 +441,14 @@ describe("paste the url and you get the blobatar that was on screen", () => {
       const code = snip({ api: "http", name: NAME, pinned, motion: false });
       const url = new URL(code.slice(code.lastIndexOf("https://")));
       const q = url.searchParams;
-      const opts: BlobatarOptions = {};
+      const opts: BlobavatarOptions = {};
       if (q.has("hue")) opts.hue = Number(q.get("hue"));
       if (q.has("tone")) opts.tone = Number(q.get("tone"));
 
       expect(q.get("gen")).toBe("2");
       expect(
-        blobatar(decodeURIComponent(url.pathname.replace("/avatar/", "")), opts),
-      ).toBe(blobatar(NAME, { traits: pinned }));
+        blobavatar(decodeURIComponent(url.pathname.replace("/avatar/", "")), opts),
+      ).toBe(blobavatar(NAME, { traits: pinned }));
     });
   }
 });

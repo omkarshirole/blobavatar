@@ -94,7 +94,7 @@ export async function verify(check, label, m) {
 
   /* F — the picture actually followed the name.
      Every check above is about what *survives* a prop change, and every one of
-     them would pass just as well against a blobatar that had stopped
+     them would pass just as well against a blobavatar that had stopped
      re-rendering: the element is still there, the excursion is still on it, the
      driver is still running. This is the other half, and it is the half a
      reactivity mistake breaks. `<Show>` in the Solid adapter is exactly the
@@ -121,7 +121,7 @@ export async function verify(check, label, m) {
     m.container.querySelector("svg") ? "still mounted" : "unmounted",
   );
 
-  /* H — a static blobatar is an `<img>`, which has no eyes to move. The binding
+  /* H — a static blobavatar is an `<img>`, which has no eyes to move. The binding
      must not start a driver on one.
      Asked about `--mo-track-x` rather than about the excursion, because the two
      say different things. The excursion is a declaration the caller asked for
@@ -130,7 +130,7 @@ export async function verify(check, label, m) {
      that cannot change. */
   const aimed = m.img && m.img.style.getPropertyValue("--mo-track-x");
   check(
-    at("H", "no driver on a static blobatar"),
+    at("H", "no driver on a static blobavatar"),
     !!m.img && !aimed,
     m.img ? (aimed ? `a driver is writing ${aimed}` : "no driver") : "no <img> rendered",
   );

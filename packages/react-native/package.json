@@ -1,7 +1,7 @@
 {
-  "name": "@blobatar/react-native",
+  "name": "@blobavatar/react-native",
   "version": "2.8.0",
-  "description": "React Native and Expo adapter for blobatar. Deterministic geometric avatars.",
+  "description": "React Native and Expo adapter for blobavatar. Deterministic geometric avatars.",
   "type": "module",
   "files": [
     "dist",
@@ -25,7 +25,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "//sideEffects": "No `*.css` entry, unlike every other adapter. Those carry one so a bundler cannot drop `import \"blobatar/motion.css\"`; there is no motion layer on this platform and no stylesheet to protect, so the field would be guarding nothing.",
+  "//sideEffects": "No `*.css` entry, unlike every other adapter. Those carry one so a bundler cannot drop `import \"blobavatar/motion.css\"`; there is no motion layer on this platform and no stylesheet to protect, so the field would be guarding nothing.",
   "scripts": {
     "build": "bun scripts/build.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -33,16 +33,16 @@
     "//prepack": "See the same note in `packages/react/package.json`. It matters more here than anywhere: this package's first release cannot go out through `release.yml` at all, because npm will not register a trusted publisher for a name that does not exist yet, so its very first publish is a manual one, which is precisely the run with no turbo ordering in front of it.",
     "prepack": "bun run build"
   },
-  "//peerDependencies": "`blobatar` is pinned to an exact major for the reason `packages/react/package.json` spells out: under ADR-0008 the major names the generation, so a mixed pair is the wrong picture rather than a version skew, and `packages/harness` asserts the range rather than trusting release tooling with it. The three React Native peers are the opposite case and take ranges: `react-native-svg`'s majors are its own, not blobatar's generations, so a caret is correct there. The floors are the New Architecture's, which is the only architecture current React Native has, and a lower floor would be a configuration nobody here can test and everybody would be asked to support.",
+  "//peerDependencies": "`blobavatar` is pinned to an exact major for the reason `packages/react/package.json` spells out: under ADR-0008 the major names the generation, so a mixed pair is the wrong picture rather than a version skew, and `packages/harness` asserts the range rather than trusting release tooling with it. The three React Native peers are the opposite case and take ranges: `react-native-svg`'s majors are its own, not blobavatar's generations, so a caret is correct there. The floors are the New Architecture's, which is the only architecture current React Native has, and a lower floor would be a configuration nobody here can test and everybody would be asked to support.",
   "peerDependencies": {
-    "blobatar": "2.x",
+    "blobavatar": "2.x",
     "react": ">=18",
     "react-native": ">=0.76",
     "react-native-reanimated": ">=4",
     "react-native-svg": ">=15",
     "react-native-worklets": ">=0.5"
   },
-  "//peerDependenciesMeta": "Reanimated and worklets are optional because only `@blobatar/react-native/animated` imports them. A consumer drawing still or morphing blobatars installs neither, which is the whole reason the idle layer sits behind a subpath rather than at the package root. They are a pair rather than one dependency: Reanimated 4 moved worklets into their own package, and the Babel plugin that compiles them lives in the second one. The ranges are deliberately wide and are NOT what actually decides whether an install works: `react-native-worklets` ships a JavaScript half and a native half that must match exactly, and on Expo the native half is whatever the SDK compiled into the app binary. A version this manifest happily accepts still throws `Mismatch between JavaScript part and native part` at runtime. `npx expo install` is what resolves that for a consumer, and no peer range can.",
+  "//peerDependenciesMeta": "Reanimated and worklets are optional because only `@blobavatar/react-native/animated` imports them. A consumer drawing still or morphing blobavatars installs neither, which is the whole reason the idle layer sits behind a subpath rather than at the package root. They are a pair rather than one dependency: Reanimated 4 moved worklets into their own package, and the Babel plugin that compiles them lives in the second one. The ranges are deliberately wide and are NOT what actually decides whether an install works: `react-native-worklets` ships a JavaScript half and a native half that must match exactly, and on Expo the native half is whatever the SDK compiled into the app binary. A version this manifest happily accepts still throws `Mismatch between JavaScript part and native part` at runtime. `npx expo install` is what resolves that for a consumer, and no peer range can.",
   "peerDependenciesMeta": {
     "react-native-reanimated": {
       "optional": true
@@ -59,7 +59,7 @@
     "@babel/preset-typescript": "^7.26.0",
     "@types/babel__core": "^7.20.5",
     "@types/react": "^19",
-    "blobatar": "workspace:*",
+    "blobavatar": "workspace:*",
     "react": "^19",
     "react-native": "0.81.4",
     "react-native-reanimated": "~4.1.0",
@@ -67,7 +67,7 @@
     "react-native-worklets": "0.5.1"
   },
   "keywords": [
-    "blobatar",
+    "blobavatar",
     "avatar",
     "identicon",
     "react-native",
@@ -76,13 +76,13 @@
     "deterministic"
   ],
   "license": "MIT",
-  "author": "Alain",
+  "author": "Omkar Shirole",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Alain00/blobatar.git",
+    "url": "git+https://github.com/omkarshirole/blobavatar.git",
     "directory": "packages/react-native"
   },
-  "homepage": "https://github.com/Alain00/blobatar#readme",
-  "bugs": "https://github.com/Alain00/blobatar/issues",
+  "homepage": "https://github.com/omkarshirole/blobavatar#readme",
+  "bugs": "https://github.com/omkarshirole/blobavatar/issues",
   "//check": "No `bun run build` here. The build is a turbo task that `check` depends on, so it runs once for the whole workspace before any check reads a `dist`. A check that rebuilt its own package would delete `dist` out from under a concurrent check in another one."
 }

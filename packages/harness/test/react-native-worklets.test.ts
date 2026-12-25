@@ -1,11 +1,11 @@
 /**
  * The worklet copy of the idle layer agrees with the original.
  *
- * `@blobatar/react-native/animated` runs its loops on the UI thread, and a
+ * `@blobavatar/react-native/animated` runs its loops on the UI thread, and a
  * worklet cannot call an imported function: `react-native-worklets` moves a
  * function across by capturing its source and its closed-over values, so
  * anything it calls has to be in that source. The loops therefore exist twice,
- * in `blobatar/idle` and in the adapter's `src/worklets.ts`, which is the
+ * in `blobavatar/idle` and in the adapter's `src/worklets.ts`, which is the
  * duplication ADR-0009 is written to prevent everywhere else in this repo.
  *
  * This file is the price of the exception. It runs both versions over a sweep
@@ -27,9 +27,9 @@
  */
 
 import { describe, expect, test } from "bun:test";
-import { idleAt, idleSeeds, idleTransforms } from "blobatar/idle";
-import { lerpPose, poseTransforms, _posed } from "blobatar/internal";
-import { happy, mad, thinking } from "blobatar/expression";
+import { idleAt, idleSeeds, idleTransforms } from "blobavatar/idle";
+import { lerpPose, poseTransforms, _posed } from "blobavatar/internal";
+import { happy, mad, thinking } from "blobavatar/expression";
 import {
   bobT,
   breatheT,
@@ -43,7 +43,7 @@ import {
 /**
  * Imported by path rather than by package name, and deliberately.
  *
- * There is no `./worklets` subpath on `@blobatar/react-native` and there should
+ * There is no `./worklets` subpath on `@blobavatar/react-native` and there should
  * not be one: it is not API, it exists so this file can reach it. What the
  * published artifact needs proving about it is a different fact anyway, and one
  * a test cannot see, which is that the Babel plugin actually ran. That is

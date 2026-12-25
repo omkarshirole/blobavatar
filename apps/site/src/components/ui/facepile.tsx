@@ -1,13 +1,13 @@
-import { Blobatar } from "@blobatar/react";
+import { Blobavatar } from "@blobavatar/react";
 import { cn } from "@/lib/utils";
 
 /**
  * Overlapping avatars with an overflow count — shadcn's AvatarGroup, except the
  * fallback problem it exists to solve does not exist here. There is no image to
- * fail and no initials to fall back to: a blobatar is the fallback, which is
+ * fail and no initials to fall back to: a blobavatar is the fallback, which is
  * why this is twenty lines rather than a component per layer.
  *
- * `background="circle"` and the ring are one decision. Blobatars are
+ * `background="circle"` and the ring are one decision. Blobavatars are
  * transparent-backdrop silhouettes, so overlapping them directly merges two
  * blobs into one shape; a solid disc separated from the disc behind it by a
  * ring in the surface colour is what makes the stack read as a stack. That ring
@@ -26,7 +26,7 @@ export function Facepile({
   return (
     <div className={cn("flex items-center", className)}>
       {names.map((name) => (
-        <Blobatar
+        <Blobavatar
           key={name}
           name={name}
           background="circle"

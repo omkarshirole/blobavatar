@@ -1,5 +1,5 @@
 /**
- * `/components` — the things you can build out of a blobatar, each one
+ * `/components` — the things you can build out of a blobavatar, each one
  * installable.
  *
  * ## What this page is for
@@ -20,7 +20,7 @@
  * this site's palette.
  */
 import { useEffect, useState, type ReactNode } from "react";
-import type { BlobatarOptions } from "blobatar";
+import type { BlobavatarOptions } from "blobavatar";
 import { AgentList, type Agent } from "@/components/ui/agent-list";
 import { Sidebar, SidebarContent, SidebarProvider } from "@/components/ui/sidebar";
 import { GroupChat, type ChatMessage } from "@/components/ui/group-chat";
@@ -55,14 +55,14 @@ export function Components() {
         href="/"
         className="text-muted hover:text-ink text-sm underline underline-offset-4 transition-colors"
       >
-        ← blobatar
+        ← blobavatar
       </a>
 
       <h1 className="mt-10 text-[clamp(2rem,6vw,3.25rem)] leading-[1.05] font-medium tracking-[-0.04em]">
         Components
       </h1>
       <p className="text-muted mt-5 max-w-2xl text-balance leading-relaxed">
-        Five pieces of interface built on blobatar, each one a shadcn registry
+        Five pieces of interface built on blobavatar, each one a shadcn registry
         item. The generator stays in the packages, so the faces keep their
         guarantee; what gets copied into your project is the composition, which
         is the part you will want to edit.
@@ -203,7 +203,7 @@ function ShowcaseSection({
    *
    * This page is prerendered, so every heading, blurb and install command is in
    * the HTML for whoever does not run JavaScript. The demos are not: four of
-   * them come to around forty blobatars, and the two costs of putting that in
+   * them come to around forty blobavatars, and the two costs of putting that in
    * the document are the same two the landing page's wall taught. A bigger
    * document delays the first paint it was supposed to help, and everything
    * rendered on mount lands inside the window Total Blocking Time measures.
@@ -259,7 +259,7 @@ function ShowcaseSection({
  * rather than ten.
  *
  * A list of positions narrows the shape axis to what it names and lets each
- * name pick among them, so these faces are as per-seed as any other blobatar,
+ * name pick among them, so these faces are as per-seed as any other blobavatar,
  * read against a shorter list. See `TraitOverrides` in the library.
  *
  * Worth showing here rather than only in the editor, because narrowing is what
@@ -275,7 +275,7 @@ function ShowcaseSection({
  * about which silhouettes belong in your product, they just forward whatever
  * this is to every face they draw.
  */
-const HOUSE: BlobatarOptions = {
+const HOUSE: BlobavatarOptions = {
   traits: { shape: [0.11, 0.54, 0.99] }, // round, boxy, triangle
 };
 
@@ -301,7 +301,7 @@ function PresenceAvatarDemo() {
             name={name}
             state={state}
             unread={unread}
-            blobatar={HOUSE}
+            blobavatar={HOUSE}
             className="size-12"
           />
           {/* The state under the face, because the whole point of this row is
@@ -343,7 +343,7 @@ function AgentListDemo() {
         className="border-line h-auto w-64 rounded-xl border py-2"
       >
         <SidebarContent>
-          <AgentList agents={AGENTS} activeName="planner" blobatar={HOUSE} />
+          <AgentList agents={AGENTS} activeName="planner" blobavatar={HOUSE} />
         </SidebarContent>
       </Sidebar>
     </SidebarProvider>
@@ -364,7 +364,7 @@ function PasswordFieldDemo() {
   return (
     <div className="flex justify-center py-4">
       <PasswordField
-        name="alain00"
+        name="omkar"
         label="Password"
         placeholder="Type something, then press Show"
       />
@@ -419,7 +419,7 @@ function UserTableDemo() {
     },
   ];
 
-  return <UserTable users={USERS} caption="Workspace members" blobatar={HOUSE} />;
+  return <UserTable users={USERS} caption="Workspace members" blobavatar={HOUSE} />;
 }
 
 function GroupChatDemo() {
@@ -443,7 +443,7 @@ function GroupChatDemo() {
       extra={12}
       messages={MESSAGES}
       typing="tobias"
-      blobatar={HOUSE}
+      blobavatar={HOUSE}
     />
   );
 }

@@ -32,7 +32,7 @@ describe("the shadcn registry", () => {
   /**
    * The pair, not either half.
    *
-   * `@blobatar/react` pins `blobatar` to an exact major — the two are one
+   * `@blobavatar/react` pins `blobavatar` to an exact major — the two are one
    * release — so an item that installs the adapter and leaves core to whatever
    * a consumer already had is the mixed-generation install that range exists to
    * prevent, and npm reports it as a peer warning nobody reads.
@@ -40,8 +40,8 @@ describe("the shadcn registry", () => {
   test("a React item installs both packages or neither", () => {
     for (const item of registry.items) {
       const deps: string[] = item.dependencies ?? [];
-      if (!deps.some(dep => dep.startsWith("@blobatar/"))) continue;
-      expect(deps).toContain("blobatar");
+      if (!deps.some(dep => dep.startsWith("@blobavatar/"))) continue;
+      expect(deps).toContain("blobavatar");
     }
   });
 
@@ -77,7 +77,7 @@ describe("the shadcn registry", () => {
     for (const pm of MANAGERS) {
       const command = installFor("react", pm);
       if (pm === "shadcn") expect(command).toBe(SHADCN_ADD);
-      else expect(command).toContain("blobatar @blobatar/react");
+      else expect(command).toContain("blobavatar @blobavatar/react");
     }
   });
 });

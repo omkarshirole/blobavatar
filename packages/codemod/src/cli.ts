@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * `bunx blobatar-codemod [paths…]`
+ * `bunx blobavatar-codemod [paths…]`
  *
  * Walks the given paths (the working directory by default), rewrites every
- * `@blobatar/react` and `@blobatar/vue` specifier it finds, and prints what it
+ * `@blobavatar/react` and `@blobavatar/vue` specifier it finds, and prints what it
  * touched. `--dry-run` prints without writing.
  *
  * It deliberately does **not** edit `package.json` dependency *versions* or run
- * an install. Adding `@blobatar/react` to a project is one command the consumer
+ * an install. Adding `@blobavatar/react` to a project is one command the consumer
  * should run themselves, in their own package manager — a codemod that installs
  * things is a codemod people are right to be wary of.
  */
@@ -46,7 +46,7 @@ let rewrites = 0;
 for (const root of roots) {
   const info = await stat(root).catch(() => null);
   if (!info) {
-    console.error(`blobatar-codemod: no such path: ${root}`);
+    console.error(`blobavatar-codemod: no such path: ${root}`);
     process.exitCode = 1;
     continue;
   }
@@ -66,13 +66,13 @@ for (const root of roots) {
 }
 
 if (files === 0) {
-  console.log("Nothing to migrate — no `blobatar/react` or `blobatar/vue` specifiers found.");
+  console.log("Nothing to migrate — no `blobavatar/react` or `blobavatar/vue` specifiers found.");
 } else {
   console.log(
     `\n${dryRun ? "Would rewrite" : "Rewrote"} ${rewrites} specifier${rewrites === 1 ? "" : "s"} across ${files} file${files === 1 ? "" : "s"}.`,
   );
   if (!dryRun) {
     console.log("\nNext, add the adapters you use — the codemod does not install for you:");
-    console.log("  bun add @blobatar/react   # and/or @blobatar/vue");
+    console.log("  bun add @blobavatar/react   # and/or @blobavatar/vue");
   }
 }

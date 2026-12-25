@@ -12,7 +12,7 @@ export function App() {
         <WallSection />
         {/*
           After the wall, and the order is the argument: the wall claims the
-          blobatars are all different, the chat shows what that difference is
+          blobavatars are all different, the chat shows what that difference is
           *for*. Reversed, the chat is a screenshot of an app you have no reason
           to care about yet.
         */}

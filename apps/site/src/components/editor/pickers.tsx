@@ -1,5 +1,5 @@
-import { Blobatar } from "@blobatar/react";
-import { palette, type TraitOverrides } from "blobatar";
+import { Blobavatar } from "@blobavatar/react";
+import { palette, type TraitOverrides } from "blobavatar";
 import { TONES, toggleShape, toggleTone } from "@/editor/axes";
 import { SHAPES } from "@/shapes";
 import { cn } from "@/lib/utils";
@@ -37,7 +37,7 @@ const AUTO = "auto";
  * `auto` is *not* the same as selecting all ten, which is worth knowing before
  * someone tries it: ten selected is an even spread over the roster, while
  * `auto` is the library's own bands, and those are deliberately unequal — a
- * round blobatar is common and a triangle is rare. Both are reasonable things
+ * round blobavatar is common and a triangle is rare. Both are reasonable things
  * to want and only one of them is the default.
  */
 export function ShapePicker({
@@ -82,7 +82,7 @@ export function ShapePicker({
 /**
  * One silhouette, rendered as itself — the hero's `ShapeTile`, kept separate
  * rather than shared because the two differ in exactly the way that matters:
- * that one carries a whole `BlobatarOptions` (hue, pose, background) and this
+ * that one carries a whole `BlobavatarOptions` (hue, pose, background) and this
  * one carries a trait map. Merging them would mean a component that takes both.
  *
  * Static `<img>`s deliberately. Seven live SVG trees beside a preview that is
@@ -126,7 +126,7 @@ function Tile({
           ✓
         </span>
       )}
-      <Blobatar
+      <Blobavatar
         name={name || " "}
         traits={traits}
         alt=""

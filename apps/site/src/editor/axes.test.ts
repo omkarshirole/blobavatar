@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { traits as reader } from "blobatar";
+import { traits as reader } from "blobavatar";
 import {
   AXES,
   SHAPES,
@@ -55,7 +55,7 @@ describe("the bands copied out of the library", () => {
 
   test("a pinned value survives the round trip the panel puts it through", () => {
     // Pinning rounds; the library clamps. If either moved the number, the
-    // snippet would state something the blobatar disagrees with.
+    // snippet would state something the blobavatar disagrees with.
     for (const v of [0, 0.001, 0.5, 0.999]) {
       expect(reader(NAME, true, { "eye.gap": round3(v) })("eye.gap")).toBe(v);
     }
@@ -235,7 +235,7 @@ describe("reading the clamp back", () => {
     }
   });
 
-  test("the reported position is the one the blobatar was actually drawn at", () => {
+  test("the reported position is the one the blobavatar was actually drawn at", () => {
     // The readback is arithmetic over the library's ranges, so it can drift
     // from them. This is what notices: pinning the *resolved* position has to
     // produce the same geometry, because at that value nothing needs clamping.

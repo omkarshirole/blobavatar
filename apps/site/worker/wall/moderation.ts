@@ -109,7 +109,7 @@ export type Refusal = "empty" | "long" | "charset" | "blocked";
  * Returns the *trimmed* name rather than mutating in place, because what gets
  * stored and what was typed must be the same string in every other respect: a
  * server that silently rewrites a name is a server that shows somebody a
- * blobatar seeded from a string they did not type, and on a wall whose whole
+ * blobavatar seeded from a string they did not type, and on a wall whose whole
  * argument is that the avatar is a pure function of the name, that is the one
  * unacceptable bug.
  */

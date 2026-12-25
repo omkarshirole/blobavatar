@@ -14,15 +14,15 @@
  * a document that changes on deploys.
  *
  * The origin is this site's, not the request's — a file cannot know who asked.
- * That is correct for blobatar.dev and is the one difference from the copy
+ * That is correct for omkarshirole.github.io/blobavatar and is the one difference from the copy
  * `apps/api` serves, which derives it per request so a fork's generated client
  * calls the fork.
  */
 import { openapi } from "../api/src/openapi";
-import { ORIGIN } from "./origin";
+import { API_ORIGIN } from "./origin";
 
 export const OPENAPI_PATH = Bun.fileURLToPath(new URL("./public/openapi.json", import.meta.url));
 
 export async function writeOpenApi() {
-  await Bun.write(OPENAPI_PATH, `${JSON.stringify(openapi(ORIGIN), null, 2)}\n`);
+  await Bun.write(OPENAPI_PATH, `${JSON.stringify(openapi(API_ORIGIN), null, 2)}\n`);
 }

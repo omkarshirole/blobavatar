@@ -194,13 +194,13 @@ export function withinReach(x: number, y: number, occupied: Occupied): boolean {
 /**
  * Where the wall starts.
  *
- * Nothing is seeded — the first blobatar is placed by a person, not by a
+ * Nothing is seeded — the first blobavatar is placed by a person, not by a
  * migration — so an empty wall is a state these rules have to express rather
  * than one the schema hides. It lasts exactly one placement, and it is the only
  * time reach means nothing, because there is nothing to be in reach of.
  *
  * The first cell is the origin by rule, which is what anchors the coordinate
- * system to the first blobatar rather than to an arbitrary zero. On an empty
+ * system to the first blobavatar rather than to an arbitrary zero. On an empty
  * wall the client therefore has exactly one placeable cell to offer, dead
  * centre, and no explaining to do.
  */

@@ -1,24 +1,24 @@
 import { expect, test } from "bun:test";
-import { blobatar as blobatar2 } from "blobatar/blob";
-import { blobatar as blobatar1 } from "blobatar-v1/blob";
-import { happy } from "blobatar/expression";
+import { blobavatar as blobavatar2 } from "blobavatar/blob";
+import { blobatar as blobavatar1 } from "blobavatar-v1/blob";
+import { happy } from "blobavatar/expression";
 import { avatar } from "./avatar";
 
-const ORIGIN = "https://blobatar.dev";
+const ORIGIN = "https://blobavatar.test";
 const get = (path: string, init?: RequestInit) => avatar(new Request(ORIGIN + path, init));
 
 test("a name renders the same markup the library would", async () => {
   const res = get("/avatar/alain00");
   expect(res.status).toBe(200);
   expect(res.headers.get("content-type")).toBe("image/svg+xml; charset=utf-8");
-  expect(await res.text()).toBe(blobatar2("alain00"));
+  expect(await res.text()).toBe(blobavatar2("alain00"));
 });
 
 test("parameters reach the renderer", async () => {
   expect(await get("/avatar/alain?size=64&background=squircle").text())
-    .toBe(blobatar2("alain", { size: 64, background: "squircle" }));
+    .toBe(blobavatar2("alain", { size: 64, background: "squircle" }));
   expect(await get("/avatar/alain?expression=happy").text())
-    .toBe(blobatar2("alain", { expression: happy }));
+    .toBe(blobavatar2("alain", { expression: happy }));
 });
 
 test("the endpoint is deterministic across requests", async () => {
@@ -116,7 +116,7 @@ test("an unversioned URL renders gen2, and says so only for a day", async () => 
   expect(res.headers.get("cache-control")).toBe(
     "public, max-age=86400, stale-while-revalidate=2592000",
   );
-  expect(await res.text()).toBe(blobatar2("alain"));
+  expect(await res.text()).toBe(blobavatar2("alain"));
 });
 
 test("pinning gen2 renders the default, cached forever", async () => {
@@ -136,26 +136,26 @@ test("gen composes with every other parameter", async () => {
     .toBe(await get("/avatar/alain?size=64&expression=happy").text());
 });
 
-test("blobatars are embeddable cross-origin", () => {
+test("blobavatars are embeddable cross-origin", () => {
   expect(get("/avatar/alain").headers.get("access-control-allow-origin")).toBe("*");
 });
 
 test("unicode and email names round-trip through the path", async () => {
   expect(await get("/avatar/alain%40example.com").text())
-    .toBe(blobatar2("alain@example.com"));
-  expect(await get("/avatar/%F0%9F%A6%8A").text()).toBe(blobatar2("🦊"));
+    .toBe(blobavatar2("alain@example.com"));
+  expect(await get("/avatar/%F0%9F%A6%8A").text()).toBe(blobavatar2("🦊"));
 });
 
 test("gen 1 renders the v1 package, and is cached forever", async () => {
   const res = get("/avatar/nova?gen=1");
-  expect(await res.text()).toBe(blobatar1("nova"));
+  expect(await res.text()).toBe(blobavatar1("nova"));
   expect(res.headers.get("cache-control")).toBe("public, max-age=31536000, immutable");
 });
 
 test("gen 2 renders gen 2, and is cached forever", async () => {
   const res = get("/avatar/nova?gen=2");
   const svg = await res.text();
-  expect(svg).toBe(blobatar2("nova"));
+  expect(svg).toBe(blobavatar2("nova"));
   // `nova` rather than `alain`, because a third of seeds render byte-identical
   // under both — a round with room for its eyes is drawn by the same arithmetic
   // in either vocabulary, and gen2 does not move it for the sake of moving it.

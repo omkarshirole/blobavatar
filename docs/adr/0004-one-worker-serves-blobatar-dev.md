@@ -9,7 +9,7 @@ on the same Worker. `apps/site` is now the single deployable for the domain.
 The endpoint began on its own hostname because Cloudflare is materially cheaper
 than Vercel for it — $0.30 against $2.00 per million requests, on a workload
 where requests are the only line item that is not a rounding error. Generation
-measures 12µs and a blobatar is 357 bytes gzipped, so compute and transfer both
+measures 12µs and a blobavatar is 357 bytes gzipped, so compute and transfer both
 disappear inside the included allowances.
 
 `blobatar.dev/avatar/<name>` is a better URL than `img.blobatar.dev/<name>.svg`
@@ -40,7 +40,7 @@ which is exactly the kind of bug worth spending a migration to never have.
 `apps/site` builds to twelve static files and under a megabyte. Workers static
 assets serve that **free and unmetered**, and `run_worker_first` scopes the
 Worker to `/avatar/*`, so reading the landing page costs nothing and only a
-rendered blobatar is billed. `html_handling: "auto-trailing-slash"` reproduces
+rendered blobavatar is billed. `html_handling: "auto-trailing-slash"` reproduces
 what `cleanUrls` did in `vercel.json`, so `/editor` still resolves and shared
 links keep working.
 
@@ -101,7 +101,7 @@ irreversible until they do.
    nothing per request.
 5. Rate-limiting rule scoped to `/avatar/*`, and a spend cap.
 6. Enable Web Analytics on the zone, replacing what `@vercel/analytics` did.
-7. Once settled: delete the `blobatar-img` Worker and the `img.blobatar.dev`
+7. Once settled: delete the `blobavatar-img` Worker and the `img.blobatar.dev`
    record, or leave a Redirect Rule there if the hostname was shared anywhere.
 
 **Revisit when** the endpoint's traffic stops looking like the site's — if

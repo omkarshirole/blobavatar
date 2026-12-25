@@ -1,18 +1,18 @@
-/// Lifecycle-safe animated blobatar widget.
+/// Lifecycle-safe animated blobavatar widget.
 library;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 
-import 'package:blobatar/blobatar.dart' as core;
+import 'package:blobavatar/blobavatar.dart' as core;
 
 import 'animated_painter.dart';
 import 'animated_renderer.dart';
 import 'path.dart' show colorFromHex;
-import 'widget.dart' show Blobatar;
+import 'widget.dart' show Blobavatar;
 
 /// How ambient motion is activated.
-enum BlobatarAnimation {
+enum BlobavatarAnimation {
   /// Breathe, bob, blink, and saccades ramp in while a mouse hovers the widget.
   hover,
 
@@ -32,14 +32,14 @@ class _CoreCurve extends Curve {
 const _CoreCurve _ambientCurve = _CoreCurve(core.easeOut);
 const _CoreCurve _hoverCurve = _CoreCurve(core.hoverEase);
 
-/// A blobatar with elapsed-time idle motion and expression morphing.
+/// A blobavatar with elapsed-time idle motion and expression morphing.
 ///
 /// The deterministic loops use one shared monotonic clock, so widgets mounted
 /// later join the same seeded phase rather than starting a new synchronized
 /// crowd. Flutter's ticker lifecycle automatically follows [TickerMode]; set
 /// [active] to false when an app's visibility model knows a list item is off
 /// screen. Reduced motion is honored through `MediaQuery.disableAnimations`.
-class AnimatedBlobatar extends StatefulWidget {
+class AnimatedBlobavatar extends StatefulWidget {
   /// The public identity used to derive deterministic traits and motion.
   final String name;
 
@@ -47,13 +47,13 @@ class AnimatedBlobatar extends StatefulWidget {
   final double? size;
 
   /// Generation, palette, backdrop, trait, and expression options.
-  final core.BlobatarOptions options;
+  final core.BlobavatarOptions options;
 
   /// The optional assistive-technology label for this image.
   final String? semanticLabel;
 
   /// Whether ambient motion reacts to hover or remains continuously active.
-  final BlobatarAnimation animation;
+  final BlobavatarAnimation animation;
 
   /// Whether controllers may tick and animated frames may be painted.
   final bool active;
@@ -61,23 +61,23 @@ class AnimatedBlobatar extends StatefulWidget {
   /// Whether `MediaQuery.disableAnimations` selects the static rendering path.
   final bool respectReducedMotion;
 
-  /// Creates a deterministic animated blobatar.
-  const AnimatedBlobatar({
+  /// Creates a deterministic animated blobavatar.
+  const AnimatedBlobavatar({
     super.key,
     required this.name,
     this.size,
-    this.options = const core.BlobatarOptions(),
+    this.options = const core.BlobavatarOptions(),
     this.semanticLabel,
-    this.animation = BlobatarAnimation.hover,
+    this.animation = BlobavatarAnimation.hover,
     this.active = true,
     this.respectReducedMotion = true,
   });
 
   @override
-  State<AnimatedBlobatar> createState() => _AnimatedBlobatarState();
+  State<AnimatedBlobavatar> createState() => _AnimatedBlobavatarState();
 }
 
-class _AnimatedBlobatarState extends State<AnimatedBlobatar>
+class _AnimatedBlobavatarState extends State<AnimatedBlobavatar>
     with TickerProviderStateMixin {
   late final AnimationController _clockPulse;
   late final AnimationController _ambient;
@@ -85,7 +85,7 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
   late final AnimationController _morph;
   late final Listenable _repaint;
 
-  late AnimatedBlobatarRenderer _renderer;
+  late AnimatedBlobavatarRenderer _renderer;
   late core.Pose _fromPose;
   late core.Pose _toPose;
   late String _fromHead;
@@ -115,7 +115,7 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
     _renderer = _makeRenderer(widget);
     _cutTo(widget.options.expression);
     _ambient.value =
-        widget.active && widget.animation == BlobatarAnimation.always ? 1 : 0;
+        widget.active && widget.animation == BlobavatarAnimation.always ? 1 : 0;
     for (final AnimationController controller in [
       _ambient,
       _hover,
@@ -139,10 +139,10 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
   }
 
   @override
-  void didUpdateWidget(covariant AnimatedBlobatar oldWidget) {
+  void didUpdateWidget(covariant AnimatedBlobavatar oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final core.BlobatarOptions oldBase = _withoutExpression(oldWidget.options);
-    final core.BlobatarOptions newBase = _withoutExpression(widget.options);
+    final core.BlobavatarOptions oldBase = _withoutExpression(oldWidget.options);
+    final core.BlobavatarOptions newBase = _withoutExpression(widget.options);
     final bool identityChanged =
         oldWidget.name != widget.name || oldBase != newBase;
 
@@ -167,8 +167,8 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
     }
   }
 
-  AnimatedBlobatarRenderer _makeRenderer(AnimatedBlobatar value) =>
-      AnimatedBlobatarRenderer(
+  AnimatedBlobavatarRenderer _makeRenderer(AnimatedBlobavatar value) =>
+      AnimatedBlobavatarRenderer(
         name: value.name,
         options: _withoutExpression(value.options),
       );
@@ -233,7 +233,7 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
       return;
     }
     final double target =
-        widget.animation == BlobatarAnimation.always || _hovered ? 1 : 0;
+        widget.animation == BlobavatarAnimation.always || _hovered ? 1 : 0;
     _ambient.animateTo(target, curve: _ambientCurve);
     _syncClock();
   }
@@ -246,7 +246,7 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
           value ? core.hoverEnterMilliseconds : core.hoverExitMilliseconds,
     );
     _hover.animateTo(value ? 1 : 0, curve: _hoverCurve);
-    if (widget.animation == BlobatarAnimation.hover) {
+    if (widget.animation == BlobavatarAnimation.hover) {
       _ambient.animateTo(value ? 1 : 0, curve: _ambientCurve);
     }
     _syncClock();
@@ -257,7 +257,7 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
     final core.Pose pose = _currentPose;
     final bool needsClock = widget.active &&
         !_reducedMotion &&
-        (widget.animation == BlobatarAnimation.always ||
+        (widget.animation == BlobavatarAnimation.always ||
             _hovered ||
             _ambient.isAnimating ||
             _ambient.value > 0 ||
@@ -272,13 +272,13 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
     }
   }
 
-  AnimatedBlobatarFrame _frame() {
+  AnimatedBlobavatarFrame _frame() {
     final core.Pose pose = _currentPose;
     final double elapsed =
         SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds /
             Duration.microsecondsPerMillisecond;
     final double amplitude = _ambient.value;
-    return AnimatedBlobatarFrame(
+    return AnimatedBlobavatarFrame(
       motion: core.motionAt(
         _renderer.motionSeeds,
         elapsed,
@@ -296,7 +296,7 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
   @override
   Widget build(BuildContext context) {
     if (_reducedMotion || !widget.active) {
-      return Blobatar(
+      return Blobavatar(
         name: widget.name,
         size: widget.size,
         options: widget.options,
@@ -304,7 +304,7 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
       );
     }
 
-    final AnimatedBlobatarPainter painter = AnimatedBlobatarPainter(
+    final AnimatedBlobavatarPainter painter = AnimatedBlobavatarPainter(
       renderer: _renderer,
       frameBuilder: _frame,
       repaint: _repaint,
@@ -341,8 +341,8 @@ class _AnimatedBlobatarState extends State<AnimatedBlobatar>
   }
 }
 
-core.BlobatarOptions _withoutExpression(core.BlobatarOptions options) =>
-    core.BlobatarOptions(
+core.BlobavatarOptions _withoutExpression(core.BlobavatarOptions options) =>
+    core.BlobavatarOptions(
       palette: options.palette,
       hue: options.hue,
       tone: options.tone,

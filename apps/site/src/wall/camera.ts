@@ -39,7 +39,7 @@ export const CELL = 80;
  * The second argument was legibility, and it put the floor at `SPRITE_ZOOM` —
  * 0.3, the last zoom that draws faces rather than colours. That was wrong about
  * what the far end is *for*. A field of flat discs is a poor way to look at
- * ninety blobatars and the only way to look at five thousand: the dots stop
+ * ninety blobavatars and the only way to look at five thousand: the dots stop
  * being failed faces and become the drawing. Which is what ADR 0011 wants an
  * overview tile for, and what the sprite path already renders below
  * `SPRITE_ZOOM` without one.
@@ -142,7 +142,7 @@ export function chunksInView(camera: Camera, view: Viewport, margin = 4): Chunk[
 /**
  * The camera that puts `target` at a given point on screen.
  *
- * `flyTo` centres, which is right for "take me to my blobatar" and wrong for
+ * `flyTo` centres, which is right for "take me to my blobavatar" and wrong for
  * the placement panel: the panel occupies one side of the viewport, so a cell
  * flown to the centre lands under it or beside it by luck. This composes the
  * flight's destination instead — the cell ends up where the interface has room

@@ -1,14 +1,14 @@
 import { forwardRef } from "react";
-import { Blobatar } from "@blobatar/react";
-import type { BlobatarOptions } from "blobatar";
-import type { Expression } from "blobatar/expression";
+import { Blobavatar } from "@blobavatar/react";
+import type { BlobavatarOptions } from "blobavatar";
+import type { Expression } from "blobavatar/expression";
 import { cn } from "@/lib/utils";
 
 /**
- * One face in an expression picker: the blobatar wearing the pose, and the
+ * One face in an expression picker: the blobavatar wearing the pose, and the
  * pose's name under it.
  *
- * The blobatar rather than a label alone, because a pose is a *look* and the
+ * The blobavatar rather than a label alone, because a pose is a *look* and the
  * only honest label for a look is the look — "mad" on two capsule eyes means
  * nothing until you have seen it. Seeded with whatever the picker is picking
  * for, so a grid reads as one creature's range rather than as fourteen
@@ -30,7 +30,7 @@ export const PoseTile = forwardRef<
     name: string;
     expression: Expression;
     seed: string;
-    opts?: BlobatarOptions;
+    opts?: BlobavatarOptions;
     selected: boolean;
     labelled?: boolean;
     onClick: () => void;
@@ -62,12 +62,12 @@ export const PoseTile = forwardRef<
           : "hover:bg-line/30",
       )}
     >
-      {/* A space, not an empty string: an unnamed blobatar still has to render
+      {/* A space, not an empty string: an unnamed blobavatar still has to render
           something, and the seed is what decides which something. */}
       {/* Bigger unlabelled than labelled: without a caption under it the tile
-          *is* the blobatar, and at 40px fourteen of them read as a row of dots
+          *is* the blobavatar, and at 40px fourteen of them read as a row of dots
           rather than as fourteen expressions. */}
-      <Blobatar
+      <Blobavatar
         name={seed || " "}
         {...opts}
         expression={expression}

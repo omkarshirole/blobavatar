@@ -2,22 +2,22 @@
  * The page's second deliverable.
  *
  * The snippet is the first and still the important one: it names a seed and the
- * axes you pinned, and whoever runs it re-derives the blobatar. An export is the
+ * axes you pinned, and whoever runs it re-derives the blobavatar. An export is the
  * opposite kind of thing — already derived, and never derivable again. It
  * carries no seed, no overrides and no generation, so the moment it is saved it
  * stops tracking the library: when the default generation moves, every snippet
- * ever copied keeps rendering the right blobatar for its major, and every
+ * ever copied keeps rendering the right blobavatar for its major, and every
  * exported file quietly becomes a picture of one that is no longer rendered.
  *
  * That is a fair trade for the person who wants a PNG for a slide, and it is
  * the whole reason this is an *export* rather than a second way to get a
- * blobatar.
+ * blobavatar.
  *
  * It lives in the snippet column's header, beside the API tabs, and not under
  * the preview where it started. Two reasons, and the second is the real one.
  * A labelled pill is the largest thing on that side of the page for the
  * smallest thing anybody does there. And it had been wedged between the
- * blobatar and the crowd row, which are deliberately adjacent — the crowd is
+ * blobavatar and the crowd row, which are deliberately adjacent — the crowd is
  * the same preview asked of seven other names, and it only reads that way while
  * it is touching the preview it varies.
  *
@@ -27,7 +27,7 @@
  * is what it is: leave with the code, or leave with a file.
  *
  * Static in the rendering-mode sense — never animated. Not in the other sense
- * the word carries around here: an export is a fully *configured* blobatar too,
+ * the word carries around here: an export is a fully *configured* blobavatar too,
  * and the two meanings collide badly enough that `CONTEXT.md` keeps them apart.
  */
 import { useEffect, useRef, useState } from "react";
@@ -35,7 +35,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { PLACEHOLDER_SEED } from "@/editor/placeholder";
 import { cn } from "@/lib/utils";
 import type { Motion } from "@/editor/snippet";
-import { blobatar, type TraitOverrides } from "blobatar";
+import { blobavatar, type TraitOverrides } from "blobavatar";
 
 /**
  * The one size a raster export can be, since a PNG has to pick one.
@@ -70,7 +70,7 @@ export function ExportMenu({ name, traits, motion }: ExportMenuProps) {
    * pick.
    */
   function exportSvg() {
-    save(svgBlob(blobatar(seed, { traits })), `${file}.svg`);
+    save(svgBlob(blobavatar(seed, { traits })), `${file}.svg`);
   }
 
   /**
@@ -79,7 +79,7 @@ export function ExportMenu({ name, traits, motion }: ExportMenuProps) {
    * `drawImage` of a sizeless image is a blank canvas rather than an error.
    */
   async function exportPng() {
-    const url = URL.createObjectURL(svgBlob(blobatar(seed, { traits, size: PNG_SIZE })));
+    const url = URL.createObjectURL(svgBlob(blobavatar(seed, { traits, size: PNG_SIZE })));
     try {
       const image = await loadImage(url);
       const canvas = document.createElement("canvas");
@@ -107,7 +107,7 @@ export function ExportMenu({ name, traits, motion }: ExportMenuProps) {
         <button
           type="button"
           aria-haspopup="menu"
-          aria-label="Export this blobatar"
+          aria-label="Export this blobavatar"
           title="Export"
           className={cn(
             "text-muted hover:text-ink hover:bg-line/50 flex size-7 cursor-pointer items-center justify-center",
@@ -192,7 +192,7 @@ function save(blob: Blob, as: string) {
  * A label, not an identifier.
  *
  * Worth being explicit about, because it looks like one: `A B` and `A-B` are
- * two different blobatars that land on the same filename, and a name with five
+ * two different blobavatars that land on the same filename, and a name with five
  * axes pinned exports under the same name as that name with none. Encoding the
  * config would fix both and produce filenames nobody wants to see in a
  * downloads folder. The file is the picture you were just looking at; the
@@ -200,7 +200,7 @@ function save(blob: Blob, as: string) {
  *
  * Its normalization is its own — NFC and whitespace, for the filesystem — and
  * deliberately not the seed's. Case survives here, because `Alain` and `alain`
- * are one blobatar but whoever typed the first would not recognise a file named
+ * are one blobavatar but whoever typed the first would not recognise a file named
  * after the second.
  */
 function filename(name: string) {
@@ -212,7 +212,7 @@ function filename(name: string) {
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 
-  return safe ? `blobatar-${safe}` : "blobatar";
+  return safe ? `blobavatar-${safe}` : "blobavatar";
 }
 
 function loadImage(src: string) {

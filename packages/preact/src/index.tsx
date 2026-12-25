@@ -1,5 +1,5 @@
 /**
- * `@blobatar/preact` — the Preact adapter.
+ * `@blobavatar/preact` — the Preact adapter.
  *
  * Written in JSX and compiled against `preact/jsx-runtime`, which is what
  * `tsconfig.json`'s `jsxImportSource` selects and `scripts/build.ts` keeps
@@ -16,8 +16,8 @@
 
 import { useMemo } from "preact/hooks";
 import type { JSX } from "preact";
-import { _parts, type Animate, type BlobatarOptions } from "blobatar/internal";
-import { blobatarUri } from "blobatar/uri";
+import { _parts, type Animate, type BlobavatarOptions } from "blobavatar/internal";
+import { blobavatarUri } from "blobavatar/uri";
 
 /**
  * Two rendering modes, and the props follow the mode — the same union core's
@@ -34,11 +34,11 @@ type AnimatedProps = { animate: Animate } & Omit<
   "children" | "dangerouslySetInnerHTML"
 >;
 
-export type BlobatarProps = {
+export type BlobavatarProps = {
   /**
-   * Who the blobatar is for. A username, a display name, an email, a bot's
+   * Who the blobavatar is for. A username, a display name, an email, a bot's
    * handle, a user id — any string, and the same string always renders the
-   * same blobatar. The only required prop.
+   * same blobavatar. The only required prop.
    */
   name: string;
   /**
@@ -48,21 +48,21 @@ export type BlobatarProps = {
    *
    * `ref` itself cannot be it. Preact pulls `ref` out of a vnode's props
    * before a function component ever sees them, and hands it the component's
-   * internal instance rather than any DOM node — so `<Blobatar ref={…}>`
+   * internal instance rather than any DOM node — so `<Blobavatar ref={…}>`
    * silently yields something with no `getBoundingClientRect` on it. The
    * React-style behaviour lives in `preact/compat`'s `forwardRef`, and
    * reaching for it would put compat in the import graph of every consumer,
    * including the ones rendering a static list who need none of it.
    *
-   * This exists so `@blobatar/preact/gaze` has an element to start a driver
+   * This exists so `@blobavatar/preact/gaze` has an element to start a driver
    * on, and it is the adapter re-expressing React's `ref` rather than an
    * option of its own: it changes nothing about the picture.
    */
   elementRef?: (el: SVGSVGElement | HTMLImageElement | null) => void;
-} & BlobatarOptions &
+} & BlobavatarOptions &
   (StaticProps | AnimatedProps);
 
-export function Blobatar({
+export function Blobavatar({
   name: seed,
   size,
   background,
@@ -80,10 +80,10 @@ export function Blobatar({
   traits,
   elementRef,
   ...rest
-}: BlobatarProps) {
+}: BlobavatarProps) {
   // Pulled out explicitly like every other option, because what is left in
   // `rest` goes straight onto the DOM element — a `traits` object spread onto
-  // an `<img>` is a malformed attribute per blobatar.
+  // an `<img>` is a malformed attribute per blobavatar.
   const opts = {
     size,
     background,
@@ -104,7 +104,7 @@ export function Blobatar({
   // which remounts anyway.
   const dep = JSON.stringify([seed, opts, animate]);
 
-  const src = useMemo(() => (animate ? "" : blobatarUri(seed, opts)), [dep]);
+  const src = useMemo(() => (animate ? "" : blobavatarUri(seed, opts)), [dep]);
 
   const parts = useMemo(
     () => (animate ? _parts(seed, { ...opts, animate }) : null),

@@ -1,11 +1,11 @@
 # Editor spec
 
-Build the page where someone tunes a blobatar by hand and leaves with the code
+Build the page where someone tunes a blobavatar by hand and leaves with the code
 that reproduces it.
 
 The library side is finished and shipped — `traits` is a real option, tested and
 budgeted. This is entirely an `apps/site` job. Nothing here should require a
-change to `packages/blobatar`; if you find one, that is a finding worth raising
+change to `packages/blobavatar`; if you find one, that is a finding worth raising
 rather than a change to make quietly, because the package's ranges are frozen per
 major and its size gate is tight.
 
@@ -23,12 +23,12 @@ editor's constraints make sense rather than feel arbitrary.
 
 ## What it is
 
-A control panel next to a large live blobatar. You move things, the blobatar changes,
+A control panel next to a large live blobavatar. You move things, the blobavatar changes,
 and a snippet underneath stays in step. Copy the snippet, paste it into your app,
-get exactly the blobatar you were looking at.
+get exactly the blobavatar you were looking at.
 
-**The snippet is the deliverable, not the blobatar.** The page's argument is "you
-can own this look" — the tuned blobatar on screen is the demonstration, the code is
+**The snippet is the deliverable, not the blobavatar.** The page's argument is "you
+can own this look" — the tuned blobavatar on screen is the demonstration, the code is
 the thing you leave with. Every design decision that trades one against the other
 should favour the snippet.
 
@@ -38,7 +38,7 @@ The site is not a blank page, and the editor is a bigger sibling of something
 already on it.
 
 `src/components/Hero.tsx` (487 lines) has a working tuning panel: segmented
-controls for variant, background, hue and expression, driving a live `<Blobatar>`,
+controls for variant, background, hue and expression, driving a live `<Blobavatar>`,
 with a generated snippet below. **Read its `snippet()` function at line 88 before
 writing anything** — the editor's generator is the same idea with more axes, and
 the comment there explains the one rule that matters: emit only what differs from
@@ -70,9 +70,9 @@ so a route needs a client-side decision, not a server change.
 ## The API it drives
 
 ```tsx
-import { Blobatar } from "blobatar/react";
+import { Blobavatar } from "blobavatar/react";
 
-<Blobatar name={name} traits={overrides} animate="hover" />;
+<Blobavatar name={name} traits={overrides} animate="hover" />;
 ```
 
 Three things about this that will cost you time if you learn them the hard way:
@@ -93,16 +93,16 @@ library with a bad number, so you do not need defensive code around the sliders.
 ### Reading back what actually happened
 
 ```ts
-import { _layout } from "blobatar";
+import { _layout } from "blobavatar";
 const l = _layout(name, { traits });
 ```
 
 Returns the resolved geometry and palette. **You need this, and the reason is the
 one non-obvious thing in the whole spec.**
 
-The layout runs in full over a configured blobatar — every containment guarantee
+The layout runs in full over a configured blobavatar — every containment guarantee
 still applies. So when a caller asks for the largest eyes *and* the widest gap,
-`fit` scales the whole eye cluster down to keep it inside the body. The blobatar
+`fit` scales the whole eye cluster down to keep it inside the body. The blobavatar
 stays correct, but the slider stops doing anything near its top, and an
 unexplained dead zone at the end of a slider reads as a broken control.
 
@@ -145,7 +145,7 @@ actually drag them, and finding that out is part of the job:
 | Decoration         | shape-conditional — see below                     |
 
 The six shape band midpoints are pinned in
-`packages/blobatar/test/traits.test.ts` under "every shape in the vocabulary is
+`packages/blobavatar/test/traits.test.ts` under "every shape in the vocabulary is
 reachable by band midpoint". **Copy them from there rather than deriving them**,
 so that retuning the bands fails a test instead of silently moving every config
 anyone saved.
@@ -178,7 +178,7 @@ property that keeps them from drifting.
 
 Whether unlocked axes shuffle by changing the `name` (everything unlocked moves
 together, coherently) or by rolling each unlocked trait independently is a real
-design choice with different feels. The first is more likely to produce blobatars
+design choice with different feels. The first is more likely to produce blobavatars
 that look designed. Try both.
 
 ## The snippet
@@ -186,9 +186,9 @@ that look designed. Try both.
 The whole point. It should look like something a person would have written:
 
 ```tsx
-import { Blobatar } from "blobatar/react";
+import { Blobavatar } from "blobavatar/react";
 
-<Blobatar
+<Blobavatar
   name={user.email}
   traits={{
     shape: 0.95,
@@ -208,16 +208,16 @@ Rules:
 - **No `traits` prop at all when nothing is pinned** — that is the Hero's
   only-what-differs rule, and it is what keeps the default story ("one prop")
   intact on a page whose whole subject is configuration.
-- **Offer the string-API form too.** `blobatar(seed, { traits })` — and remember
+- **Offer the string-API form too.** `blobavatar(seed, { traits })` — and remember
   that one takes `seed` where the component takes `name`. A segmented control
   between the two is cheap and the Hero has the precedent for the pattern.
-- **`animate="hover"` needs `import "blobatar/motion.css"`.** The Hero's snippet
+- **`animate="hover"` needs `import "blobavatar/motion.css"`.** The Hero's snippet
   includes it. If the editor's preview animates, the snippet must say so, and it
   should mention that animating changes the rendering mode from one `<img>` to
   inline SVG.
 
 The acceptance test for all of this is mechanical: paste the snippet into a
-scratch file, render it, and it must produce the blobatar that was on screen.
+scratch file, render it, and it must produce the blobavatar that was on screen.
 
 ## Decided, and not yours to revisit
 
@@ -245,12 +245,12 @@ Page placement and route. Layout and composition. Which controls survive the
 prune. Macro curves. Lock/shuffle interaction and how re-rolling works. Slider
 primitive and its styling. Whether state goes in the URL. Mobile behaviour.
 Whether the preview animates by default — `animate="hover"` on a single large
-blobatar is defensible, `"always"` more so on a hero-sized one, and both cost the
+blobavatar is defensible, `"always"` more so on a hero-sized one, and both cost the
 inline-SVG rendering mode.
 
 ## Acceptance
 
-- Copy the snippet, paste it, and the rendered blobatar matches the preview
+- Copy the snippet, paste it, and the rendered blobavatar matches the preview
   exactly. This is the one that matters.
 - No control is silently inert. Anything that does not apply to the current shape
   is hidden or visibly disabled — and where the silhouette is narrowed to
@@ -262,18 +262,18 @@ inline-SVG rendering mode.
 - `bun run check` stays green from the repo root. The site's `check` is currently
   `true`, so this is a low bar; consider whether the snippet generator deserves a
   real test, since it is the one piece with a correctness property worth pinning.
-- No diff under `packages/blobatar/`.
+- No diff under `packages/blobavatar/`.
 
 ## Reference
 
 | File                                                | Why                                      |
 | --------------------------------------------------- | ---------------------------------------- |
 | `docs/adr/0003-configuration-as-trait-overrides.md` | Why the API is this shape                |
-| `packages/blobatar/src/styles/blob.ts`              | Every trait key, its range, its meaning  |
-| `packages/blobatar/src/traits.ts`                   | The override seam and its clamp          |
-| `packages/blobatar/README.md` § Configuring         | The consumer-facing account              |
-| `packages/blobatar/test/traits.test.ts`             | Shape band midpoints; `blobLayout` helper |
-| `packages/blobatar/test/keys.ts`                    | The full blob trait keyspace, as a list  |
+| `packages/blobavatar/src/styles/blob.ts`              | Every trait key, its range, its meaning  |
+| `packages/blobavatar/src/traits.ts`                   | The override seam and its clamp          |
+| `packages/blobavatar/README.md` § Configuring         | The consumer-facing account              |
+| `packages/blobavatar/test/traits.test.ts`             | Shape band midpoints; `blobLayout` helper |
+| `packages/blobavatar/test/keys.ts`                    | The full blob trait keyspace, as a list  |
 | `apps/site/src/components/Hero.tsx`                 | The existing panel and `snippet()`       |
 | `CONTEXT.md`                                        | Vocabulary — Name vs Seed, Override      |
 

@@ -140,8 +140,8 @@ async function cached(
   return response;
 }
 
-export type BlobatarEnv = {
-  BLOBATAR: D1Database;
+export type BlobavatarEnv = {
+  BLOBAVATAR: D1Database;
   /** Salts the address hashes and nothing else. Rotating it resets every
    * cooldown in flight, which is a thing to know before rotating it. */
   WALL_SECRET?: string;
@@ -191,7 +191,7 @@ const inBounds = (value: unknown): value is number =>
  */
 export async function wall(
   request: Request,
-  env: BlobatarEnv,
+  env: BlobavatarEnv,
   ctx?: Waiter,
 ): Promise<Response | null> {
   const url = new URL(request.url);
@@ -230,7 +230,7 @@ export async function wall(
  *
  * The only request a client makes more than once, so it is the only one with a
  * TTL rather than an immutable URL — thirty seconds, which is how long a
- * stranger's blobatar takes to appear and is invisible on a wall. The placer
+ * stranger's blobavatar takes to appear and is invisible on a wall. The placer
  * sees their own immediately, client-side, without waiting for any of this.
  *
  * Full chunks are listed like any other. ADR 0011 says they need no index entry,
@@ -239,14 +239,14 @@ export async function wall(
  * an absent entry meaning "full and frozen" from an absent entry meaning
  * "empty". The count is what says which, and it is one number.
  */
-async function region(env: BlobatarEnv, key: string): Promise<Response> {
+async function region(env: BlobavatarEnv, key: string): Promise<Response> {
   // Region keys and chunk keys have the same grammar — two signed integers with
   // an underscore between them — so they get the same parser rather than a
   // second one that could disagree with it about `"3abc"` or `" 3"`.
   const parsed = parseChunkKey(key);
   if (!parsed) return json({ error: "bad region" }, 400);
 
-  const index = await regionIndex(env.BLOBATAR, { rx: parsed.cx, ry: parsed.cy });
+  const index = await regionIndex(env.BLOBAVATAR, { rx: parsed.cx, ry: parsed.cy });
   return json(
     {
       r: key,
@@ -274,17 +274,17 @@ async function region(env: BlobatarEnv, key: string): Promise<Response> {
  * costs one round trip less and the body carries its own version, which is what
  * the client reconciles against anyway.
  */
-async function chunk(env: BlobatarEnv, key: string, at: string): Promise<Response> {
+async function chunk(env: BlobavatarEnv, key: string, at: string): Promise<Response> {
   const parsed = parseChunkKey(key);
   if (!parsed || !/^\d{1,9}$/.test(at)) return json({ error: "bad chunk" }, 400);
 
-  const state = await chunkState(env.BLOBATAR, parsed);
+  const state = await chunkState(env.BLOBAVATAR, parsed);
   // A chunk nobody has ever written to is empty rather than missing. Version 0
   // is the version it will keep until somebody places in it, so an empty body
   // is cacheable exactly as long as any other — which is what stops a client
   // panning across open wall from asking again every time.
   const version = state?.version ?? 0;
-  const cells = state ? await chunkCells(env.BLOBATAR, parsed) : [];
+  const cells = state ? await chunkCells(env.BLOBAVATAR, parsed) : [];
   const current = Number(at) === version;
 
   return new Response(encodeChunk({ key, version, cells }), {
@@ -296,17 +296,17 @@ async function chunk(env: BlobatarEnv, key: string, at: string): Promise<Respons
 }
 
 /**
- * Where your blobatars are, according to the cookie.
+ * Where your blobavatars are, according to the cookie.
  *
  * The slow path of the locate control: `localStorage` answers this instantly on
  * the device that did the placing, and this is what happens on the second
  * device or after a clear. It reads; there is deliberately no sibling of this
  * function that writes, because the token grants finding and not editing.
  */
-async function mine(request: Request, env: BlobatarEnv): Promise<Response> {
+async function mine(request: Request, env: BlobavatarEnv): Promise<Response> {
   const token = tokenFrom(request);
   if (!token) return json({ cells: [] }, 200, { vary: "Cookie" });
-  const rows = await placementsFor(env.BLOBATAR, await hashToken(token));
+  const rows = await placementsFor(env.BLOBAVATAR, await hashToken(token));
   return json(
     { cells: rows.map(row => ({ x: row.x, y: row.y, seed: row.seed, at: row.at })) },
     200,
@@ -322,7 +322,7 @@ async function mine(request: Request, env: BlobatarEnv): Promise<Response> {
  * touches D1, and the reach read is last because it is the only one that scales
  * with how busy the wall is. A bot with a bad name never reaches the database.
  */
-async function place(request: Request, env: BlobatarEnv): Promise<Response> {
+async function place(request: Request, env: BlobavatarEnv): Promise<Response> {
   if (!env.WALL_SECRET) return json({ error: "the wall is not configured" }, 503);
 
   const ip = addressOf(request);
@@ -357,11 +357,11 @@ async function place(request: Request, env: BlobatarEnv): Promise<Response> {
   // The friendly half of the cooldown. The half that actually enforces it is
   // the primary key on `quota`, in the batch below, because a read and a write
   // in two statements is a race two Workers win together.
-  if (await spentToday(env.BLOBATAR, ipHash, day)) return json(cooldown(now), 429);
+  if (await spentToday(env.BLOBAVATAR, ipHash, day)) return json(cooldown(now), 429);
 
   const [neighbours, size] = await Promise.all([
-    cellsIn(env.BLOBATAR, at.x - REACH, at.y - REACH, at.x + REACH, at.y + REACH),
-    wallSize(env.BLOBATAR),
+    cellsIn(env.BLOBAVATAR, at.x - REACH, at.y - REACH, at.x + REACH, at.y + REACH),
+    wallSize(env.BLOBAVATAR),
   ]);
   const taken = new Set(neighbours.map(near => cellKey(near.x, near.y)));
   const occupied = (x: number, y: number) => taken.has(cellKey(x, y));
@@ -381,7 +381,7 @@ async function place(request: Request, env: BlobatarEnv): Promise<Response> {
     // to turn each 409 into a walk of every row on the wall. Past this radius
     // "nearest" has stopped being a useful answer anyway, and the client falls
     // back to the frontier the region index suggests.
-    const wide = await cellsIn(env.BLOBATAR, at.x - SUGGEST, at.y - SUGGEST, at.x + SUGGEST, at.y + SUGGEST);
+    const wide = await cellsIn(env.BLOBAVATAR, at.x - SUGGEST, at.y - SUGGEST, at.x + SUGGEST, at.y + SUGGEST);
     const around = new Set(wide.map(near => cellKey(near.x, near.y)));
     const nearest = nearestPlaceable(at, (x, y) => around.has(cellKey(x, y)), populated, SUGGEST);
     return json({ error: "unplaceable", nearest }, 409);
@@ -391,8 +391,8 @@ async function place(request: Request, env: BlobatarEnv): Promise<Response> {
   const tokenHash = await hashToken(token);
 
   try {
-    await env.BLOBATAR.batch(
-      placeStatements(env.BLOBATAR, {
+    await env.BLOBAVATAR.batch(
+      placeStatements(env.BLOBAVATAR, {
         cell: at,
         seed: named.name,
         expression,
@@ -415,7 +415,7 @@ async function place(request: Request, env: BlobatarEnv): Promise<Response> {
     return json({ error: "taken" }, 409);
   }
 
-  const state = await chunkState(env.BLOBATAR, chunkOf(at.x, at.y));
+  const state = await chunkState(env.BLOBAVATAR, chunkOf(at.x, at.y));
   return json(
     {
       x: at.x,
@@ -451,7 +451,7 @@ function cooldown(now: number) {
  * Permanence is a rule of the game for the people placing, not a property of
  * the storage. Nobody can take back their own cell; we can take back a slur.
  */
-async function remove(request: Request, env: BlobatarEnv, key: string): Promise<Response> {
+async function remove(request: Request, env: BlobavatarEnv, key: string): Promise<Response> {
   const secret = env.WALL_ADMIN_TOKEN;
   const offered = request.headers.get("Authorization")?.replace(/^Bearer /, "");
   if (!secret || !offered || !sameSecret(offered, secret)) return json({ error: "no such thing" }, 404);
@@ -463,9 +463,9 @@ async function remove(request: Request, env: BlobatarEnv, key: string): Promise<
   if (!parsed) return json({ error: "bad cell" }, 400);
   const at = cell(parsed.cx, parsed.cy);
 
-  const found = await placementAtCell(env.BLOBATAR, at);
+  const found = await placementAtCell(env.BLOBAVATAR, at);
   if (!found) return json({ error: "nobody there" }, 404);
 
-  await env.BLOBATAR.batch(removeStatements(env.BLOBATAR, at));
+  await env.BLOBAVATAR.batch(removeStatements(env.BLOBAVATAR, at));
   return json({ removed: { x: at.x, y: at.y, seed: found.seed } });
 }

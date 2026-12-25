@@ -12,7 +12,7 @@ import { chunkKey, type Cell, type Chunk } from "./geometry";
  * index it re-reads every thirty seconds at most.
  *
  * Two consequences worth stating, because they look like bugs from the outside:
- * a stranger's blobatar takes up to half a minute to appear, and your own
+ * a stranger's blobavatar takes up to half a minute to appear, and your own
  * appears instantly because the canvas draws it optimistically rather than
  * because this fetched it back.
  */
@@ -21,7 +21,7 @@ import { chunkKey, type Cell, type Chunk } from "./geometry";
  * anything on it at all. */
 export type Wall = {
   chunks: Map<string, ChunkBody>;
-  /** How many blobatars exist, across the whole wall rather than the part in
+  /** How many blobavatars exist, across the whole wall rather than the part in
    * view. Zero is the state where the origin is the only placeable cell — the
    * one thing occupancy cannot tell a client on its own. */
   size: number;
@@ -45,7 +45,7 @@ export type Source = {
    * The canvas draws from these bodies, so this is what makes a placement
    * appear under the pointer rather than after a round trip. Until the region
    * index catches up, the chunk it landed in is held back from being refetched:
-   * a body fetched at the old version would be the wall *without* the blobatar
+   * a body fetched at the old version would be the wall *without* the blobavatar
    * somebody just placed, arriving a moment after they placed it and taking it
    * away again.
    */
@@ -222,7 +222,7 @@ export type Placed =
   | { ok: false; why: "name" | "challenge" | "closed" | "offline" };
 
 /**
- * Leave a blobatar on the wall.
+ * Leave a blobavatar on the wall.
  *
  * Deliberately not a method on `Source`: a source is the wall as this browser
  * holds it, and this is a thing that happens to the wall itself. The caller
@@ -262,7 +262,7 @@ export async function submit(
       cell: { x: body.x as number, y: body.y as number },
       at: body.at as number,
       // The name as *stored*, which is the trimmed one. Drawing the untrimmed
-      // string would seed a different blobatar than the wall now holds.
+      // string would seed a different blobavatar than the wall now holds.
       seed: body.seed as string,
     };
   }
@@ -277,7 +277,7 @@ export async function submit(
 }
 
 /**
- * Where your blobatars are, according to the cookie.
+ * Where your blobavatars are, according to the cookie.
  *
  * The slow path of the locate control, for a device that has never placed
  * anything — `localStorage` is the fast one and answers without a request.

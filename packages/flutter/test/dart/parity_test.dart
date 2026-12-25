@@ -1,4 +1,4 @@
-import 'package:blobatar/blobatar.dart';
+import 'package:blobavatar/blobavatar.dart';
 import 'package:test/test.dart';
 
 import 'helpers.dart';
@@ -139,9 +139,9 @@ void _checkAllCases(List<dynamic> cases) {
 
 String? _checkCase(Map<String, dynamic> m) {
   final String seed = m['seed'] as String;
-  final BlobatarOptions opts =
+  final BlobavatarOptions opts =
       optionsFromJson(m['options'] as Map<String, dynamic>);
-  final BlobatarLayout l = layoutFor(seed, opts);
+  final BlobavatarLayout l = layoutFor(seed, opts);
   if (l.shape != m['shape']) return '${l.shape} != ${m['shape']}';
 
   final body = m['body'] as Map<String, dynamic>;

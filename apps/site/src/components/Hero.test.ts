@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { idle, happy } from "blobatar/expression";
+import { idle, happy } from "blobavatar/expression";
 import { shadcnSnippet, snippet } from "./Hero";
 import { SHAPES } from "@/shapes";
 import { FRAMEWORKS, type Framework } from "@/frameworks";
@@ -28,14 +28,14 @@ describe("the hero snippet", () => {
   test("imports the adapter you are reading, in every framework", () => {
     for (const id of IDS) {
       const code = tuned(id);
-      expect(code).toContain(`from "@blobatar/${id}`);
+      expect(code).toContain(`from "@blobavatar/${id}`);
       for (const other of IDS.filter(o => o !== id))
-        // The specifier and not a substring of it. `@blobatar/react` is a
-        // prefix of `@blobatar/react-native`, so a plain `not.toContain` reads
+        // The specifier and not a substring of it. `@blobavatar/react` is a
+        // prefix of `@blobavatar/react-native`, so a plain `not.toContain` reads
         // the React Native snippet as importing React's and fails on a snippet
         // that is correct, which is what it did the first time this list grew.
         expect(code).not.toMatch(
-          new RegExp(`@blobatar/${other}(?![\\w-])`),
+          new RegExp(`@blobavatar/${other}(?![\\w-])`),
         );
     }
   });
@@ -44,8 +44,8 @@ describe("the hero snippet", () => {
     // This snippet always animates, so the platform without a stylesheet is the
     // one that reaches for a second entry point rather than a second import.
     const code = tuned("react-native");
-    expect(code).toContain(`import { AnimatedBlobatar } from "@blobatar/react-native/animated";`);
-    expect(code).toContain("<AnimatedBlobatar");
+    expect(code).toContain(`import { AnimatedBlobavatar } from "@blobavatar/react-native/animated";`);
+    expect(code).toContain("<AnimatedBlobavatar");
     expect(code).not.toContain("motion.css");
     // A boolean the app drives, because there is no `:hover` to key off.
     expect(code).toContain("animate");
@@ -56,7 +56,7 @@ describe("the hero snippet", () => {
     for (const id of IDS.filter(i => i !== "react-native")) {
       const web = tuned(id);
       expect(web).toContain("motion.css");
-      expect(web).not.toContain("AnimatedBlobatar");
+      expect(web).not.toContain("AnimatedBlobavatar");
       expect(web).not.toContain("size=");
     }
   });
@@ -73,15 +73,15 @@ describe("the hero snippet", () => {
   });
 
   test("the expression import is core's, never an adapter's", () => {
-    // An expression is a value from `blobatar/expression` in all six — the one
+    // An expression is a value from `blobavatar/expression` in all six — the one
     // import line that does not move with the framework.
     for (const id of IDS)
-      expect(tuned(id)).toContain(`import { happy } from "blobatar/expression";`);
+      expect(tuned(id)).toContain(`import { happy } from "blobavatar/expression";`);
   });
 
   test("the silhouette note is a comment its flavor actually has", () => {
     // `// shape: cloud` inside a Vue or Svelte template is text, and it renders
-    // — the paste would draw its own annotation beside the blobatar.
+    // — the paste would draw its own annotation beside the blobavatar.
     for (const id of ["vue", "svelte"] as Framework[]) {
       const markup = tuned(id).slice(tuned(id).indexOf("</script>"));
       expect(markup).toContain("<!-- shape: cloud -->");
@@ -106,7 +106,7 @@ describe("the hero snippet", () => {
 
   test("an empty name falls back rather than emitting nothing", () => {
     for (const id of IDS)
-      expect(snippet(id, "", "none", null, IDLE, null)).toContain("blobatar");
+      expect(snippet(id, "", "none", null, IDLE, null)).toContain("blobavatar");
   });
 });
 
@@ -116,28 +116,28 @@ describe("the hero snippet", () => {
  * pinning is exactly the three things that make it different, because each of
  * them is a silent failure: an adapter import would send a reader to a package
  * the item did not install, a flat prop would be dropped on the floor by a
- * wrapper that reads options out of `blobatar`, and a missing `src` would leave
+ * wrapper that reads options out of `blobavatar`, and a missing `src` would leave
  * the whole reason for the wrapper unstated.
  */
 describe("the shadcn snippet", () => {
   const tuned = () => shadcnSnippet("alain00", "squircle", 210, HAPPY, CLOUD);
 
   test("imports the file the item writes, never an adapter", () => {
-    expect(tuned()).toContain(`import { Blobatar } from "@/components/ui/blobatar";`);
-    for (const id of IDS) expect(tuned()).not.toContain(`@blobatar/${id}"`);
+    expect(tuned()).toContain(`import { Blobavatar } from "@/components/ui/blobavatar";`);
+    for (const id of IDS) expect(tuned()).not.toContain(`@blobavatar/${id}"`);
   });
 
   test("the expression import is still core's", () => {
-    expect(tuned()).toContain(`import { happy } from "blobatar/expression";`);
+    expect(tuned()).toContain(`import { happy } from "blobavatar/expression";`);
   });
 
-  test("every tuned axis lands inside the blobatar prop, not beside it", () => {
+  test("every tuned axis lands inside the blobavatar prop, not beside it", () => {
     const code = tuned();
-    const opts = code.slice(code.indexOf("blobatar={{"), code.indexOf("}}"));
+    const opts = code.slice(code.indexOf("blobavatar={{"), code.indexOf("}}"));
     for (const axis of ["traits", "background", "hue", "expression", "animate"])
       expect(opts).toContain(axis);
     // The wrapper's own props are the only ones at element level.
-    const element = code.slice(code.indexOf("<Blobatar"), code.indexOf("blobatar={{"));
+    const element = code.slice(code.indexOf("<Blobavatar"), code.indexOf("blobavatar={{"));
     expect(element).toContain(`name="alain00"`);
     expect(element).toContain("src={user.avatarUrl}");
     expect(element).not.toContain("hue");

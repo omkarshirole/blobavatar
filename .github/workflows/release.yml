@@ -39,7 +39,7 @@ jobs:
       - run: bun install --frozen-lockfile
 
       # Unfiltered, and that is the change the split forces. `bun --filter
-      # blobatar` was every one of these before, which was complete while core
+      # blobavatar` was every one of these before, which was complete while core
       # was the only published package and is now a release that never
       # typechecks, tests or measures the adapters it is about to publish.
       # The repo already argues this for the local `check` script: a gate that
@@ -88,7 +88,7 @@ jobs:
                   echo "  $name $version"
                 fi
                 ;;
-              # Not an error. `blobatar-codemod` is unscoped precisely so the
+              # Not an error. `blobavatar-codemod` is unscoped precisely so the
               # library's version cannot drag it along, so it releases on its
               # own and a `v*` tag is not its tag. Logged so that a package
               # nobody meant to leave off the train is visible here.
@@ -150,8 +150,8 @@ jobs:
       #
       # Renaming this file breaks the trust, and that warning now applies once
       # per package rather than once: the publisher is registered against
-      # `release.yml` by name, separately for `blobatar`, `@blobatar/react` and
-      # `@blobatar/vue`, and for every adapter added after them.
+      # `release.yml` by name, separately for `blobavatar`, `@blobavatar/react` and
+      # `@blobavatar/vue`, and for every adapter added after them.
       #
       # One `npm publish` per package rather than one command, so a failure
       # names the package it happened to, and so the loop cannot be widened by

@@ -1,11 +1,11 @@
 /**
  * Publish build for the Vue 3 adapter.
  *
- * Nothing of `blobatar` is inlined. The external list is the whole point of the
+ * Nothing of `blobavatar` is inlined. The external list is the whole point of the
  * split: core is a peer dependency resolved at the consumer's install, so a
  * React app and a Vue app on the same page would share one renderer rather than
  * carrying a private copy each — which is what the standalone-entry build in
- * `packages/blobatar/scripts/build.ts` deliberately does for *its* entries, and
+ * `packages/blobavatar/scripts/build.ts` deliberately does for *its* entries, and
  * the reason that trade is stated there rather than assumed here.
  */
 
@@ -25,7 +25,7 @@ const build = await Bun.build({
   format: "esm",
   minify: true,
   sourcemap: "linked",
-  external: ["blobatar", "blobatar/vue", "blobatar/gaze", "blobatar/internal", "blobatar/uri", "vue"],
+  external: ["blobavatar", "blobavatar/vue", "blobavatar/gaze", "blobavatar/internal", "blobavatar/uri", "vue"],
 });
 
 if (!build.success) {

@@ -7,7 +7,7 @@
 A **generation** is one frozen seed → look mapping: the silhouette vocabulary
 and its thresholds, every numeric range the layout reads a trait into, and the
 tone set. `gen1` is the original six shapes. Callers pin one with
-`blobatar(name, { generation: gen1 })` or `/avatar/<name>?gen=1`.
+`blobavatar(name, { generation: gen1 })` or `/avatar/<name>?gen=1`.
 
 This exists because more shapes are coming and adding one is not additive.
 
@@ -26,7 +26,7 @@ caller, because the library cannot know who is relying on the old vocabulary.
 ## What was actually missing
 
 Not the mechanism — `Style<L>` in `render.ts` was already exactly a generation,
-and `makeBlobatar(style)` already took one. What was missing was the *freeze*.
+and `makeBlobavatar(style)` already took one. What was missing was the *freeze*.
 
 The README has promised determinism within a major since 0.1.0, and nothing
 enforced it. Every determinism test in the suite asserted self-consistency —
@@ -46,22 +46,22 @@ and it is only believable because gen1's fixture passed through it unchanged.
 
 ## The default follows the major
 
-`blobatar@1` renders gen1; a later major renders whatever is newest then. The
+`blobavatar@1` renders gen1; a later major renders whatever is newest then. The
 alternative — a default pinned to gen1 forever — was rejected even though it is
 the stronger guarantee on paper, because it makes the default permanently the
 oldest thing in the package and every new adopter has to know to opt out of it.
 
 Existing users are protected by staying on the major they are on, which is what
 a major is for. Every generation stays importable in every later major, so
-pinning is how a caller keeps their users' blobatars through the upgrade.
+pinning is how a caller keeps their users' blobavatars through the upgrade.
 
 A generation is a passed-in value rather than a string naming a table, for the
 reason ADR-0002 gives for expressions: a consumer who never names one carries
-only the default. The core-side cost is 23 B — `makeBlobatar` and `makeParts`
+only the default. The core-side cost is 23 B — `makeBlobavatar` and `makeParts`
 reading an option instead of closing over a style — and everything else is paid
 by whoever asks.
 
-The one non-obvious consequence is in `blobatar/react`, which memoizes on
+The one non-obvious consequence is in `blobavatar/react`, which memoizes on
 `JSON.stringify` of its options. A generation is three functions and a
 background flag, and `JSON.stringify` drops functions, so two generations
 serialize identically. That is why `Generation` carries an `id`: without
@@ -129,7 +129,7 @@ before there was anything to measure, and it is what caught it.
 *A third of names do not move.* A round body with room for its eyes is drawn by
 the same arithmetic under both vocabularies, so it comes out byte-identical.
 Nothing promises otherwise and it is the right behaviour — a generation is
-permission to change a blobatar, not an obligation to — but it is worth knowing
+permission to change a blobavatar, not an obligation to — but it is worth knowing
 before writing a test that asserts two generations differ on an arbitrary seed.
 
 **Revisit when** there are three or four generations. Every one of them is code

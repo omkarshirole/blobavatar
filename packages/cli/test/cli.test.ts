@@ -34,7 +34,7 @@ function cli(argv: string[], opts: { tty?: boolean; stdin?: string } = {}) {
 const text = (chunks: (Uint8Array | string)[]) =>
   chunks.map((c) => (typeof c === "string" ? c : new TextDecoder().decode(c))).join("");
 
-describe("single blobatar", () => {
+describe("single blobavatar", () => {
   test("a name alone writes SVG to stdout, rendered by the default generation", async () => {
     const c = cli(["alain"]);
     expect(await c.run()).toBe(0);
@@ -260,15 +260,15 @@ describe("mode exclusions", () => {
 
 describe("batch", () => {
   test("one file per name, trimmed, empty lines skipped", async () => {
-    const c = cli(["--stdin", "-d", "blobatars"], { stdin: "alain\n\n  sofia  \nbot-7\n" });
+    const c = cli(["--stdin", "-d", "blobavatars"], { stdin: "alain\n\n  sofia  \nbot-7\n" });
     expect(await c.run()).toBe(0);
-    expect(c.dirs).toEqual(["blobatars"]);
+    expect(c.dirs).toEqual(["blobavatars"]);
     expect([...c.files.keys()].sort()).toEqual([
-      "blobatars/alain.svg",
-      "blobatars/bot-7.svg",
-      "blobatars/sofia.svg",
+      "blobavatars/alain.svg",
+      "blobavatars/bot-7.svg",
+      "blobavatars/sofia.svg",
     ]);
-    expect(c.files.get("blobatars/alain.svg")).toBe("<svg>alain|g2|{}</svg>");
+    expect(c.files.get("blobavatars/alain.svg")).toBe("<svg>alain|g2|{}</svg>");
     expect(c.out).toEqual([]);
   });
 
@@ -307,7 +307,7 @@ describe("batch", () => {
     expect(file).toBe(`out/${"a".repeat(200)}.svg`);
   });
 
-  test("an exact duplicate line is one blobatar, not a collision", async () => {
+  test("an exact duplicate line is one blobavatar, not a collision", async () => {
     const c = cli(["--stdin", "-d", "out"], { stdin: "alain\nalain\n" });
     expect(await c.run()).toBe(0);
     expect(c.files.size).toBe(1);

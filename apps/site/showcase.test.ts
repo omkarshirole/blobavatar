@@ -2,8 +2,8 @@
  * The gallery, against the registry it advertises.
  *
  * `/components` prints an install command under every heading, and every one of
- * those commands is a URL in disguise: `@blobatar/user-table` resolves to
- * `blobatar.dev/r/user-table.json`, which exists only because `registry.json`
+ * those commands is a URL in disguise: `@blobavatar/user-table` resolves to
+ * `omkarshirole.github.io/blobavatar/r/user-table.json`, which exists only because `registry.json`
  * says so. The two lists are in different files by necessity — the page cannot
  * read the registry at runtime, for the reason `registry.test.ts` gives about
  * the hero's one-liner — so this is where they are held together.
@@ -28,7 +28,7 @@ describe("the components page", () => {
   test("is a page, at the URL the README points at", () => {
     const page = PAGES.find(page => page.route === "/components");
     expect(page).toBeDefined();
-    expect(readme).toContain("https://blobatar.dev/components");
+    expect(readme).toContain("https://omkarshirole.github.io/blobavatar/components");
   });
 
   /**
@@ -66,14 +66,14 @@ describe("every showcased component", () => {
   /**
    * The site renders the sources out of `registry/`, so they resolve their
    * imports against this app as well as against whoever installs them. Two
-   * specifiers work in both places by construction: `@blobatar/react`, which is
+   * specifiers work in both places by construction: `@blobavatar/react`, which is
    * a real package here and a declared dependency there, and `@/components/ui/…`
    * and `@/lib/utils`, which are the consumer's aliases and happen to be this
    * app's as well. Anything else resolves in exactly one of the two, and the
    * one it fails in is somebody else's project.
    */
   test("imports only what resolves on both sides of the copy", async () => {
-    const allowed = /^(react|blobatar(\/[\w.-]+)?|@blobatar\/react|@\/(lib|components)\/)/;
+    const allowed = /^(react|blobavatar(\/[\w.-]+)?|@blobavatar\/react|@\/(lib|components)\/)/;
 
     for (const { item } of SHOWCASE) {
       const source = await Bun.file(

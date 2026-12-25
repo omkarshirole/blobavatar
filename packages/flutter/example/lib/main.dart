@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:blobatar/blobatar.dart' as core;
-import 'package:blobatar/flutter.dart';
+import 'package:blobavatar/blobavatar.dart' as core;
+import 'package:blobavatar/flutter.dart';
 
 import 'web_seed_marks.dart';
 
-void main() => runApp(const BlobatarExampleApp());
+void main() => runApp(const BlobavatarExampleApp());
 
 const List<_ShapeOption> _shapes = [
   _ShapeOption('auto', null),
@@ -45,13 +45,13 @@ class _ShapeOption {
   const _ShapeOption(this.name, this.at);
 }
 
-class BlobatarExampleApp extends StatelessWidget {
-  const BlobatarExampleApp({super.key});
+class BlobavatarExampleApp extends StatelessWidget {
+  const BlobavatarExampleApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Blobatar studio',
+      title: 'Blobavatar studio',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -61,28 +61,28 @@ class BlobatarExampleApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xfff7f7fb),
         useMaterial3: true,
       ),
-      home: const BlobatarStudioPage(),
+      home: const BlobavatarStudioPage(),
     );
   }
 }
 
-class BlobatarStudioPage extends StatefulWidget {
-  const BlobatarStudioPage({super.key});
+class BlobavatarStudioPage extends StatefulWidget {
+  const BlobavatarStudioPage({super.key});
 
   @override
-  State<BlobatarStudioPage> createState() => _BlobatarStudioPageState();
+  State<BlobavatarStudioPage> createState() => _BlobavatarStudioPageState();
 }
 
-class _BlobatarStudioPageState extends State<BlobatarStudioPage> {
+class _BlobavatarStudioPageState extends State<BlobavatarStudioPage> {
   final TextEditingController _nameController = TextEditingController(
-    text: 'alain00',
+    text: 'omkar',
   );
-  String _name = 'alain00';
+  String _name = 'omkar';
   _ShapeOption _shape = _shapes.first;
   core.Expression _expression = core.idle;
   double? _hue;
   core.Backdrop _background = core.Backdrop.none;
-  BlobatarAnimation _animation = BlobatarAnimation.always;
+  BlobavatarAnimation _animation = BlobavatarAnimation.always;
   bool _motionActive = true;
 
   @override
@@ -125,7 +125,7 @@ class _BlobatarStudioPageState extends State<BlobatarStudioPage> {
     final bool locked = mark != null;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Blobatar Studio')),
+      appBar: AppBar(title: const Text('Blobavatar Studio')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 36),
         child: Center(
@@ -174,7 +174,7 @@ class _BlobatarStudioPageState extends State<BlobatarStudioPage> {
                           setState(() => _hue = value),
                       onBackgroundChanged: (core.Backdrop value) =>
                           setState(() => _background = value),
-                      onAnimationChanged: (BlobatarAnimation value) =>
+                      onAnimationChanged: (BlobavatarAnimation value) =>
                           setState(() => _animation = value),
                       onMotionActiveChanged: (bool value) =>
                           setState(() => _motionActive = value),
@@ -217,7 +217,7 @@ class _BlobatarStudioPageState extends State<BlobatarStudioPage> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Twelve fixed names, always rendered as the same blobatars.',
+                  'Twelve fixed names, always rendered as the same blobavatars.',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
@@ -226,12 +226,12 @@ class _BlobatarStudioPageState extends State<BlobatarStudioPage> {
                 const Center(child: _SeededGallery()),
                 const SizedBox(height: 28),
                 Text(
-                  'Blobatar easter eggs',
+                  'Blobavatar easter eggs',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'These example-only marks mirror blobatar.dev. Their shape '
+                  'These example-only marks mirror omkarshirole.github.io/blobavatar. Their shape '
                   'and expression are intentionally locked.',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -271,7 +271,7 @@ class _Preview extends StatelessWidget {
   final core.Expression expression;
   final double? hue;
   final core.Backdrop background;
-  final BlobatarAnimation animation;
+  final BlobavatarAnimation animation;
   final bool motionActive;
   final WebSeedMark? mark;
 
@@ -290,14 +290,14 @@ class _Preview extends StatelessWidget {
   Widget build(BuildContext context) {
     final WebSeedMark? currentMark = mark;
     final Widget avatar = currentMark == null
-        ? AnimatedBlobatar(
-            key: const ValueKey<String>('preview-blobatar'),
+        ? AnimatedBlobavatar(
+            key: const ValueKey<String>('preview-blobavatar'),
             name: name,
             size: 250,
-            semanticLabel: '$name blobatar',
+            semanticLabel: '$name blobavatar',
             animation: animation,
             active: motionActive,
-            options: core.BlobatarOptions(
+            options: core.BlobavatarOptions(
               background: background,
               hue: hue,
               expression: expression,
@@ -347,13 +347,13 @@ class _Controls extends StatelessWidget {
   final core.Expression expression;
   final double? hue;
   final core.Backdrop background;
-  final BlobatarAnimation animation;
+  final BlobavatarAnimation animation;
   final bool motionActive;
   final bool locked;
   final ValueChanged<String> onNameChanged;
   final ValueChanged<double?> onHueChanged;
   final ValueChanged<core.Backdrop> onBackgroundChanged;
-  final ValueChanged<BlobatarAnimation> onAnimationChanged;
+  final ValueChanged<BlobavatarAnimation> onAnimationChanged;
   final ValueChanged<bool> onMotionActiveChanged;
   final VoidCallback onAppearancePressed;
 
@@ -444,24 +444,24 @@ class _Controls extends StatelessWidget {
             const SizedBox(height: 22),
             const _ControlLabel('Motion'),
             const SizedBox(height: 8),
-            SegmentedButton<BlobatarAnimation>(
+            SegmentedButton<BlobavatarAnimation>(
               key: const ValueKey<String>('motion-mode-picker'),
-              segments: const <ButtonSegment<BlobatarAnimation>>[
-                ButtonSegment<BlobatarAnimation>(
-                  value: BlobatarAnimation.hover,
+              segments: const <ButtonSegment<BlobavatarAnimation>>[
+                ButtonSegment<BlobavatarAnimation>(
+                  value: BlobavatarAnimation.hover,
                   label: Text('hover'),
                   icon: Icon(Icons.touch_app_outlined),
                 ),
-                ButtonSegment<BlobatarAnimation>(
-                  value: BlobatarAnimation.always,
+                ButtonSegment<BlobavatarAnimation>(
+                  value: BlobavatarAnimation.always,
                   label: Text('always'),
                   icon: Icon(Icons.motion_photos_on_outlined),
                 ),
               ],
-              selected: <BlobatarAnimation>{animation},
+              selected: <BlobavatarAnimation>{animation},
               onSelectionChanged: locked
                   ? null
-                  : (Set<BlobatarAnimation> selection) =>
+                  : (Set<BlobavatarAnimation> selection) =>
                       onAnimationChanged(selection.single),
             ),
             const SizedBox(height: 8),
@@ -701,7 +701,7 @@ class _AppearanceSheetState extends State<_AppearanceSheet> {
                         name: widget.name,
                         label: option.name,
                         selected: option == _shape,
-                        options: core.BlobatarOptions(
+                        options: core.BlobavatarOptions(
                           background: core.Backdrop.circle,
                           hue: widget.hue,
                           expression: _expression,
@@ -734,7 +734,7 @@ class _AppearanceSheetState extends State<_AppearanceSheet> {
                         name: widget.name,
                         label: option.name,
                         selected: option == _expression,
-                        options: core.BlobatarOptions(
+                        options: core.BlobavatarOptions(
                           background: core.Backdrop.circle,
                           hue: widget.hue,
                           expression: option,
@@ -760,7 +760,7 @@ class _AvatarOptionTile extends StatelessWidget {
   final String name;
   final String label;
   final bool selected;
-  final core.BlobatarOptions options;
+  final core.BlobavatarOptions options;
   final VoidCallback onTap;
 
   const _AvatarOptionTile({
@@ -787,7 +787,7 @@ class _AvatarOptionTile extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Blobatar(
+              Blobavatar(
                 name: name.isEmpty ? ' ' : name,
                 size: 54,
                 options: options,
@@ -852,12 +852,12 @@ class _MotionDemoAvatar extends StatelessWidget {
       width: 150,
       child: Column(
         children: <Widget>[
-          AnimatedBlobatar(
+          AnimatedBlobavatar(
             name: name,
             size: 130,
-            animation: BlobatarAnimation.always,
-            semanticLabel: '$label blobatar',
-            options: core.BlobatarOptions(
+            animation: BlobavatarAnimation.always,
+            semanticLabel: '$label blobavatar',
+            options: core.BlobavatarOptions(
               background: core.Backdrop.squircle,
               expression: expression,
             ),
@@ -892,13 +892,13 @@ class _SeededGallery extends StatelessWidget {
           return Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              AnimatedBlobatar(
+              AnimatedBlobavatar(
                 key: ValueKey<String>('gallery-avatar-$index'),
                 name: name,
                 size: 74,
-                semanticLabel: '$name blobatar',
-                animation: BlobatarAnimation.hover,
-                options: const core.BlobatarOptions(
+                semanticLabel: '$name blobavatar',
+                animation: BlobavatarAnimation.hover,
+                options: const core.BlobavatarOptions(
                   background: core.Backdrop.circle,
                 ),
               ),

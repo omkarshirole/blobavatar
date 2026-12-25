@@ -10,7 +10,7 @@
  * ## Why not `npm publish --workspaces`
  *
  * Because it is wrong here, and quietly. `--workspaces` publishes every
- * non-private workspace member, which includes `blobatar-codemod` — and the
+ * non-private workspace member, which includes `blobavatar-codemod` — and the
  * codemod is unscoped precisely so the `fixed` group cannot drag it to the
  * library's version (see its `"//name"`). It sits at 0.1.0 while the library is
  * at 2.x, so a library release would attempt to republish an unchanged 0.1.0
@@ -41,7 +41,7 @@ const config = (await Bun.file(".changeset/config.json").json()) as {
  */
 const FIXED: string[] = config.fixed?.[0] ?? [];
 
-/** `@blobatar/*`-style globs only — one trailing `*`, no other wildcards. */
+/** `@blobavatar/*`-style globs only — one trailing `*`, no other wildcards. */
 const inLockstep = (name: string) =>
   FIXED.some((pattern) =>
     pattern.endsWith("*") ? name.startsWith(pattern.slice(0, -1)) : name === pattern,

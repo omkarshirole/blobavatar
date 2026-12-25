@@ -1,15 +1,15 @@
 /**
- * `@blobatar/angular` — the Angular adapter.
+ * `@blobavatar/angular` — the Angular adapter.
  *
  * ```ts
- * import { Blobatar } from "@blobatar/angular";
+ * import { Blobavatar } from "@blobavatar/angular";
  *
  * @Component({
- *   imports: [Blobatar],
- *   template: `<blobatar [name]="user.email" [size]="48" />`,
+ *   imports: [Blobavatar],
+ *   template: `<blobavatar [name]="user.email" [size]="48" />`,
  * })
  * ```
  */
 
-export { Blobatar } from "./blobatar.component";
-export type { Animate, BlobatarOptions, Expression } from "blobatar/internal";
+export { Blobavatar } from "./blobavatar.component";
+export type { Animate, BlobavatarOptions, Expression } from "blobavatar/internal";

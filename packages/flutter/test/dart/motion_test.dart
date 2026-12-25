@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
 
-import 'package:blobatar/blobatar.dart';
+import 'package:blobavatar/blobavatar.dart';
 
 void main() {
   group('motion seeds', () {

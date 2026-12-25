@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "blobatar",
+	"name": "blobavatar",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-08-17",
 	// No `nodejs_compat`: the library is zero-dependency and the endpoint uses
@@ -14,7 +14,7 @@
    * That distinction is the economics of this whole arrangement: asset requests
    * are free and unmetered, Worker requests are billed. `run_worker_first`
    * scopes the Worker to `/avatar/*`, so a visitor reading the site costs
-   * nothing and only a rendered blobatar counts.
+   * nothing and only a rendered blobavatar counts.
    *
    * `auto-trailing-slash` is what `cleanUrls` was doing on Vercel — `/editor`
    * resolves to `editor.html`, and a link somebody already shared keeps working.
@@ -56,7 +56,7 @@
 		]
 	},
 	/*
-   * Storage: one D1 database, called `blobatar`, for everything the site keeps.
+   * Storage: one D1 database, called `blobavatar`, for everything the site keeps.
    *
    * Here rather than in `apps/api`, which ADR 0005 keeps free of anything
    * account-specific so that a fork can deploy it unchanged — a D1 binding
@@ -70,41 +70,18 @@
    * feature that is never coming. The next feature's tables land in here,
    * under this binding, beside the wall's.
    *
-   * `database_id` is this account's and is not a secret; `wrangler d1 create
-   * blobatar` is what produces it, and it is the one step in this feature that
-   * cannot be done from the repo. Migrations live beside the queries they
+   * `database_id` below is a placeholder. `wrangler d1 create blobavatar` prints
+   * the real one, which is not a secret, and it is the one step in this feature
+   * that cannot be done from the repo. Migrations live beside the queries they
    * create tables for rather than in a top-level `migrations/`, because the
    * whole of the wall's server side is one directory.
    */
 	"d1_databases": [
 		{
-			"binding": "BLOBATAR",
-			"database_name": "blobatar",
-			"database_id": "34c378de-80ec-4f5b-a3f7-2c8232fb3dc7",
+			"binding": "BLOBAVATAR",
+			"database_name": "blobavatar",
+			"database_id": "00000000-0000-0000-0000-000000000000",
 			"migrations_dir": "worker/wall/migrations"
-		}
-	],
-	/*
-   * Both hostnames, as custom domains.
-   *
-   * `custom_domain: true` makes Wrangler own the DNS record and the route
-   * together. The apex and `www` currently hold A records pointing at Vercel —
-   * those must be deleted first, or the deploy fails on the conflict. That
-   * deletion is the cutover; see the README.
-   *
-   * The apex 308-redirects to `www` on Vercel today. Cloudflare will not do
-   * that on its own, so a Redirect Rule has to reproduce it — the alternative
-   * is two hostnames serving identical content, which is a duplicate-content
-   * problem and splits every cache in the path.
-   */
-	"routes": [
-		{
-			"pattern": "blobatar.dev",
-			"custom_domain": true
-		},
-		{
-			"pattern": "www.blobatar.dev",
-			"custom_domain": true
 		}
 	],
 	"observability": {

@@ -12,7 +12,7 @@
  * `requestAnimationFrame` callback is wrapped before any of its own code runs
  * and every invocation is timed. That callback is exactly `WallCanvas.draw`.
  *
- * It also counts `new Image()`, which is one blobatar being rasterised. That
+ * It also counts `new Image()`, which is one blobavatar being rasterised. That
  * number is the sprite cache turned inside out: it should climb while panning
  * into unseen wall and be *exactly zero* while idle. It was not, once — see the
  * eviction guard in `apps/site/src/wall/paint.ts` — and a regression there is

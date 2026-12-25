@@ -43,7 +43,7 @@ export const hashAddress = (ip: string, day: string, secret: string) =>
 export const addressOf = (request: Request) => request.headers.get("CF-Connecting-IP");
 
 /** A fresh token. 32 bytes of CSPRNG — this is the only thing a visitor holds
- * that proves a blobatar is theirs. */
+ * that proves a blobavatar is theirs. */
 export const newToken = () => hex(crypto.getRandomValues(new Uint8Array(32)).buffer);
 
 /** Tokens are stored hashed, so a leaked database is not a pile of working

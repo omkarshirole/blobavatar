@@ -11,7 +11,7 @@ Allow: /
 # Generated from `manifest.ts` by `sitemap.ts`, so it cannot go stale on the
 # next page added. `/wall` is deliberately absent: it is a development preview
 # against fixture data, not a page anybody should be sent to.
-Sitemap: https://blobatar.dev/sitemap.xml
+Sitemap: https://omkarshirole.github.io/blobavatar/sitemap.xml
 
 # Written in prose, for anything that reads rather than crawls.
 # /llms.txt     the library and when to reach for it

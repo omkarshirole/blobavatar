@@ -1,11 +1,11 @@
 /**
  * Publish build for the React adapter.
  *
- * Nothing of `blobatar` is inlined. The external list is the whole point of the
+ * Nothing of `blobavatar` is inlined. The external list is the whole point of the
  * split: core is a peer dependency resolved at the consumer's install, so a
  * React app and a Vue app on the same page would share one renderer rather than
  * carrying a private copy each — which is what the standalone-entry build in
- * `packages/blobatar/scripts/build.ts` deliberately does for *its* entries, and
+ * `packages/blobavatar/scripts/build.ts` deliberately does for *its* entries, and
  * the reason that trade is stated there rather than assumed here.
  */
 
@@ -27,7 +27,7 @@ const build = await Bun.build({
   format: "esm",
   minify: true,
   sourcemap: "linked",
-  external: ["blobatar", "blobatar/react", "blobatar/gaze", "blobatar/internal", "blobatar/uri", "react", "react/jsx-runtime", "react/jsx-dev-runtime"],
+  external: ["blobavatar", "blobavatar/react", "blobavatar/gaze", "blobavatar/internal", "blobavatar/uri", "react", "react/jsx-runtime", "react/jsx-dev-runtime"],
   // Carried over from core's build, and for the same reason: Bun picks the JSX
   // runtime off `process.env.NODE_ENV`, and a publish build run from a normal
   // shell has it unset — so without this the package ships `react/jsx-dev-runtime`

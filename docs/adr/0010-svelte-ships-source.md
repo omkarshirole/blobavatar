@@ -1,6 +1,6 @@
 # The Svelte adapter publishes source, not a build
 
-`@blobatar/svelte` ships its `.svelte` component and a JavaScript entry that
+`@blobavatar/svelte` ships its `.svelte` component and a JavaScript entry that
 re-exports it. There is no `dist`, no `build` script, and no `default` export
 condition — the package is reachable only through the `svelte` condition, which
 every Svelte toolchain applies and nothing else does.
@@ -26,7 +26,7 @@ form, so there is nothing for the extra builds to be.
 the component. It refuses to run: `svelte2tsx` does not emit under TypeScript 7,
 which is the version this workspace is on. Pinning an older compiler inside one
 package to run a codegen step whose whole output is six lines was the worse
-trade, so `src/Blobatar.svelte.d.ts` is written by hand and `svelte-check` is
+trade, so `src/Blobavatar.svelte.d.ts` is written by hand and `svelte-check` is
 what keeps it honest — a prop added to the component and not to `types.d.ts`
 fails the check.
 
@@ -38,14 +38,14 @@ config, a test runner — would load raw TypeScript that imports a `.svelte` fil
 and fail somewhere far from the cause.
 
 Omitting `default` makes the failure `ERR_PACKAGE_PATH_NOT_EXPORTED`, naming
-this package. That is the true answer to "resolve `@blobatar/svelte` without a
+this package. That is the true answer to "resolve `@blobavatar/svelte` without a
 Svelte compiler": there is nothing here for you. A condition that hands over a
 file the caller cannot execute is worse than no condition at all.
 
 ## Consequences
 
 **The ship gate had to grow a second way of measuring, and this is the part that
-matters.** `CONTEXT.md` defines it as "what does `bun add @blobatar/react`
+matters.** `CONTEXT.md` defines it as "what does `bun add @blobavatar/react`
 cost". A first attempt gave this package `budget: 0` and a `skip: true`, which
 silently narrowed that sentence to "what does it cost when it happens to have a
 dist" — and left the one package whose published artifact is *source* as the

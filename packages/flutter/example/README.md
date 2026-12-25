@@ -1,18 +1,18 @@
-# Blobatar Flutter example
+# Blobavatar Flutter example
 
 <p align="center">
   <img
-    src="../flutter_blobatar_studio.png"
+    src="../flutter_blobavatar_studio.png"
     width="360"
-    alt="Blobatar Studio showing the animated preview, appearance controls, held expression loops, seeded gallery, and Claude/Codex easter eggs"
+    alt="Blobavatar Studio showing the animated preview, appearance controls, held expression loops, seeded gallery, and Claude/Codex easter eggs"
   >
 </p>
 
-This app provides a live editor for the local `blobatar` package. Enter any
+This app provides a live editor for the local `blobavatar` package. Enter any
 seed, choose a generation-2 silhouette and expression from the visual bottom
 sheet, then tune the hue, backdrop, and hover/always motion mode. Held
 expression demos and a hover-animated 3-by-4 gallery show elapsed-time motion.
-The Claude and Codex cards mirror blobatar.dev's example-only seed easter eggs,
+The Claude and Codex cards mirror omkarshirole.github.io/blobavatar's example-only seed easter eggs,
 so their appearance and motion controls stay locked.
 
 From the repository root:

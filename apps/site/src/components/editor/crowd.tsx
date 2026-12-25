@@ -1,12 +1,12 @@
-import { Blobatar } from "@blobatar/react";
-import { type TraitOverrides } from "blobatar";
+import { Blobavatar } from "@blobavatar/react";
+import { type TraitOverrides } from "blobavatar";
 import { NAMES } from "@/names";
 import { cn } from "@/lib/utils";
 
 /**
  * Other names under the same config.
  *
- * The page has one preview and a config that does not describe one blobatar. A
+ * The page has one preview and a config that does not describe one blobavatar. A
  * pinned axis is fixed for everybody and a narrowed one is not — so a config
  * narrowed to three silhouettes renders three different creatures, of which the
  * preview shows whichever one the name in the box happens to land on. Without
@@ -101,11 +101,11 @@ export function Crowd({
           >
             {/*
               Static, whatever the motion toggle says. Seven live SVG trees
-              beside the blobatar you are watching is seven things competing
+              beside the blobavatar you are watching is seven things competing
               with it — the picker tiles settled this already — and the motion
               control is a statement about the snippet, not about this row.
             */}
-            <Blobatar name={other} traits={pinned} alt="" className="size-8" />
+            <Blobavatar name={other} traits={pinned} alt="" className="size-8" />
           </button>
         ))}
       </div>

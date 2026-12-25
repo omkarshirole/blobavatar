@@ -28,7 +28,7 @@
  * its whole `<svg>` on any prop change, which left the binding holding a
  * detached node and every idle animation restarting from phase zero.
  *
- * Modelled on `packages/blobatar/scripts/probe-compose.ts`, including the
+ * Modelled on `packages/blobavatar/scripts/probe-compose.ts`, including the
  * handoff: the page posts its verdicts rather than being read out of the
  * browser, so there is no protocol client in this repository. One engine rather
  * than that file's two — what is under test is each framework's own plumbing
@@ -167,13 +167,13 @@ if (!build.success) {
    `gaze.css` is a page where every check below reads zero. */
 const css = await Promise.all(
   ["motion.css", "gaze.css"].map((f) =>
-    Bun.file(`${import.meta.dir}/../../blobatar/dist/${f}`).text(),
+    Bun.file(`${import.meta.dir}/../../blobavatar/dist/${f}`).text(),
   ),
 );
 /**
  * The server's half of the hydration fixture, rendered here rather than there.
  *
- * Importing `@blobatar/solid` from this script resolves the `node` condition,
+ * Importing `@blobavatar/solid` from this script resolves the `node` condition,
  * which is the SSR build — a different compilation of the same source, and the
  * one whose markup a consumer's server sends. The page then hydrates it with
  * the DOM build, which is what a browser resolves. Both halves are the real
@@ -186,11 +186,11 @@ const css = await Promise.all(
  * check B is here to catch. That would be a false failure rather than a false
  * pass, but it is worth stating which of the two this line is holding.
  */
-const { Blobatar: Served } = await import("@blobatar/solid");
+const { Blobavatar: Served } = await import("@blobavatar/solid");
 const { renderToString, generateHydrationScript, createComponent } = await import("solid-js/web");
 /*
  * `createComponent`, not a plain call, and the two are not interchangeable
- * here. It is what `<Blobatar/>` compiles to, and it opens a component
+ * here. It is what `<Blobavatar/>` compiles to, and it opens a component
  * boundary that the hydration keys are numbered against — so calling the
  * function directly on this side (which the equivalence suite does, and is
  * right to: it only compares markup) numbers the server's nodes differently

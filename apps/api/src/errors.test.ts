@@ -12,7 +12,7 @@ import { avatar } from "./avatar";
 import { DOCS, ERROR_CODES } from "./errors";
 import worker from "./index";
 
-const ORIGIN = "https://blobatar.dev";
+const ORIGIN = "https://blobavatar.test";
 const json = { accept: "application/json" };
 // What a browser and an <img> actually send. Neither names JSON.
 const browser = { accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" };

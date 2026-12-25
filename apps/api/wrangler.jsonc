@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "blobatar-api",
+  "name": "blobavatar-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-08-17",
 
@@ -12,10 +12,10 @@
   /*
    * No routes, no assets, and that is the point.
    *
-   * `apps/site` is this same endpoint with the blobatar.dev hostnames and the
+   * `apps/site` is this same endpoint with the omkarshirole.github.io/blobavatar hostnames and the
    * landing page attached; this config is deliberately the version with nothing
    * account-specific in it, so that a clone deploys as-is on somebody else's
-   * account and answers on `blobatar-api.<subdomain>.workers.dev`. Adding a
+   * account and answers on `blobavatar-api.<subdomain>.workers.dev`. Adding a
    * custom domain here would make every deploy but ours fail on a hostname the
    * deployer does not own.
    *

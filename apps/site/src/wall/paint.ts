@@ -1,5 +1,5 @@
-import { _layout } from "blobatar";
-import { blobatar } from "blobatar/blob";
+import { _layout } from "blobavatar";
+import { blobavatar } from "blobavatar/blob";
 import type { ChunkBody } from "./chunk";
 import {
   CELL,
@@ -25,7 +25,7 @@ import { cellAt, chunkKey, chunksCovering, type Cell } from "./geometry";
  */
 
 /**
- * The size a blobatar is rasterised at, once, and then scaled to whatever the
+ * The size a blobavatar is rasterised at, once, and then scaled to whatever the
  * zoom asks for.
  *
  * 96 is a mild upscale at reading zoom and a larger one at maximum, which blobs
@@ -38,7 +38,7 @@ import { cellAt, chunkKey, chunksCovering, type Cell } from "./geometry";
 const SPRITE_PX = 96;
 
 /**
- * How many rasterised blobatars to keep.
+ * How many rasterised blobavatars to keep.
  *
  * Every seed is different, so there is no sharing to exploit and the cache is
  * simply a window onto wherever the visitor has been. At 96px and four bytes a
@@ -62,7 +62,7 @@ const SPRITE_PX = 96;
 const SPRITE_BUDGET = 1500;
 
 /**
- * Below this zoom, blobatars are drawn as their colour and nothing else.
+ * Below this zoom, blobavatars are drawn as their colour and nothing else.
  *
  * Reachable now, and the reason the floor could move at all. It sat below
  * `MIN_ZOOM` — never, for practical purposes — until the floor went to 0.1, and
@@ -100,7 +100,7 @@ const colours = new Map<string, string>();
  * The blob's body colour, resolved through the library rather than guessed.
  *
  * `_layout` is the same resolution the renderer runs, so the dot drawn at low
- * zoom and the blobatar drawn at high zoom cannot disagree about what colour
+ * zoom and the blobavatar drawn at high zoom cannot disagree about what colour
  * somebody is. It is underscored and not public API; the editor reads it the
  * same way for the same reason.
  */
@@ -115,7 +115,7 @@ export function colourOf(seed: string, expression: string): string {
 }
 
 /**
- * A rasterised blobatar.
+ * A rasterised blobavatar.
  *
  * `bitmap` rather than the `<img>` it was decoded from, and that is a
  * measured decision rather than a tidy one. The source is an SVG data URI, and
@@ -143,7 +143,7 @@ const sprites = new Map<string, Sprite>();
 let frame = 0;
 
 /**
- * A rasterised blobatar, or `null` while it is still decoding.
+ * A rasterised blobavatar, or `null` while it is still decoding.
  *
  * Never blocks and never throws: a caller that gets `null` draws the colour dot
  * instead, so a blob resolves from a coloured cell into a face rather than
@@ -198,7 +198,7 @@ export function spriteOf(
   // colours, it is simply less detailed.
   image.onerror = () => sprites.delete(key);
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-    blobatar(seed, { expression: faceOf(expression), size: SPRITE_PX }),
+    blobavatar(seed, { expression: faceOf(expression), size: SPRITE_PX }),
   )}`;
 
   return null;
@@ -240,7 +240,7 @@ function dot(ctx: CanvasRenderingContext2D, sx: number, sy: number, size: number
 /**
  * The cell under the pointer is not drawn here at all.
  *
- * It is a real `<Blobatar>` laid over the canvas by `WallCanvas`, because the
+ * It is a real `<Blobavatar>` laid over the canvas by `WallCanvas`, because the
  * library animates a pose with CSS and a rasterised sprite cannot animate at
  * all. This file draws the crowd; the DOM draws the one you are asking about.
  * Skipping it here is what stops the still copy from showing through while the
@@ -268,7 +268,7 @@ export type Scene = {
  * That reads as "nothing here" where the section is asking you to click, and it
  * makes panning across a quiet region look like a frozen canvas, because
  * nothing on screen moves. Ruled ground fixes both: an empty cell becomes a
- * place a blobatar goes, and the wall visibly slides under the drag.
+ * place a blobavatar goes, and the wall visibly slides under the drag.
  *
  * Three things keep it from turning the wall into a spreadsheet, which is the
  * failure mode ADR 0011 names:
@@ -378,7 +378,7 @@ export function paint(ctx: CanvasRenderingContext2D, scene: Scene) {
 
   if (scene.mine) {
     /*
-     * Off screen, your own blobatar becomes an arrow pinned to the edge
+     * Off screen, your own blobavatar becomes an arrow pinned to the edge
      * pointing at where it went. On screen it is drawn exactly like everybody
      * else's — no ring.
      *
@@ -386,7 +386,7 @@ export function paint(ctx: CanvasRenderingContext2D, scene: Scene) {
      * blob is chrome laid over the surface, and it marked the one cell that
      * needs no marking, since the person looking at it is the person who put it
      * there. What the ring was actually for is the case it now handles alone —
-     * finding your blobatar when it is not on screen.
+     * finding your blobavatar when it is not on screen.
      *
      * The arrow is drawn here rather than as a DOM element so that it moves
      * with the wall on the same frame the wall does — a chevron lagging the

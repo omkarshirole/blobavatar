@@ -11,7 +11,7 @@
  * this component is about, and it answers it with the only thing on the page
  * that has eyes.
  *
- * Hidden, the blobatar watches the caret: your typing is already secret, so
+ * Hidden, the blobavatar watches the caret: your typing is already secret, so
  * something attending to it reads as company rather than as surveillance.
  * Revealed, it goes `sleepy` and its eyes settle to the middle. It is not
  * looking. That is a joke, and it is also the honest status indicator for the
@@ -21,7 +21,7 @@
  *
  * Every other motion layer in this library is a stylesheet the browser runs on
  * its own. This one is not, and the reason is that a gaze is a function of
- * where the pointer is, which no keyframe can know. `blobatar/gaze` is that
+ * where the pointer is, which no keyframe can know. `blobavatar/gaze` is that
  * function; this file is one opinion about what to point it at.
  *
  * The opinion is: the caret for as long as the field has focus, the pointer
@@ -35,11 +35,11 @@
  * It does not measure your password's strength, and it deliberately has no
  * opinion about it. A meter is a different component with a different argument
  * to make, and gluing one to a face means the face is now reporting a policy.
- * The blobatar here reports exactly one thing: whether anyone can read your
+ * The blobavatar here reports exactly one thing: whether anyone can read your
  * screen.
  *
  * Needs the library's stylesheets, imported once, anywhere in your app:
- * `import "blobatar/motion.css"` and `import "blobatar/gaze.css"`. Without the
+ * `import "blobavatar/motion.css"` and `import "blobavatar/gaze.css"`. Without the
  * second the face is correct and simply holds still.
  */
 "use client";
@@ -49,10 +49,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
    global that happens to exist in this repo and may not in the project this
    file gets copied into. The sibling items do the same. */
 import type { ComponentProps } from "react";
-import { Blobatar } from "@blobatar/react";
-import type { BlobatarOptions } from "blobatar";
-import { useGaze } from "@blobatar/react/gaze";
-import { sleepy } from "blobatar/expression";
+import { Blobavatar } from "@blobavatar/react";
+import type { BlobavatarOptions } from "blobavatar";
+import { useGaze } from "@blobavatar/react/gaze";
+import { sleepy } from "blobavatar/expression";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
@@ -149,16 +149,16 @@ export type PasswordFieldProps = Omit<
    * `{ traits: { shape: [0.11] } }` pins the silhouette so a login screen and a
    * change-password screen show the same creature.
    */
-  blobatar?: BlobatarOptions;
+  blobavatar?: BlobavatarOptions;
   /** The label above the field. */
   label?: string;
   className?: string;
 };
 
 export function PasswordField({
-  name = "alain00",
+  name = "omkar",
   size = 160,
-  blobatar,
+  blobavatar,
   label = "Password",
   className,
   value,
@@ -193,7 +193,7 @@ export function PasswordField({
    */
   const { ref: face, lookAt } = useGaze({
     /*
-     * The excursion, in viewBox units, and what opts this blobatar into the
+     * The excursion, in viewBox units, and what opts this blobavatar into the
      * layer at all. Three is a little over twice the idle glance's widest stop:
      * a deliberate look at this size, and short of the eyes leaving the
      * silhouette.
@@ -202,16 +202,16 @@ export function PasswordField({
      * component rather than about the page it lands on, and a registry item is
      * copied into projects whose CSS it knows nothing about. The hook writes it
      * inline and remeasures, so the driver's write threshold follows it. A page
-     * styling a whole field of blobatars wants the CSS property instead, which
+     * styling a whole field of blobavatars wants the CSS property instead, which
      * inherits and can be made responsive.
      */
     travel: 16,
   });
   const input = useRef<HTMLInputElement>(null);
-  const fieldId = id ?? "blobatar-password";
+  const fieldId = id ?? "blobavatar-password";
 
   /*
-   * The driver is the hook's, created once when the blobatar mounts and torn
+   * The driver is the hook's, created once when the blobavatar mounts and torn
    * down when it leaves. It is deliberately not rebuilt when the state below
    * changes: it holds the eyes' current position, so a new one on every
    * keystroke would snap them to centre between every pair of letters. What
@@ -225,7 +225,7 @@ export function PasswordField({
      * Revealed: the eyes go to the middle and stay there.
      *
      * `"rest"` and not `null`, and the difference is the whole gag. Let go, the
-     * blobatar would get its idle glance back and start looking around the room
+     * blobavatar would get its idle glance back and start looking around the room
      * on its own, which reads as a creature minding its own business rather
      * than as one pointedly not reading your screen. `"rest"` keeps the idle
      * saccade stood down, so the stillness is deliberate and legible as such.
@@ -280,17 +280,17 @@ export function PasswordField({
        the aim has to divide the caret's travel by, so the two being close is
        what makes the look legible as a look. */
     <div className={cn("flex w-full max-w-sm flex-col items-center gap-4", className)}>
-      <Blobatar
+      <Blobavatar
         ref={face}
         /*
          * Spread first, so the two props below win.
          *
          * The other order is a bug that hides until somebody uses the prop:
-         * `blobatar={{ expression: happy }}` would override the `sleepy` pose
+         * `blobavatar={{ expression: happy }}` would override the `sleepy` pose
          * on the branch that is the whole point of the component, and the field
          * would go on reading "Not looking" over a face that plainly was.
          */
-        {...blobatar}
+        {...blobavatar}
         name={name}
         size={size}
         animate="always"
@@ -299,7 +299,7 @@ export function PasswordField({
          * so this is a morph on a creature that was already breathing rather
          * than a swap to a second drawing.
          */
-        expression={shown ? sleepy : blobatar?.expression}
+        expression={shown ? sleepy : blobavatar?.expression}
       />
 
       <div className="w-full">

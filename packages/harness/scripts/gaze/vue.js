@@ -1,5 +1,5 @@
 /**
- * `@blobatar/vue/gaze`, mounted for `checks.js`.
+ * `@blobavatar/vue/gaze`, mounted for `checks.js`.
  *
  * The components are SFCs so that `ref="blob"` goes through Vue's template
  * compiler; this module is the harness around them.

@@ -1,9 +1,9 @@
 {
-  "name": "blobatar-codemod",
+  "name": "blobavatar-codemod",
   "version": "0.1.0",
-  "description": "Rewrites @blobatar/react and @blobatar/vue imports to the @blobatar/* adapter packages.",
+  "description": "Rewrites @blobavatar/react and @blobavatar/vue imports to the @blobavatar/* adapter packages.",
   "type": "module",
-  "//name": "Unscoped, and deliberately not `@blobatar/codemod`. The `fixed` group in `.changeset/config.json` matches `@blobatar/*`, so a scoped name would be dragged to every library major — and a migration tool's version should track the migration it performs, not the generation of the renderer. It is also the one package here that a consumer runs rather than installs.",
+  "//name": "Unscoped, and deliberately not `@blobavatar/codemod`. The `fixed` group in `.changeset/config.json` matches `@blobavatar/*`, so a scoped name would be dragged to every library major — and a migration tool's version should track the migration it performs, not the generation of the renderer. It is also the one package here that a consumer runs rather than installs.",
   "files": [
     "dist",
     "src",
@@ -11,7 +11,7 @@
     "LICENSE"
   ],
   "bin": {
-    "blobatar-codemod": "./dist/cli.js"
+    "blobavatar-codemod": "./dist/cli.js"
   },
   "exports": {
     ".": {
@@ -30,18 +30,18 @@
     "check": "bun run typecheck && bun test"
   },
   "keywords": [
-    "blobatar",
+    "blobavatar",
     "codemod",
     "migration"
   ],
   "license": "MIT",
-  "author": "Alain",
+  "author": "Omkar Shirole",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Alain00/blobatar.git",
+    "url": "git+https://github.com/omkarshirole/blobavatar.git",
     "directory": "packages/codemod"
   },
-  "homepage": "https://github.com/Alain00/blobatar#readme",
-  "bugs": "https://github.com/Alain00/blobatar/issues",
+  "homepage": "https://github.com/omkarshirole/blobavatar#readme",
+  "bugs": "https://github.com/omkarshirole/blobavatar/issues",
   "//check": "No `bun run build` here. The build is a turbo task that `check` depends on, so it runs once for the whole workspace before any check reads a `dist` — a check that rebuilt its own package would delete `dist` out from under a concurrent check in another one."
 }

@@ -1,7 +1,7 @@
 /**
  * Publish build for the React Native adapter.
  *
- * Nothing of `blobatar` is inlined, for the reason the other adapters' builds
+ * Nothing of `blobavatar` is inlined, for the reason the other adapters' builds
  * state: core is a peer dependency resolved at the consumer's install, so an
  * app using both this and another adapter shares one renderer rather than
  * carrying a private copy each.
@@ -25,7 +25,7 @@ import { transformAsync } from "@babel/core";
 /**
  * Workletizing, which is why this package builds through Babel at all.
  *
- * `AnimatedBlobatar` runs its loops on the UI thread, and a function only
+ * `AnimatedBlobavatar` runs its loops on the UI thread, and a function only
  * reaches that thread if `react-native-worklets`' Babel plugin has rewritten
  * it: the plugin captures the function's source and its closed-over values into
  * an `__initData` blob the UI runtime evaluates. A `'worklet'` directive that
@@ -94,7 +94,7 @@ const build = await Bun.build({
   format: "esm",
   minify: true,
   sourcemap: "linked",
-  external: ["blobatar", "blobatar/internal", "blobatar/idle", "react", "react/jsx-runtime", "react/jsx-dev-runtime", "react-native", "react-native-svg", "react-native-reanimated", "react-native-worklets"],
+  external: ["blobavatar", "blobavatar/internal", "blobavatar/idle", "react", "react/jsx-runtime", "react/jsx-dev-runtime", "react-native", "react-native-svg", "react-native-reanimated", "react-native-worklets"],
   // Carried over from core's build, and for the same reason: Bun picks the JSX
   // runtime off `process.env.NODE_ENV`, and a publish build run from a normal
   // shell has it unset, so without this the package ships `react/jsx-dev-runtime`

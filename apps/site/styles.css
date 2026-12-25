@@ -52,8 +52,8 @@
   --font-hand: "Caveat", "Segoe Print", cursive;
 
   /*
-   * Near-black rather than #000. Blob blobatars have a transparent backdrop by
-   * default — the body *is* the blobatar — so they sit directly on this color.
+   * Near-black rather than #000. Blob blobavatars have a transparent backdrop by
+   * default — the body *is* the blobavatar — so they sit directly on this color.
    * Against true black the silhouettes read as cut out; against #0A0A0B they
    * read as placed.
    */
@@ -64,7 +64,7 @@
   --color-line: #232327;
 
   /*
-   * Two tokens, not a theme. The page is monochrome by design — the blobatars
+   * Two tokens, not a theme. The page is monochrome by design — the blobavatars
    * are the only saturated thing on it — so the snippet gets just enough hue
    * to separate what you type from what the library names, and no more.
    */
@@ -309,7 +309,7 @@
 /*
  * The easter eggs — see `src/eggs.tsx`.
  *
- * Two animations, and the split is the same one the hero blobatar makes: an
+ * Two animations, and the split is the same one the hero blobavatar makes: an
  * arrival, and a reaction to being clicked. Each sits on its own wrapper element
  * — see the comment in `eggs.tsx` for why they cannot share one — and both
  * wrappers are HTML rather than SVG, so `transform` pivots about the middle
@@ -318,7 +318,7 @@
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
     /*
-     * The reveal. A blobatar cross-fades into another blobatar because both are
+     * The reveal. A blobavatar cross-fades into another blobavatar because both are
      * the same handful of shapes moving; a mark replacing one is a different
      * thing appearing, so it arrives — up from slightly small, with the
      * overshoot in the easing rather than in a third keyframe.
@@ -328,7 +328,7 @@
     }
 
     /*
-     * The click. The blobatar answers a click with an expression, which a mark
+     * The click. The blobavatar answers a click with an expression, which a mark
      * has no equivalent of — so it answers with the other thing a face does when
      * poked: it rocks, and settles. Rotation only, no scale, so it reads as the
      * mark being knocked rather than as a button press.
@@ -367,15 +367,15 @@
 }
 
 /*
- * No hover lift on any blobatar, anywhere on this page.
+ * No hover lift on any blobavatar, anywhere on this page.
  *
- * `blobatar/motion.css` reacts to a pointer with `translateY(-1.5px)
- * scale(1.04)`. On a page that is mostly blobatars — sixty of them in the wall,
+ * `blobavatar/motion.css` reacts to a pointer with `translateY(-1.5px)
+ * scale(1.04)`. On a page that is mostly blobavatars — sixty of them in the wall,
  * plus the hero — that reads as the layout twitching under the cursor rather
  * than as one creature noticing you.
  *
  * Only the transform is cancelled. `--mo-amp` is untouched, so hover still
- * wakes the idle layers: the wall's blobatars keep breathing and blinking when
+ * wakes the idle layers: the wall's blobavatars keep breathing and blinking when
  * pointed at, which is the reaction actually worth having here.
  *
  * Deliberately outside every `@layer`. Tailwind's layers all lose to unlayered
@@ -389,10 +389,10 @@
 }
 
 /*
- * …except the hero, which is the one blobatar that is asking to be clicked.
+ * …except the hero, which is the one blobavatar that is asking to be clicked.
  *
  * Scale only. The library pairs its 4% with a 1.5px lift, and the lift is what
- * made the reaction read as the blobatar sliding rather than growing — at this
+ * made the reaction read as the blobavatar sliding rather than growing — at this
  * size it is a nudge in a direction, not a response. A pure scale about the
  * middle grows in place, which is what "it noticed you" looks like.
  *
@@ -411,20 +411,20 @@
  * without the gate it would hand the latch straight back.
  */
 @media (hover: hover) and (pointer: fine) {
-  .hero-blobatar .mo-root:hover {
+  .hero-blobavatar .mo-root:hover {
     transform: scale(1.04);
   }
 
   /*
-   * …and the editor's preview, which is the same case: one large blobatar that
+   * …and the editor's preview, which is the same case: one large blobavatar that
    * is the subject of the page rather than one of sixty in a field.
    *
    * Its own selector rather than the hero's class, because the two are not the
-   * same element wearing the same name — the hero's blobatar is a button you
+   * same element wearing the same name — the hero's blobavatar is a button you
    * click for an expression, this one is not clickable at all. Sharing a class
    * would make a later change to either of them silently reach the other.
    *
-   * Slightly under the hero's 4%: this blobatar is on `animate="hover"` by
+   * Slightly under the hero's 4%: this blobavatar is on `animate="hover"` by
    * default, so the scale lands on top of the idle layers waking up rather than
    * on a resting shape.
    */

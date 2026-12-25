@@ -65,14 +65,14 @@ describe("robots.txt", () => {
 
 describe("llms.txt", () => {
   test("opens the way llms.txt asks: an H1, then a blockquote summary", () => {
-    expect(llms.startsWith("# blobatar\n\n> ")).toBe(true);
+    expect(llms.startsWith("# blobavatar\n\n> ")).toBe(true);
   });
 
   test("says when to reach for this, not just what it is", () => {
     // The section is in the package README, so this asserts the derivation
     // carried it rather than asserting a second copy of the words.
     expect(llms).toContain("## When to use it");
-    expect(llms).toContain("Reach for blobatar when");
+    expect(llms).toContain("Reach for blobavatar when");
   });
 
   test("links every indexable page and both machine-readable files", () => {

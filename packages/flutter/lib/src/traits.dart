@@ -1,11 +1,11 @@
 /// Trait reading.
 ///
-/// Dart port of `packages/blobatar/src/traits.ts` at blobatar 2.4.0.
+/// Dart port of `packages/blobavatar/src/traits.ts` at blobavatar 2.4.0.
 ///
 /// Every value is addressed by a string key rather than drawn from a
 /// sequential stream, so trait keys are an append-only namespace: introducing
 /// a new key in a later version leaves every other trait — and therefore every
-/// existing blobatar — untouched.
+/// existing blobavatar — untouched.
 ///
 /// The one thing that is NOT free to change is the contents of a `pick` array,
 /// since option index is part of the mapping. Those are frozen per major.
@@ -19,7 +19,7 @@ import 'hash.dart';
 /// one past the end of a `pick` array and one past `max` — out-of-range
 /// options and counts, from an input that looks entirely reasonable to whoever
 /// typed it. NaN falls to 0 through the same comparison, so a bad parse
-/// renders a blobatar instead of a stack of NaNs.
+/// renders a blobavatar instead of a stack of NaNs.
 ///
 /// Each value is the position in [0, 1) that the hash would otherwise have
 /// produced — the same units the layout reads, which makes this a complete

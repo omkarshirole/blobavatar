@@ -83,7 +83,7 @@ export interface Axis {
  * top-to-bottom the way the panel does is one fewer thing to reconcile when
  * someone comes back to code they generated a month ago.
  *
- * Blobatar 2 reads `body.rot` on polygons as well as on a boxy body: rotating
+ * Blobavatar 2 reads `body.rot` on polygons as well as on a boxy body: rotating
  * a polygon never costs it any of its frame.
  */
 const BASE_AXES: Axis[] = [
@@ -234,7 +234,7 @@ export const candidates = (
  * This is the one rule that makes the page's acceptance test mechanical. The
  * snippet rounds because six decimals off a slider is noise — so if the preview
  * were driven by the unrounded value, the pasted snippet would render a
- * *slightly* different blobatar than the one that was on screen, in a way
+ * *slightly* different blobavatar than the one that was on screen, in a way
  * nobody would ever catch by looking. Rounding at the point of pinning instead
  * means the preview and the snippet are driven by the identical number and the
  * generator's rounding is the identity.

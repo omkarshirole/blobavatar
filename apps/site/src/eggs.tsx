@@ -2,7 +2,7 @@ import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * A handful of names that do not get a blobatar.
+ * A handful of names that do not get a blobavatar.
  *
  * The hero asks you to type a name, and the names people actually try first are
  * not their own — they are the agents they have been talking to all day, the
@@ -23,14 +23,14 @@ import { cn } from "@/lib/utils";
  *
  * Everything about this lives in `apps/site`. The library has no concept of a
  * name that renders as something other than its hash, and it must not grow one:
- * determinism is the whole promise, and a special case inside `blobatar()` would
- * mean `<Blobatar name={user.email} />` could quietly render a logo for a user
+ * determinism is the whole promise, and a special case inside `blobavatar()` would
+ * mean `<Blobavatar name={user.email} />` could quietly render a logo for a user
  * unlucky enough to share a name with one.
  */
 export type Egg = {
   /** The hashed key that matched, used only as a React key — see `KEYS`. */
   id: string;
-  /** Rendered at 100×100, the same viewBox a blobatar uses, so it drops into the same slot. */
+  /** Rendered at 100×100, the same viewBox a blobavatar uses, so it drops into the same slot. */
   Mark: (props: MarkProps) => React.ReactElement;
 };
 
@@ -47,7 +47,7 @@ type MarkProps = Omit<
    *
    * Declared here because `SVGProps` does not carry it: on an `<svg>`, `title`
    * is an element rather than an attribute, so React types it away. Same
-   * two-state contract the library's blobatars use — a name makes it a labelled
+   * two-state contract the library's blobavatars use — a name makes it a labelled
    * image, its absence makes it decoration.
    */
   title?: string;
@@ -71,7 +71,7 @@ type MarkProps = Omit<
  * 32 bits is not a lot of hash, and a collision would render the wrong mark for
  * an innocent name. Across eleven keys the odds of any given name landing on one
  * are about 1 in 400 million, against a failure mode of one visitor getting a
- * funnier blobatar than they asked for.
+ * funnier blobavatar than they asked for.
  */
 const KEYS: Record<string, Egg["Mark"]> = {
   "077730e0": SlashMark,
@@ -126,9 +126,9 @@ export function eggFor(name: string): Egg | null {
 /**
  * Shared frame for every mark.
  *
- * Same viewBox as a blobatar, and the same two-state a11y contract: a `title`
+ * Same viewBox as a blobavatar, and the same two-state a11y contract: a `title`
  * makes it a labelled image, its absence makes it decoration. That is what lets
- * a mark stand in for a blobatar in any of this app's slots without the caller
+ * a mark stand in for a blobavatar in any of this app's slots without the caller
  * knowing which one it got.
  */
 function Mark({
@@ -174,7 +174,7 @@ const PIXELS = [
  * Sized to the wider axis, so the figure spans 90 of the 100 units across and
  * whatever that leaves it vertically. A cell squared off against the taller axis
  * instead would leave the mark floating in a box two thirds empty on both sides
- * — the drawing is landscape, and the box it shares with a blobatar is square.
+ * — the drawing is landscape, and the box it shares with a blobavatar is square.
  */
 const CELL = 90 / PIXELS[0]!.length;
 const ORIGIN_X = (100 - PIXELS[0]!.length * CELL) / 2;
@@ -192,7 +192,7 @@ const ORIGIN_Y = (100 - PIXELS.length * CELL) / 2;
  *
  * *One*, because the eyes and the gaps between the legs are holes rather than
  * painted cells — the body is the only colour in the mark, so whatever it sits
- * on shows through, which is the same deal a blobatar's transparent backdrop
+ * on shows through, which is the same deal a blobavatar's transparent backdrop
  * makes. A hole is a region no subpath covers, which needs the whole silhouette
  * in one element to mean anything.
  *
@@ -389,8 +389,8 @@ function TriangleMark(props: MarkProps) {
 /**
  * The silhouette, and it is not a drawing of one — it is the library's own.
  *
- * Lifted verbatim from `blobatar("shadcn", { traits: { shape: 0.11 } })`, which is
- * this seed's blobatar pinned to the round band. A hand-drawn lump was an earlier
+ * Lifted verbatim from `blobavatar("shadcn", { traits: { shape: 0.11 } })`, which is
+ * this seed's blobavatar pinned to the round band. A hand-drawn lump was an earlier
  * attempt and it read as a circle, because what makes these shapes look generated
  * is the asymmetry nobody draws on purpose.
  *
@@ -422,7 +422,7 @@ const ROUND =
  * the avatar rather than the avatar.
  *
  * So the picture goes in as a picture, clipped to the silhouette so the slot still
- * holds a blobatar-shaped thing and the hero does not move when it lands.
+ * holds a blobavatar-shaped thing and the hero does not move when it lands.
  *
  * It is the one mark here that is not vector, and that costs something real: an
  * `<image>` cannot take the page's colours, cannot invert on a light theme, and does
@@ -437,7 +437,7 @@ const ROUND =
  * frame as a PNG.
  *
  * Named by hash for the same reason `KEYS` is keyed by one. `public/` is served
- * verbatim at `blobatar.dev`, so a file called `shadcn.webp` would hand the
+ * verbatim at `omkarshirole.github.io/blobavatar`, so a file called `shadcn.webp` would hand the
  * punchline to anyone reading a directory listing. This is `key("shadcn")`.
  */
 function PortraitMark(props: MarkProps) {
@@ -476,7 +476,7 @@ function PortraitMark(props: MarkProps) {
  * The product, as a face.
  *
  * A coincidence worth taking: shadcn/ui's mark is two tilted strokes at a 2:1 length
- * ratio, and a blobatar's expression is two tilted capsules — the same two shapes,
+ * ratio, and a blobavatar's expression is two tilted capsules — the same two shapes,
  * arranged the same way, by two people who were not thinking about each other.
  * Rounding the caps is the entire edit, and it turns the logo into a face without
  * adding anything to it. It reads as both at once, and neither reading is a costume
@@ -526,11 +526,11 @@ function SlashMark(props: MarkProps) {
 }
 
 /**
- * A mark in the hero's blobatar slot.
+ * A mark in the hero's blobavatar slot.
  *
  * Exported as its own component rather than left to the caller because the two
  * classes below are the entire behavioural difference between a mark and the
- * blobatar it replaced: `egg-in` is the reveal, and `egg-nudge` is what a click
+ * blobavatar it replaced: `egg-in` is the reveal, and `egg-nudge` is what a click
  * does now that there is no expression to burst into.
  */
 export function EggMark({

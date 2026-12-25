@@ -1,8 +1,8 @@
 /**
  * The v2 → v3 import migration, as a pure string transform.
  *
- * v3 removes `blobatar/react` and `blobatar/vue`; the components live in
- * `@blobatar/react` and `@blobatar/vue`. Nothing else about them changed — same
+ * v3 removes `blobavatar/react` and `blobavatar/vue`; the components live in
+ * `@blobavatar/react` and `@blobavatar/vue`. Nothing else about them changed — same
  * component, same props, same behaviour — so the whole migration is a specifier
  * rewrite, which is exactly the kind of change a consumer should not have to
  * make by hand across a codebase.
@@ -10,27 +10,27 @@
 
 /** The subpaths that moved, and where each went. */
 export const MOVES = {
-  react: "@blobatar/react",
-  vue: "@blobatar/vue",
+  react: "@blobavatar/react",
+  vue: "@blobavatar/vue",
 } as const;
 
 /**
- * Matches `blobatar/react` and `blobatar/vue` anywhere — imports, `require`,
+ * Matches `blobavatar/react` and `blobavatar/vue` anywhere — imports, `require`,
  * dynamic `import()`, JSON dependency keys, prose in comments and docs.
  *
  * A specifier rewrite has no reason to care which of those it is in, and trying
  * to care is how a codemod misses the one form a codebase actually uses.
  *
  * The lookbehind carries the whole of the safety. `@` keeps it from firing on
- * `@blobatar/react`, which literally contains `@blobatar/react` — that is what
+ * `@blobavatar/react`, which literally contains `@blobavatar/react` — that is what
  * makes the transform idempotent, and idempotence is what lets someone re-run
  * it on a half-migrated tree without thinking. `\w`, `/` and `-` keep it off
- * `myblobatar/react`, `vendor/blobatar/react` and `not-blobatar/react`. A
+ * `myblobavatar/react`, `vendor/blobavatar/react` and `not-blobavatar/react`. A
  * leading `\b` alone is not enough for the last of those: `-` is a non-word
  * character, so the boundary matches right after it and the codemod would
  * happily rewrite somebody else's package.
  */
-const SPECIFIER = /(?<![@\w/-])blobatar\/(react|vue)\b/g;
+const SPECIFIER = /(?<![@\w/-])blobavatar\/(react|vue)\b/g;
 
 export interface Change {
   /** 1-indexed line the rewrite landed on. */

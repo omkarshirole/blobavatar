@@ -14,7 +14,7 @@ import { openapi, spec, SPEC_PATH } from "./openapi";
 import { BACKGROUNDS, EXPRESSIONS, GENERATIONS, KNOWN } from "./params";
 import worker from "./index";
 
-const document = openapi("https://blobatar.dev");
+const document = openapi("https://blobavatar.test");
 const operations = Object.entries(document.paths).flatMap(([path, item]) =>
   Object.entries(item as Record<string, any>).map(([method, op]) => ({ path, method, op })),
 );
@@ -98,7 +98,7 @@ describe("the spec is callable by a model", () => {
 
 describe("serving it", () => {
   test("names the origin it was fetched from, not a hardcoded host", async () => {
-    const fork = "https://blobatar-api.someone.workers.dev";
+    const fork = "https://blobavatar-api.someone.workers.dev";
     const res = worker.fetch(new Request(fork + SPEC_PATH));
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
@@ -106,7 +106,7 @@ describe("serving it", () => {
   });
 
   test("is readable cross-origin, since that is where a client is generated", () => {
-    const res = spec(new Request("https://blobatar.dev" + SPEC_PATH));
+    const res = spec(new Request("https://blobavatar.test" + SPEC_PATH));
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
   });
 });

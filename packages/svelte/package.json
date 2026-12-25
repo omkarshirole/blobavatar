@@ -1,7 +1,7 @@
 {
-  "name": "@blobatar/svelte",
+  "name": "@blobavatar/svelte",
   "version": "2.8.0",
-  "description": "Svelte adapter for blobatar — deterministic geometric avatars.",
+  "description": "Svelte adapter for blobavatar — deterministic geometric avatars.",
   "type": "module",
   "files": [
     "src",
@@ -28,17 +28,17 @@
     "check": "bun run typecheck"
   },
   "peerDependencies": {
-    "blobatar": "2.x",
+    "blobavatar": "2.x",
     "svelte": ">=5"
   },
   "devDependencies": {
-    "blobatar": "workspace:*",
+    "blobavatar": "workspace:*",
     "svelte": "^5.0.0",
     "svelte-check": "^4.0.0",
     "typescript": "~6"
   },
   "keywords": [
-    "blobatar",
+    "blobavatar",
     "avatar",
     "identicon",
     "svelte",
@@ -46,16 +46,16 @@
     "deterministic"
   ],
   "license": "MIT",
-  "author": "Alain",
+  "author": "Omkar Shirole",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Alain00/blobatar.git",
+    "url": "git+https://github.com/omkarshirole/blobavatar.git",
     "directory": "packages/svelte"
   },
-  "homepage": "https://github.com/Alain00/blobatar#readme",
-  "bugs": "https://github.com/Alain00/blobatar/issues",
+  "homepage": "https://github.com/omkarshirole/blobavatar#readme",
+  "bugs": "https://github.com/omkarshirole/blobavatar/issues",
   "//exports": "Source-resolved: what ships is Svelte, not JavaScript. A Svelte component only becomes renderable code inside the consumer's own compiler, so there is no built entry for a `default` condition to point at — and none is invented. A resolver without the `svelte` condition gets a resolution error naming this package, which is the true answer, rather than a file it cannot execute. See ADR-0010.",
   "types": "./src/index.d.ts",
   "svelte": "./src/index.js",
-  "//peerDependencies": "`blobatar` is pinned to an exact major, not `^2`. Every package in this set publishes the same version (`.changeset/config.json`), and npm does not enforce that at install time — under ADR-0008 the major names the generation, so a mixed pair is not a version skew, it is the wrong picture. `packages/harness` asserts this range."
+  "//peerDependencies": "`blobavatar` is pinned to an exact major, not `^2`. Every package in this set publishes the same version (`.changeset/config.json`), and npm does not enforce that at install time — under ADR-0008 the major names the generation, so a mixed pair is not a version skew, it is the wrong picture. `packages/harness` asserts this range."
 }

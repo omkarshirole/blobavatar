@@ -1,5 +1,5 @@
 /**
- * Packs `blobatar` and `@blobatar/angular` from this checkout into `vendor/`,
+ * Packs `blobavatar` and `@blobavatar/angular` from this checkout into `vendor/`,
  * under fixed names so `package.json` can point at them across versions.
  *
  * Tarballs rather than `file:../../packages/angular`, and deliberately. A
@@ -28,12 +28,12 @@ mkdirSync(vendor);
 // the lockfile pins the old integrity and `node_modules` keeps the old copy.
 // Clearing both is what makes the next `npm install` pick the new build up.
 rmSync(join(example, "package-lock.json"), { force: true });
-rmSync(join(example, "node_modules", "blobatar"), { recursive: true, force: true });
-rmSync(join(example, "node_modules", "@blobatar", "angular"), { recursive: true, force: true });
+rmSync(join(example, "node_modules", "blobavatar"), { recursive: true, force: true });
+rmSync(join(example, "node_modules", "@blobavatar", "angular"), { recursive: true, force: true });
 
 for (const [dir, name] of [
-  ["packages/blobatar", "blobatar.tgz"],
-  ["packages/angular", "blobatar-angular.tgz"],
+  ["packages/blobavatar", "blobavatar.tgz"],
+  ["packages/angular", "blobavatar-angular.tgz"],
 ] as const) {
   await $`bun pm pack --destination ${vendor}`.cwd(join(root, dir));
   // The one tarball not yet renamed: bun names it after the package version.

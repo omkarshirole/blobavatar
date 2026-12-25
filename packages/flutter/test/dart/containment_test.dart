@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:test/test.dart';
 
-import 'package:blobatar/blobatar.dart';
+import 'package:blobavatar/blobavatar.dart';
 
 /// Dart port of the containment invariants in
-/// `packages/blobatar/test/geometry.test.ts` — the frame guarantee, the
+/// `packages/blobavatar/test/geometry.test.ts` — the frame guarantee, the
 /// face-honesty guarantee, and the same invariants under trait overrides.
 ///
 /// These are the checks that reject broken geometry regardless of what any
@@ -78,7 +78,7 @@ void main() {
   }
 
   /// Distance from a point to the segment joining a capsule's two cap centres.
-  double toSpine(double px, double py, BlobatarLayout l) {
+  double toSpine(double px, double py, BlobavatarLayout l) {
     final double half = l.body.rx - l.body.ry;
     final double dx = math.max(0, (px - l.body.cx).abs() - half);
     return math.sqrt(dx * dx + (py - l.body.cy) * (py - l.body.cy));
@@ -87,7 +87,7 @@ void main() {
   /// Whether a point is inside the drawn silhouette. Conservative everywhere:
   /// the shapes that union extra parts are tested against the core alone, and
   /// the spline shapes against their smallest sampled radius.
-  bool inBody(double px, double py, BlobatarLayout l) {
+  bool inBody(double px, double py, BlobavatarLayout l) {
     final b = l.body;
     if (l.shape == 'triangle' || l.shape == 'hexagon') {
       return inConvex(px, py, cutHull(b));
@@ -111,7 +111,7 @@ void main() {
         1;
   }
 
-  void checkEyes(Iterable<BlobatarLayout> ls) {
+  void checkEyes(Iterable<BlobavatarLayout> ls) {
     for (final l in ls) {
       for (final e in l.eyes) {
         for (final (double x, double y) in corners(e)) {

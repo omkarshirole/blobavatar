@@ -1,4 +1,4 @@
-/// The pure static renderer for a blobatar.
+/// The pure static renderer for a blobavatar.
 ///
 /// Resolves one seed's layout and palette once, then paints the generation-2
 /// figure onto a `Canvas` through `dart:ui` primitives — never through a
@@ -9,12 +9,12 @@ library;
 
 import 'dart:ui' as ui;
 
-import 'package:blobatar/blobatar.dart' as core;
+import 'package:blobavatar/blobavatar.dart' as core;
 
 import '../shape.dart' show BlobPath;
 import 'path.dart';
 
-/// A resolved, ready-to-draw blobatar.
+/// A resolved, ready-to-draw blobavatar.
 ///
 /// [paint] maps the 100-by-100 viewBox onto the largest centered square inside
 /// [size], so a widget can hand this any constraints without distortion. The
@@ -22,14 +22,14 @@ import 'path.dart';
 /// geometry and palette, so two paints of the same renderer are pixel
 /// identical (modulo antialiasing, which is engine-level and reproduces
 /// deterministically on the same device).
-class BlobatarRenderer {
+class BlobavatarRenderer {
   /// The name resolved into this renderer's cached geometry.
   final String name;
 
   /// The immutable core options resolved with [name].
-  final core.BlobatarOptions options;
+  final core.BlobavatarOptions options;
 
-  late final core.BlobatarLayout _layout;
+  late final core.BlobavatarLayout _layout;
   late final List<core.Petal> _petals;
   late final List<BlobPath> _extra;
   late final List<ui.Path> _eyes;
@@ -40,13 +40,13 @@ class BlobatarRenderer {
 
   /// Resolves [name] with [options] immediately (the same normalization,
   /// hashing, and contrast the deterministic core guarantees).
-  BlobatarRenderer(
-      {required this.name, this.options = const core.BlobatarOptions()}) {
+  BlobavatarRenderer(
+      {required this.name, this.options = const core.BlobavatarOptions()}) {
     _resolve();
   }
 
   void _resolve() {
-    final (core.BlobatarLayout l, core.Palette palette) =
+    final (core.BlobavatarLayout l, core.Palette palette) =
         core.partsFor(name, options);
     _layout = l;
     _petals = l.petals;

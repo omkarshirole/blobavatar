@@ -1,5 +1,5 @@
 import type { Attachment } from "svelte/attachments";
-import type { GazeOptions, GazeTarget } from "blobatar/gaze";
+import type { GazeOptions, GazeTarget } from "blobavatar/gaze";
 
 export type { GazeTarget };
 
@@ -9,18 +9,18 @@ export type { GazeTarget };
  * `settle`, `snap` and `target` are the driver's own, spelled its way: this
  * binding builds one driver per mount and hands them over unchanged, so
  * renaming any of them would be the adapter inventing a second vocabulary for
- * something a caller can already read about in `blobatar/gaze`.
+ * something a caller can already read about in `blobavatar/gaze`.
  */
 export interface SvelteGazeOptions extends Pick<GazeOptions, "settle" | "snap" | "target"> {
   /**
    * The excursion, in viewBox units. Omit it and the stylesheet owns it.
    *
-   * This is what opts a blobatar into the layer at all: `--mo-track-travel` is
+   * This is what opts a blobavatar into the layer at all: `--mo-track-travel` is
    * registered with an initial value of `0px`, so a page that loads
-   * `blobatar/gaze.css` and sets the excursion nowhere has a driver running and
+   * `blobavatar/gaze.css` and sets the excursion nowhere has a driver running and
    * no eyes moving.
    *
-   * The blobatar is 100 units across, so `3` is 3% of the face rather than
+   * The blobavatar is 100 units across, so `3` is 3% of the face rather than
    * three screen pixels, and about 1.5 to 4 reads well.
    *
    * **This beats a rule on `.mo-eyes`, which is the opposite of what the React
@@ -31,20 +31,20 @@ export interface SvelteGazeOptions extends Pick<GazeOptions, "settle" | "snap" |
    * declaration on the element the stylesheet reads outranks every rule. Set
    * one or the other either way.
    *
-   * CSS is still the better route for a whole field of blobatars, since the
+   * CSS is still the better route for a whole field of blobavatars, since the
    * property inherits, and for anything responsive.
    */
   travel?: number;
 }
 
 /**
- * A running gaze: an attachment to put on a `<Blobatar>`, carrying the two
+ * A running gaze: an attachment to put on a `<Blobavatar>`, carrying the two
  * seams the driver has.
  *
- * Typed against `Element` rather than `SVGSVGElement` because a blobatar with
+ * Typed against `Element` rather than `SVGSVGElement` because a blobavatar with
  * `animate` off renders an `<img>`, and an attachment that could not be written
  * on both would make toggling animation a type error rather than the thing it
- * is: a blobatar with nothing to look with, which this is inert on.
+ * is: a blobavatar with nothing to look with, which this is inert on.
  */
 export interface GazeAttachment extends Attachment<Element> {
   /**
@@ -53,7 +53,7 @@ export interface GazeAttachment extends Attachment<Element> {
    * handing the idle glance back, or `null` for nothing, which does hand it
    * back. See `GazeTarget`.
    *
-   * Calling it before the blobatar has mounted is a queued request rather than
+   * Calling it before the blobavatar has mounted is a queued request rather than
    * a no-op: the target is remembered and handed to the driver the moment there
    * is one.
    */

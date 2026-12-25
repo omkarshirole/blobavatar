@@ -1,14 +1,14 @@
 /// Seed hashing.
 ///
-/// Dart port of `packages/blobatar/src/hash.ts` at blobatar 2.4.0. Two
+/// Dart port of `packages/blobavatar/src/hash.ts` at blobavatar 2.4.0. Two
 /// guarantees this file exists to provide:
 ///
 /// 1. Avalanche — "alain" and "alaim" must produce visually unrelated
-///    blobatars. Plain FNV-1a does not give you this; the murmur3 finalizer
+///    blobavatars. Plain FNV-1a does not give you this; the murmur3 finalizer
 ///    does.
 /// 2. Streaming — the seed is hashed once, then each trait key continues from
 ///    that state. Trait values are therefore independent of one another, so
-///    adding a trait in a later version cannot disturb existing blobatars.
+///    adding a trait in a later version cannot disturb existing blobavatars.
 ///
 /// The JavaScript uint32 semantics (multiplication overflow, signed shifts,
 /// the `[0, 1)` stream range) are reproduced exactly; see [imul] and
@@ -71,7 +71,7 @@ int _finalize(int h) {
 ///
 /// NFC first, so precomposed "é" and decomposed "é" agree; then trim, then
 /// lowercase. Without this, `Alain@x.com` and `alain@x.com` produce different
-/// blobatars for the same person — which gets reported as a bug, every time.
+/// blobavatars for the same person — which gets reported as a bug, every time.
 String normalizeSeed(String seed) => _jsToLower(nfc(seed).trim());
 
 /// JS `String.prototype.toLowerCase` on top of Dart's.

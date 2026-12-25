@@ -1,6 +1,6 @@
 /// The path primitives.
 ///
-/// Dart port of `packages/blobatar/src/shape.ts` at blobatar 2.4.0.
+/// Dart port of `packages/blobavatar/src/shape.ts` at blobavatar 2.4.0.
 ///
 /// The primitives emit structured segments ([BlobPath]) rather than SVG path
 /// strings, so the Flutter painter in a later phase can consume geometry

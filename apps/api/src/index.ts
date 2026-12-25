@@ -8,7 +8,7 @@ import { SPEC_PATH, spec } from "./openapi";
  * assets, no custom domain, answering `/avatar/<name>` on a `workers.dev`
  * subdomain until its owner points a hostname at it.
  *
- * `apps/site` runs the same `avatar` behind the blobatar.dev asset pipeline, so
+ * `apps/site` runs the same `avatar` behind the omkarshirole.github.io/blobavatar asset pipeline, so
  * the two deployments differ in exactly one place — what happens off the avatar
  * path. There it is the landing page; here there is nothing else to serve, so
  * the help text stands in for it rather than leaving a bare 404 for somebody who
@@ -18,7 +18,7 @@ import { SPEC_PATH, spec } from "./openapi";
  * `/openapi.json` is the exception that proves the rule: it is the same
  * document on both, generated from the same parser, and served here from the
  * deployment's own origin so that a client generated against a fork calls the
- * fork rather than blobatar.dev.
+ * fork rather than omkarshirole.github.io/blobavatar.
  */
 export default {
   fetch(request: Request): Response {

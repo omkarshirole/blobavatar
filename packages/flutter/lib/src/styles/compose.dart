@@ -1,6 +1,6 @@
-/// A Blobatar style composed from silhouette definitions.
+/// A Blobavatar style composed from silhouette definitions.
 ///
-/// Dart port of `packages/blobatar/src/styles/compose.ts` at blobatar 2.4.0.
+/// Dart port of `packages/blobavatar/src/styles/compose.ts` at blobavatar 2.4.0.
 ///
 /// The band table chooses and weights silhouettes. Each silhouette owns its
 /// geometry and safe face region; this module owns the shared body, the eye
@@ -27,7 +27,7 @@ class Eye {
 
 /// The resolved layout for one seed: everything a renderer needs and nothing
 /// about how to serialize it.
-class BlobatarLayout {
+class BlobavatarLayout {
   final String shape;
   final Body body;
   final Ellipse face;
@@ -42,7 +42,7 @@ class BlobatarLayout {
   /// falls back to `superellipse`.
   final BlobPath? Function(Body)? draw;
 
-  BlobatarLayout({
+  BlobavatarLayout({
     required this.shape,
     required this.body,
     required this.face,
@@ -136,7 +136,7 @@ List<Eye> faceFit(Traits t, Body b, Ellipse face) {
 typedef Band = (Shape, double);
 
 /// A composed style: the band table plus the eye fit.
-class BlobatarStyle {
+class BlobavatarStyle {
   final List<Band> bands;
   final List<Eye> Function(Traits, Body, Ellipse) fit;
 
@@ -144,7 +144,7 @@ class BlobatarStyle {
   /// body sits on whatever the host provides.
   final bool background;
 
-  const BlobatarStyle(this.bands, this.fit, {this.background = false});
+  const BlobavatarStyle(this.bands, this.fit, {this.background = false});
 
   Shape _pick(double v) {
     for (final (Shape shape, double upTo) in bands) {
@@ -154,7 +154,7 @@ class BlobatarStyle {
   }
 
   /// Resolves one seed's traits into the full layout.
-  BlobatarLayout layout(Traits t) {
+  BlobavatarLayout layout(Traits t) {
     final Shape shape = _pick(t('shape'));
     final double r = t.numIn('body.r', 31, 38) * shape.core;
     final Body body = Body(
@@ -178,7 +178,7 @@ class BlobatarStyle {
     final Deco deco = Deco();
     shape.decorate(t, body, deco);
 
-    return BlobatarLayout(
+    return BlobavatarLayout(
       shape: shape.name,
       body: body,
       face: face,

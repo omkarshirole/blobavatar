@@ -1,2 +1,2 @@
-export { default as Blobatar } from "./Blobatar.svelte";
-export type { BlobatarProps } from "./types";
+export { default as Blobavatar } from "./Blobavatar.svelte";
+export type { BlobavatarProps } from "./types";

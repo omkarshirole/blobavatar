@@ -1,22 +1,22 @@
-/// The Flutter widget layer of the blobatar SDK.
+/// The Flutter widget layer of the blobavatar SDK.
 ///
 /// ```dart
-/// import 'package:blobatar/flutter.dart';
+/// import 'package:blobavatar/flutter.dart';
 ///
-/// AnimatedBlobatar(name: 'alain@example.com', size: 48)
+/// AnimatedBlobavatar(name: 'alain@example.com', size: 48)
 /// ```
 ///
 /// The widgets paint the deterministic generation-2 layout through
 /// `dart:ui` primitives — the same math the parity fixture pins against the
 /// TypeScript core. For the pure, Flutter-independent engine (hash, traits,
-/// palette, layout), import `package:blobatar/blobatar.dart` instead.
+/// palette, layout), import `package:blobavatar/blobavatar.dart` instead.
 library;
 
-export 'package:blobatar/blobatar.dart'
+export 'package:blobavatar/blobavatar.dart'
     show
         Backdrop,
         BackdropGeometry,
-        BlobatarOptions,
+        BlobavatarOptions,
         Palette,
         Pose,
         MotionFrame,
@@ -41,11 +41,11 @@ export 'package:blobatar/blobatar.dart'
         thinking,
         expressions;
 
-export 'src/flutter/animated_painter.dart' show AnimatedBlobatarPainter;
+export 'src/flutter/animated_painter.dart' show AnimatedBlobavatarPainter;
 export 'src/flutter/animated_renderer.dart'
-    show AnimatedBlobatarFrame, AnimatedBlobatarRenderer;
+    show AnimatedBlobavatarFrame, AnimatedBlobavatarRenderer;
 export 'src/flutter/animated_widget.dart'
-    show AnimatedBlobatar, BlobatarAnimation;
-export 'src/flutter/painter.dart' show BlobatarPainter;
-export 'src/flutter/renderer.dart' show BlobatarRenderer;
-export 'src/flutter/widget.dart' show Blobatar;
+    show AnimatedBlobavatar, BlobavatarAnimation;
+export 'src/flutter/painter.dart' show BlobavatarPainter;
+export 'src/flutter/renderer.dart' show BlobavatarRenderer;
+export 'src/flutter/widget.dart' show Blobavatar;

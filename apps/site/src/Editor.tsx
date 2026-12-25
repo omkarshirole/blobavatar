@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Blobatar } from "@blobatar/react";
-import { traits as reader, type TraitOverrides } from "blobatar";
+import { Blobavatar } from "@blobavatar/react";
+import { traits as reader, type TraitOverrides } from "blobavatar";
 import { Control } from "@/components/editor/control";
 import { ShapePicker, TonePicker } from "@/components/editor/pickers";
 import { Crowd } from "@/components/editor/crowd";
@@ -35,7 +35,7 @@ import { PLACEHOLDER_SEED } from "@/editor/placeholder";
  * none of which the landing page has any use for, and that page's first paint
  * is already the thing its whole build is tuned around.
  *
- * **The snippet is the deliverable.** The tuned blobatar is the demonstration;
+ * **The snippet is the deliverable.** The tuned blobavatar is the demonstration;
  * the code underneath is what you leave with, and every trade between the two
  * goes to the code. That is why the readouts are raw trait positions rather
  * than friendly units, why the name is emitted literally, and why pinning —
@@ -48,7 +48,7 @@ import { PLACEHOLDER_SEED } from "@/editor/placeholder";
  * because they are the same object.
  */
 export function Editor() {
-  const [name, setName] = useState("alain00");
+  const [name, setName] = useState("omkar");
   const [pinned, setPinned] = useState<TraitOverrides>({});
   const [api, setApi] = useState<Api>("react");
   /**
@@ -71,7 +71,7 @@ export function Editor() {
    *
    * This is what lets an unpinned slider show where it actually sits instead of
    * sitting at zero waiting to be told. Without it the panel would open as an
-   * empty form in front of a blobatar it claims to describe.
+   * empty form in front of a blobavatar it claims to describe.
    */
   const t = useMemo(() => reader(name, true, pinned), [name, pinned]);
 
@@ -125,8 +125,8 @@ export function Editor() {
    *
    * The alternative — rolling each unpinned trait independently — was the other
    * half of the spec's open question, and this is the one that produces
-   * blobatars that look designed: a name moves every unpinned axis *together*,
-   * through the same hash the library ships, so what comes back is a blobatar
+   * blobavatars that look designed: a name moves every unpinned axis *together*,
+   * through the same hash the library ships, so what comes back is a blobavatar
    * somebody could actually have. Independent rolls produce the average of the
    * space, which is a lumpy pebble with mismatched eyes, over and over.
    */
@@ -151,13 +151,13 @@ export function Editor() {
     left in place rather than removed so the column does not change height when
     you tab across it.
   */
-  const installCommand = isFramework(api) ? installFor(api) : "bun add blobatar";
+  const installCommand = isFramework(api) ? installFor(api) : "bun add blobavatar";
 
   return (
     /*
       A screen tall on a wide layout, and the page itself does not scroll: the
       preview, the snippet and the panel are one working surface, and a page
-      that scrolls as a whole moves the blobatar you are tuning off the top of
+      that scrolls as a whole moves the blobavatar you are tuning off the top of
       it. The only scroller is the panel — twenty-odd controls will not fit on a
       laptop and are not meant to, while everything in the left column is sized
       to what is left over. Narrow keeps the ordinary document scroll, where
@@ -171,7 +171,7 @@ export function Editor() {
           className="text-muted hover:text-ink group flex items-baseline gap-2 text-sm transition-colors"
         >
           <span className="group-hover:-translate-x-0.5 inline-block transition-transform">←</span>
-          blobatar
+          blobavatar
         </a>
         <span className="text-muted font-mono text-xs lowercase">editor</span>
       </header>
@@ -180,13 +180,13 @@ export function Editor() {
         Three blocks, placed rather than nested, because their order is not the
         same on both layouts.
 
-        Wide: the blobatar and the code it produces stack in one column with the
+        Wide: the blobavatar and the code it produces stack in one column with the
         panel beside them, so nothing you drag moves the thing you are looking
         at, and the snippet is in view the whole time you are tuning.
 
         Narrow: nothing can be beside anything, so the order becomes preview,
         panel, snippet — controls before code. The alternative puts a twelve-line
-        snippet between the blobatar and the sliders, which on a phone means
+        snippet between the blobavatar and the sliders, which on a phone means
         scrolling past the output to reach the input and back again to see what
         it did. The snippet lands last because it is where you finish.
       */}
@@ -196,7 +196,7 @@ export function Editor() {
           // `auto` then `1fr`, and it is load-bearing: the panel spans both rows
           // and is a screen tall, so with default row sizing that height gets
           // shared between them and the snippet drifts half a screen below the
-          // blobatar it describes. Sizing the first row to the preview puts them
+          // blobavatar it describes. Sizing the first row to the preview puts them
           // back together and gives the slack to the row that has nothing under
           // it.
           "lg:grid-rows-[auto_1fr]",
@@ -215,7 +215,7 @@ export function Editor() {
 
         {/*
           `order-3` rather than a different DOM order, so the wide layout — where
-          this reads directly under the blobatar it describes — keeps focus order
+          this reads directly under the blobavatar it describes — keeps focus order
           matching what is on screen. The cost lands on narrow, where the snippet
           is announced before the panel it is visually below. Both are one swipe
           apart either way.
@@ -309,7 +309,7 @@ export function Editor() {
 
           <p className="text-muted text-xs leading-relaxed">
             {count === 0
-              ? "Nothing is pinned, so this blobatar is entirely the name — which is the default, and usually the right one. Pin an axis to fix it for everybody."
+              ? "Nothing is pinned, so this blobavatar is entirely the name — which is the default, and usually the right one. Pin an axis to fix it for everybody."
               : `${count} pinned ${count === 1 ? "axis is" : "axes are"} fixed for every name; everything else still comes from the one you pass.${
                   // The pinned axes that are not fixed. Worth their own clause
                   // rather than a footnote: a list in the snippet reads like a
@@ -325,7 +325,7 @@ export function Editor() {
             Follows the tab, because the two are one instruction read in order:
             install this, then paste that. An adapter is a second package and
             core is its peer rather than its dependency, so the framework tabs
-            name both — a pill that said `bun add blobatar` under a Svelte
+            name both — a pill that said `bun add blobavatar` under a Svelte
             snippet is a paste that cannot resolve its own import.
           */}
           <Install command={installCommand} className="mt-2 self-start" />
@@ -371,7 +371,7 @@ export function Editor() {
               // A narrowed key has no single pinned position, so the slider
               // reads the one the name resolved to — which is the same answer
               // an unpinned axis gets, and the right one: it is where the
-              // blobatar on screen actually sits.
+              // blobavatar on screen actually sits.
               value={key => (typeof pinned[key] === "number" ? (pinned[key] as number) : t(key))}
               ghost={key => ghosts[key]}
               onChange={pin}
@@ -443,37 +443,37 @@ function Preview({
 
       {/*
         A `vh` term alongside the `vmin` one, because the wide layout is a
-        screen tall and does not scroll: on a short laptop the blobatar is what
+        screen tall and does not scroll: on a short laptop the blobavatar is what
         gives first, so that the snippet and the install line under it stay on
         screen rather than being clipped by a preview sized off the width.
 
         Two elements rather than one with a variable `animate`, and the union in
-        `BlobatarProps` is why: a static blobatar is an `<img>` and an animated
+        `BlobavatarProps` is why: a static blobavatar is an `<img>` and an animated
         one is inline SVG, so `alt` and `onLoad` stop meaning anything the
         moment motion is on. The library types that as a discriminated union
         precisely so this is a compile error rather than a dead prop.
       */}
       {motion ? (
-        <Blobatar
+        <Blobavatar
           name={name || PLACEHOLDER_SEED}
           traits={pinned}
           animate={motion}
-          title={`Blobatar for ${name}`}
+          title={`Blobavatar for ${name}`}
           className="editor-preview size-[min(15rem,34vmin,28vh)]"
         />
       ) : (
-        <Blobatar
+        <Blobavatar
           name={name || PLACEHOLDER_SEED}
           traits={pinned}
-          alt={`Blobatar for ${name}`}
+          alt={`Blobavatar for ${name}`}
           className="size-[min(15rem,34vmin,28vh)]"
         />
       )}
       {/*
-        Between the blobatar and the controls, because it belongs to the first
+        Between the blobavatar and the controls, because it belongs to the first
         of those: it is the same preview asked of seven other names, not a
         setting. Clicking one makes it the name — the row doubles as a way to
-        tune from a blobatar you liked rather than from the one you were given.
+        tune from a blobavatar you liked rather than from the one you were given.
       */}
       <Crowd
         name={name}
@@ -482,7 +482,7 @@ function Preview({
         // The first thing to go when there is not enough page. The wide layout
         // is a screen tall and does not scroll, so every row in this column is
         // spent out of the same budget as the snippet below it — and the
-        // snippet is the deliverable. A short laptop gets the blobatar and the
+        // snippet is the deliverable. A short laptop gets the blobavatar and the
         // code, which is the page; the crowd is what the page can do without.
         // Width in the query as well as height because it is only the wide
         // layout that cannot scroll: narrow is an ordinary document and has

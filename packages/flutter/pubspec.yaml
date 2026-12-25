@@ -1,17 +1,17 @@
-name: blobatar
-description: Deterministic geometric blobatars from any string, with a pure Dart core and static or animated Flutter widgets.
+name: blobavatar
+description: Deterministic geometric blobavatars from any string, with a pure Dart core and static or animated Flutter widgets.
 version: 0.1.0
-homepage: https://blobatar.dev
-repository: https://github.com/Alain00/blobatar
-issue_tracker: https://github.com/Alain00/blobatar/issues
+homepage: https://omkarshirole.github.io/blobavatar
+repository: https://github.com/omkarshirole/blobavatar
+issue_tracker: https://github.com/omkarshirole/blobavatar/issues
 topics:
   - avatar
   - flutter
   - deterministic
   - generative-art
 screenshots:
-  - description: The Blobatar Studio example with appearance and motion controls.
-    path: flutter_blobatar_studio.png
+  - description: The Blobavatar Studio example with appearance and motion controls.
+    path: flutter_blobavatar_studio.png
 
 environment:
   sdk: ^3.6.0

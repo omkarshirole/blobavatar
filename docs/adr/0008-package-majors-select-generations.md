@@ -1,7 +1,7 @@
 # Package majors select generations
 
-Blobatar's package major is the library's generation selector: `blobatar@1`
-renders gen1 and `blobatar@2` renders gen2. Version 2 removes the runtime
+Blobavatar's package major is the library's generation selector: `blobavatar@1`
+renders gen1 and `blobavatar@2` renders gen2. Version 2 removes the runtime
 `generation` option and the public generation, shape-value and composition
 entry points. Shapes remain independently implemented behind a private
 composition seam, so adding one does not duplicate the renderer, but new

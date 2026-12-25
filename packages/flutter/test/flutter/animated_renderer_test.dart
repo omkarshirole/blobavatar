@@ -3,18 +3,18 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:blobatar/blobatar.dart' as core;
-import 'package:blobatar/flutter.dart';
-import 'package:blobatar/src/flutter/path.dart' show colorFromHex;
+import 'package:blobavatar/blobavatar.dart' as core;
+import 'package:blobavatar/flutter.dart';
+import 'package:blobavatar/src/flutter/path.dart' show colorFromHex;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('selected elapsed frames rasterize deterministically and move',
       () async {
-    final AnimatedBlobatarRenderer renderer = AnimatedBlobatarRenderer(
+    final AnimatedBlobavatarRenderer renderer = AnimatedBlobavatarRenderer(
       name: 'alain',
-      options: const core.BlobatarOptions(
+      options: const core.BlobavatarOptions(
         background: core.Backdrop.squircle,
       ),
     );
@@ -35,9 +35,9 @@ void main() {
   });
 
   test('the backdrop remains outside every motion transform', () async {
-    final AnimatedBlobatarRenderer renderer = AnimatedBlobatarRenderer(
+    final AnimatedBlobavatarRenderer renderer = AnimatedBlobavatarRenderer(
       name: 'alain',
-      options: const core.BlobatarOptions(
+      options: const core.BlobavatarOptions(
         background: core.Backdrop.square,
       ),
     );
@@ -54,9 +54,9 @@ void main() {
   });
 
   test('secondary-eye wrap changes the composed eye raster', () async {
-    final AnimatedBlobatarRenderer renderer =
-        AnimatedBlobatarRenderer(name: 'alain');
-    final AnimatedBlobatarFrame reference = _frame(renderer, 1234, 1);
+    final AnimatedBlobavatarRenderer renderer =
+        AnimatedBlobavatarRenderer(name: 'alain');
+    final AnimatedBlobavatarFrame reference = _frame(renderer, 1234, 1);
     expect(reference.motion.wrap.side, isNot(0));
     final core.MotionFrame withoutWrap = core.MotionFrame(
       shake: reference.motion.shake,
@@ -72,7 +72,7 @@ void main() {
         rotation: 0,
       ),
     );
-    final AnimatedBlobatarFrame flat = AnimatedBlobatarFrame(
+    final AnimatedBlobavatarFrame flat = AnimatedBlobavatarFrame(
       motion: withoutWrap,
       pose: reference.pose,
       headColor: reference.headColor,
@@ -86,8 +86,8 @@ void main() {
   });
 
   test('thinking keeps its held seesaw loop', () async {
-    final AnimatedBlobatarRenderer renderer =
-        AnimatedBlobatarRenderer(name: 'thinking');
+    final AnimatedBlobavatarRenderer renderer =
+        AnimatedBlobavatarRenderer(name: 'thinking');
     final ByteData first = await _raster(
       renderer,
       _frame(renderer, 0, 0, expression: core.thinking),
@@ -100,14 +100,14 @@ void main() {
   });
 }
 
-AnimatedBlobatarFrame _frame(
-  AnimatedBlobatarRenderer renderer,
+AnimatedBlobavatarFrame _frame(
+  AnimatedBlobavatarRenderer renderer,
   double time,
   double amplitude, {
   core.Expression expression = core.idle,
 }) {
   final core.Palette palette = renderer.paletteFor(expression);
-  return AnimatedBlobatarFrame(
+  return AnimatedBlobavatarFrame(
     motion: core.motionAt(
       renderer.motionSeeds,
       time,
@@ -122,8 +122,8 @@ AnimatedBlobatarFrame _frame(
 }
 
 Future<ByteData> _raster(
-  AnimatedBlobatarRenderer renderer,
-  AnimatedBlobatarFrame frame,
+  AnimatedBlobavatarRenderer renderer,
+  AnimatedBlobavatarFrame frame,
 ) async {
   final ui.PictureRecorder recorder = ui.PictureRecorder();
   final ui.Canvas canvas = ui.Canvas(recorder);

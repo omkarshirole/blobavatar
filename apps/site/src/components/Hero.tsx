@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Blobatar } from "@blobatar/react";
-import type { BlobatarOptions } from "blobatar";
+import { Blobavatar } from "@blobavatar/react";
+import type { BlobavatarOptions } from "blobavatar";
 import {
   happy,
   idle,
@@ -17,7 +17,7 @@ import {
   unsure,
   wink,
   type Expression,
-} from "blobatar/expression";
+} from "blobavatar/expression";
 import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 import {
   Popover,
@@ -49,7 +49,7 @@ import {
 } from "@/frameworks";
 import { EggMark, eggFor } from "@/eggs";
 import { cn } from "@/lib/utils";
-import { useGaze } from "@blobatar/react/gaze";
+import { useGaze } from "@blobavatar/react/gaze";
 import {
   createParser,
   debounce,
@@ -119,7 +119,7 @@ function parseAsNamedObject<T extends { name: string }>(list: readonly T[]) {
 }
 
 const controlsSearchParams = {
-  name: parseAsString.withDefault("alain00"),
+  name: parseAsString.withDefault("omkar"),
   background: parseAsStringLiteral(BACKGROUNDS).withDefault("none"),
   hue: parseAsNumberLiteral(HUES),
   expression: parseAsNamedObject(EXPRESSIONS).withDefault(EXPRESSIONS[0]),
@@ -214,23 +214,23 @@ export function snippet(
     boolean the app drives because the platform has no `:hover` to key off.
     `src/editor/snippet.ts` carries the long version of the same note.
   */
-  const tag = native ? "AnimatedBlobatar" : "Blobatar";
+  const tag = native ? "AnimatedBlobavatar" : "Blobavatar";
 
   const imports = [
     native
-      ? `import { AnimatedBlobatar } from "${pkg}/animated";`
-      : `import { Blobatar } from "${pkg}";`,
+      ? `import { AnimatedBlobavatar } from "${pkg}/animated";`
+      : `import { Blobavatar } from "${pkg}";`,
   ];
   // Expressions are values, not strings, and they are core's rather than any
   // adapter's — so this import is the one line of the six that is identical in
   // all six.
-  if (posed) imports.push(`import { ${expression.name} } from "blobatar/expression";`);
-  if (!native) imports.push(`import "blobatar/motion.css";`);
+  if (posed) imports.push(`import { ${expression.name} } from "blobavatar/expression";`);
+  if (!native) imports.push(`import "blobavatar/motion.css";`);
 
   // Only what differs from the defaults. A snippet that restates every default
   // reads as configuration you are obliged to supply, which is the opposite of
   // what a one-prop library wants to advertise.
-  const props = [attrString(flavor, "name", seed || "blobatar")];
+  const props = [attrString(flavor, "name", seed || "blobavatar")];
   // Except this one, which has no default to differ from: React Native has no
   // CSS box for a size to be inherited from, so the prop is required and a
   // snippet without it pastes into an app and renders nothing.
@@ -262,7 +262,7 @@ export function snippet(
  * A separate emitter rather than a sixth flavor of the one above, because
  * nothing it shares with the adapters survives the change of subject: the
  * import is the consumer's own alias, the element takes a `src` no adapter has,
- * and every tuned option moves one level down into a `blobatar` prop. A branch
+ * and every tuned option moves one level down into a `blobavatar` prop. A branch
  * inside `snippet` would have been five conditionals in a function whose whole
  * shape is "spell these props for this flavor".
  *
@@ -284,9 +284,9 @@ export function shadcnSnippet(
   // constant is the label above the code box, and an import specifier that
   // carried `.tsx` would not resolve in any of the bundlers this lands in.
   const from = SHADCN_FILE.replace(/\.tsx$/, "");
-  const imports = [`import { Blobatar } from "@/components/ui/${from}";`];
-  if (posed) imports.unshift(`import { ${expression.name} } from "blobatar/expression";`);
-  imports.push(`import "blobatar/motion.css";`);
+  const imports = [`import { Blobavatar } from "@/components/ui/${from}";`];
+  if (posed) imports.unshift(`import { ${expression.name} } from "blobavatar/expression";`);
+  imports.push(`import "blobavatar/motion.css";`);
 
   // Everything the adapters take as props, one level down. `animate` is always
   // here, so the object is never empty and never needs a conditional.
@@ -299,13 +299,13 @@ export function shadcnSnippet(
 
   return wrap("jsx", imports, [
     ...(shape ? [comment("jsx", `shape: ${shape.name}`)] : []),
-    `<Blobatar`,
-    `  ${attrString("jsx", "name", seed || "blobatar")}`,
+    `<Blobavatar`,
+    `  ${attrString("jsx", "name", seed || "blobavatar")}`,
     // The whole point of the wrapper: a real picture when there is one, the
-    // blobatar when there is not. A snippet that omitted it would be the
+    // blobavatar when there is not. A snippet that omitted it would be the
     // adapter's usage with a longer import.
     `  src={user.avatarUrl}`,
-    `  ${exprOpen("jsx", "blobatar")}`,
+    `  ${exprOpen("jsx", "blobavatar")}`,
     ...opts.map(line => `    ${line}`),
     `  ${exprClose("jsx")}`,
     close("jsx"),
@@ -319,7 +319,7 @@ export function Hero() {
   /**
    * Which adapter the snippet is written in.
    *
-   * The hero's four axes are about the blobatar; this one is about you, and it
+   * The hero's four axes are about the blobavatar; this one is about you, and it
    * is the only control here that changes no pixel of the preview. It earns its
    * place anyway: the page's argument is "this is four lines you can paste",
    * and that argument is only made to a React reader if the four lines are the
@@ -344,7 +344,7 @@ export function Hero() {
 
   /**
    * A reaction is a temporary override of the picked expression, not a replacement
-   * for it — clicking the big blobatar borrows the face and gives it back. Held
+   * for it — clicking the big blobavatar borrows the face and gives it back. Held
    * separately for exactly that reason: `null` here means "show what the picker
    * says", so the release is a single `setBurst(null)` and the picker never has
    * to be restored to a value it was already holding.
@@ -364,7 +364,7 @@ export function Hero() {
   /**
    * A few names render as themselves instead of as a hash — see `@/eggs`.
    *
-   * Only the face is swapped. The panel keeps tuning a real blobatar and the
+   * Only the face is swapped. The panel keeps tuning a real blobavatar and the
    * snippet keeps printing the code that produces one, because both are claims
    * about the library and the library has no eggs in it — the same name in a
    * consumer's app renders a blob, and a snippet that implied otherwise would be
@@ -384,15 +384,15 @@ export function Hero() {
   useEffect(() => () => clearTimeout(release.current ?? undefined), []);
 
   /**
-   * The gaze layer: this blobatar's eyes follow the pointer. See
-   * `@blobatar/react/gaze` for the hook and `blobatar/gaze` for what it drives.
+   * The gaze layer: this blobavatar's eyes follow the pointer. See
+   * `@blobavatar/react/gaze` for the hook and `blobavatar/gaze` for what it drives.
    * The one decision that is actually this page's is the excursion, and it is
    * the option below rather than a rule in `styles.css`.
    *
    * It used to be the rule, and the rule was silently winning. `useGaze` writes
    * `--mo-track-travel` inline on the element it is given, which is the
    * `<svg>`, and `gaze.css` reads it on the `.mo-eyes` group inside. A
-   * `.hero-blobatar .mo-eyes { --mo-track-travel: … }` matches that group
+   * `.hero-blobavatar .mo-eyes { --mo-track-travel: … }` matches that group
    * directly, and a declaration on the element always beats a value inherited
    * from an ancestor, so the eyes never saw what the hook wrote and `travel`
    * did nothing at all. One owner, here.
@@ -412,7 +412,7 @@ export function Hero() {
    * face's slot entirely, so the ref is null on those renders and there is
    * nothing to drive — a dependency that had to be remembered, and that says
    * nothing about gaze to anyone reading it. `useGaze` hands back a callback
-   * ref, so the driver's life follows the element's exactly and a blobatar that
+   * ref, so the driver's life follows the element's exactly and a blobavatar that
    * is swapped out simply detaches.
    *
    * Nothing else in the render can invalidate it: it writes only
@@ -423,7 +423,7 @@ export function Hero() {
    * aimed by a target, so following the cursor — the thing this page wants and
    * the thing the layer is named for — is a thing this page says out loud. It
    * never changes here, so it is the option rather than the function: this
-   * blobatar watches the pointer for its whole life and has no second thing to
+   * blobavatar watches the pointer for its whole life and has no second thing to
    * look at.
    */
   const { ref: face } = useGaze({ travel: 12, lookAt: "pointer" });
@@ -453,7 +453,7 @@ export function Hero() {
     setControls({ expression: p });
   };
 
-  const opts: BlobatarOptions = {
+  const opts: BlobavatarOptions = {
     background: background === "none" ? false : background,
     hue: hue ?? undefined,
     expression: shown,
@@ -496,22 +496,19 @@ export function Hero() {
         <HeaderLink href="/components">Components</HeaderLink>
         <HeaderLink href="/editor">Editor</HeaderLink>
         <span className="bg-line mx-1.5 h-4 w-px" aria-hidden="true" />
-        <SocialLink href="https://github.com/Alain00/blobatar" label="blobatar on GitHub">
+        <SocialLink href="https://github.com/omkarshirole/blobavatar" label="blobavatar on GitHub">
           <GitHubIcon />
-        </SocialLink>
-        <SocialLink href="https://x.com/alain_0012" label="@alain_0012 on X">
-          <XIcon />
         </SocialLink>
       </div>
 
       <div className="flex flex-col items-center gap-10 lg:items-start">
         <div className="w-full">
           <h1 className="text-[clamp(3rem,10vw,7.5rem)] leading-[0.82] font-medium tracking-[-0.055em]">
-            blobatar
+            blobavatar
           </h1>
 
           <p className="text-muted mt-5 max-w-md text-balance text-base leading-relaxed">
-            Deterministic geometric blobatars from any string. No dependencies,
+            Deterministic geometric blobavatars from any string. No dependencies,
             about 4.4&nbsp;KB.
           </p>
         </div>
@@ -542,10 +539,10 @@ export function Hero() {
                 An invitation, not an interrogation. "And your name is?"
                 collects a field; this proposes doing something together, and
                 names the thing you get at the end of it — which is also the
-                only place on the page that says a blobatar is *yours*.
+                only place on the page that says a blobavatar is *yours*.
               */}
               <label htmlFor="seed" className="text-muted cursor-text tracking-tight">
-                Let’s find your blobatar
+                Let’s find your blobavatar
               </label>
 
               {/*
@@ -608,7 +605,7 @@ export function Hero() {
               </span>
 
               <PopoverTrigger
-                  aria-label="Blobatar options"
+                  aria-label="Blobavatar options"
                   className={cn(
                     "text-muted hover:text-ink hover:bg-line/50 -mb-1 self-center rounded-lg p-1.5",
                     "transition-colors duration-150",
@@ -616,7 +613,7 @@ export function Hero() {
                     // behind it: open, because the panel is portalled and the
                     // button would otherwise look untouched while it hangs off
                     // it; and tuned, because a closed panel is the only place the
-                    // page says that this blobatar is no longer the default one.
+                    // page says that this blobavatar is no longer the default one.
                     "data-[state=open]:text-ink data-[state=open]:bg-line/50",
                     tuned && "text-ink",
                   )}
@@ -627,16 +624,16 @@ export function Hero() {
 
             {/*
               Below the question, because that is the order it happens in: you are
-              asked, you answer, the face is what comes back. With the blobatar above
+              asked, you answer, the face is what comes back. With the blobavatar above
               the input the page showed you the answer before it had asked, which
               is what made the column read as three unrelated things stacked.
 
               `animate="always"` puts this on the inline-SVG path — roughly a dozen
               DOM nodes instead of one <img>. That is the trade the library
-              documents, and a single hero blobatar is exactly the case it is meant
+              documents, and a single hero blobavatar is exactly the case it is meant
               for.
 
-              A real button, not a click handler on the SVG. The blobatar keeps its
+              A real button, not a click handler on the SVG. The blobavatar keeps its
               own `role="img"` and name — the expression is decorative and
               deliberately invisible to assistive tech — so the button is what
               carries the action, and its label describes what clicking *does*
@@ -644,9 +641,9 @@ export function Hero() {
 
               It is also the popover's anchor. A panel that positions itself off
               the little icon has to open *somewhere* relative to a point inside
-              the sentence, and every direction from there crosses the blobatar at
+              the sentence, and every direction from there crosses the blobavatar at
               one width or another — which is fatal for a control surface whose
-              whole job is changing what the blobatar looks like. Anchored to the
+              whole job is changing what the blobavatar looks like. Anchored to the
               face instead, "beside it" and "under it" are directions that mean
               what they say.
             */}
@@ -677,16 +674,16 @@ export function Hero() {
                     className="size-[min(26vmin,13rem)]"
                   />
                 ) : (
-                  <Blobatar
+                  <Blobavatar
                     ref={face}
                     name={seed || " "}
                     animate="always"
                     {...opts}
-                    title={`Blobatar for ${seed}`}
-                    // `hero-blobatar` is a hook for one rule in `styles.css`, which
-                    // gives this blobatar back the pointer reaction the page turns
+                    title={`Blobavatar for ${seed}`}
+                    // `hero-blobavatar` is a hook for one rule in `styles.css`, which
+                    // gives this blobavatar back the pointer reaction the page turns
                     // off everywhere else.
-                    className="hero-blobatar size-[min(26vmin,13rem)]"
+                    className="hero-blobavatar size-[min(26vmin,13rem)]"
                   />
                 )}
               </button>
@@ -696,7 +693,7 @@ export function Hero() {
               Beside the face on a wide screen, where the gap between the columns
               is empty; under it on a narrow one, where nothing is beside it and
               the only thing worth covering is the snippet. Both are measured
-              from the blobatar, so neither lands on top of it.
+              from the blobavatar, so neither lands on top of it.
             */}
             <PopoverContent
               side={wide ? "right" : "bottom"}
@@ -717,13 +714,13 @@ export function Hero() {
                   Same argument as the expression row for showing the thing
                   rather than naming it — "nub" and "droplet" are words for
                   silhouettes nobody has seen yet. Seeded with the current name,
-                  so the row is your blobatar wearing each of them.
+                  so the row is your blobavatar wearing each of them.
                 */}
                 <Field label="shape">
                   <div className="grid grid-cols-4 gap-1" role="group" aria-label="Shape">
                     {/*
                       `auto` is a tile rather than a pill because it is a
-                      seventh option of the same kind — it shows the blobatar
+                      seventh option of the same kind — it shows the blobavatar
                       the name produces on its own, which is exactly what
                       picking it gives you back.
                     */}
@@ -748,7 +745,7 @@ export function Hero() {
                 </Field>
 
                 {/*
-                  The expression picker is the same blobatar wearing each pose,
+                  The expression picker is the same blobavatar wearing each pose,
                   not a select. A pose is a *look*, and the only honest label
                   for a look is the look — "mad" on two capsule eyes means
                   nothing until you have seen it. Seeded identically to the
@@ -777,7 +774,7 @@ export function Hero() {
                       breaks. Radix stacks them, so escape and an outside click
                       each close the innermost one first and the options panel
                       survives being browsed. It is deliberately *not* modal:
-                      the hero blobatar behind both panels is the thing being
+                      the hero blobavatar behind both panels is the thing being
                       tuned, and locking the page away from it while choosing a
                       face would be the one interaction this page cannot afford.
 
@@ -1011,7 +1008,7 @@ export function Hero() {
           />
           <p className="text-muted text-xs leading-relaxed">
             Every prop is optional except the name. Drop{" "}
-            <code className="font-mono">animate</code> and the blobatar renders as a
+            <code className="font-mono">animate</code> and the blobavatar renders as a
             single <code className="font-mono">&lt;img&gt;</code>.
           </p>
 
@@ -1043,7 +1040,7 @@ export function Hero() {
  * live SVG trees inside a panel would be seven things competing with the one
  * that is supposed to be moving. The options spread in carry whatever else is
  * currently tuned, so the row restyles as you change hue or expression rather than
- * showing six blobatars from a different configuration.
+ * showing six blobavatars from a different configuration.
  */
 function ShapeTile({
   label,
@@ -1054,7 +1051,7 @@ function ShapeTile({
 }: {
   label: string;
   seed: string;
-  opts: BlobatarOptions;
+  opts: BlobavatarOptions;
   selected: boolean;
   onClick: () => void;
 }) {
@@ -1068,7 +1065,7 @@ function ShapeTile({
         selected ? "bg-line/70" : "hover:bg-line/30",
       )}
     >
-      <Blobatar name={seed || " "} {...opts} alt="" className="size-9" />
+      <Blobavatar name={seed || " "} {...opts} alt="" className="size-9" />
       <span
         className={cn(
           "font-mono text-[0.65rem] lowercase transition-colors",

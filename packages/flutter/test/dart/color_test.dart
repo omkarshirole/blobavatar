@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:test/test.dart';
 
-import 'package:blobatar/blobatar.dart';
+import 'package:blobavatar/blobavatar.dart';
 
 void main() {
   group('tone bands', () {
@@ -227,7 +227,7 @@ void main() {
       expect(
         () => resolve(
             'a',
-            const BlobatarOptions(
+            const BlobavatarOptions(
                 background: Backdrop.circle, backgroundColor: 'red')),
         throwsArgumentError,
       );
@@ -236,7 +236,7 @@ void main() {
     test('a plate that is not drawn moves nothing', () {
       for (var i = 0; i < 50; i++) {
         expect(
-          resolve('user-$i', const BlobatarOptions(backgroundColor: '#000'))
+          resolve('user-$i', const BlobavatarOptions(backgroundColor: '#000'))
               .palette,
           resolve('user-$i').palette,
         );
@@ -244,11 +244,11 @@ void main() {
     });
 
     test('a body-colored plate pushes the body off it', () {
-      const opts = BlobatarOptions(background: Backdrop.circle);
+      const opts = BlobavatarOptions(background: Backdrop.circle);
       final String head = resolve('a', opts).palette['head']!;
       final p = resolve(
               'a',
-              BlobatarOptions(
+              BlobavatarOptions(
                   background: Backdrop.circle, backgroundColor: head))
           .palette;
       expect(p['bg'], head);
@@ -258,7 +258,7 @@ void main() {
     test('palette.bg still wins', () {
       final p = resolve(
           'a',
-          const BlobatarOptions(
+          const BlobavatarOptions(
               background: Backdrop.circle,
               backgroundColor: '#123456',
               palette: {'bg': '#abcdef'})).palette;

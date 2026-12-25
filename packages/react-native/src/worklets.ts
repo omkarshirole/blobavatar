@@ -3,16 +3,16 @@
  *
  * ## This file is a copy, and that is the thing to know about it
  *
- * `blobatar/idle` is the original. Everything here is transcribed from it,
+ * `blobavatar/idle` is the original. Everything here is transcribed from it,
  * because a worklet cannot call it: `react-native-worklets` runs a function on
  * the UI thread by capturing its source and its closed-over values, and a
  * function imported from another module is neither. So the loops that draw a
- * blobatar sixty times a second have to exist twice, which is exactly the
+ * blobavatar sixty times a second have to exist twice, which is exactly the
  * failure ADR-0009 is written to prevent everywhere else in this repo.
  *
  * It is here anyway, for a reason that is about the product rather than about
- * the code: blobatar's main use is a sidebar of agents, all animating at once,
- * and a React render per blobatar per frame on the JS thread is the cost that
+ * the code: blobavatar's main use is a sidebar of agents, all animating at once,
+ * and a React render per blobavatar per frame on the JS thread is the cost that
  * makes that stutter. Worklets are the only way to move it off, and shipping
  * them is the only way for a *library* to offer them.
  *
@@ -42,8 +42,8 @@
  * because the pose's outermost term is a translate too.
  */
 
-import type { IdleFrame, IdleSeeds } from "blobatar/idle";
-import type { Pose } from "blobatar/internal";
+import type { IdleFrame, IdleSeeds } from "blobavatar/idle";
+import type { Pose } from "blobavatar/internal";
 
 /** `bezier`, from `src/ease.ts` in core, inlined because a worklet must be. */
 function solve(x: number, x1: number, y1: number, x2: number, y2: number): number {
@@ -204,7 +204,7 @@ export function idleFrame(
  * during a React render. A worklet does not render: `updateProps` writes the
  * props it is given straight onto the shadow node from the UI thread, so a
  * `transform` string arrives at a native component that has no such prop and is
- * dropped. Nothing throws, nothing warns, and the blobatar renders its first
+ * dropped. Nothing throws, nothing warns, and the blobavatar renders its first
  * frame and then sits perfectly still while every loop below runs correctly
  * sixty times a second into nowhere.
  *
@@ -296,7 +296,7 @@ export function rockT(f: IdleFrame, p: Pose, side: number): Mat {
  * worklet carries its own source across the bridge, so a helper two worklets
  * call is not shared the way a function normally is. It is serialized into
  * each of them. `mul` and `rot` cost more in this bundle than the algebra they
- * were hiding, and `@blobatar/react-native/animated` has a 10 kB budget it was
+ * were hiding, and `@blobavatar/react-native/animated` has a 10 kB budget it was
  * already sitting at 99% of.
  *
  * The lean bracket collapses first: `rotate(l) · scale(1 bl) · rotate(-l)` is

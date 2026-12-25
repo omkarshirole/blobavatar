@@ -1,7 +1,7 @@
 {
-  "name": "@blobatar/solid",
+  "name": "@blobavatar/solid",
   "version": "2.8.0",
-  "description": "Solid adapter for blobatar — deterministic geometric avatars.",
+  "description": "Solid adapter for blobavatar — deterministic geometric avatars.",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -38,9 +38,9 @@
     "//prepack": "Under `check`, turbo owns the build: the `build` task runs once for the whole workspace before any check reads a `dist`. Under `npm pack` and `npm publish` there is no turbo and no ordering, so without this the tarball is whatever `dist` happened to be on disk — stale, from another branch, or absent.",
     "prepack": "bun run build"
   },
-  "//peerDependencies": "`blobatar` is pinned to an exact major, not `^2`. Every package in this set publishes the same version (`.changeset/config.json`), and npm does not enforce that at install time — without the exact range, `@blobatar/solid@3` resolves happily alongside `blobatar@2` and renders a different generation's faces from a package the consumer believes is current. Under ADR-0008 the major names the generation, so a mixed pair is not a version skew, it is the wrong picture. `packages/harness` asserts this range rather than trusting it.",
+  "//peerDependencies": "`blobavatar` is pinned to an exact major, not `^2`. Every package in this set publishes the same version (`.changeset/config.json`), and npm does not enforce that at install time — without the exact range, `@blobavatar/solid@3` resolves happily alongside `blobavatar@2` and renders a different generation's faces from a package the consumer believes is current. Under ADR-0008 the major names the generation, so a mixed pair is not a version skew, it is the wrong picture. `packages/harness` asserts this range rather than trusting it.",
   "peerDependencies": {
-    "blobatar": "2.x",
+    "blobavatar": "2.x",
     "solid-js": ">=1"
   },
   "devDependencies": {
@@ -48,11 +48,11 @@
     "@babel/preset-typescript": "^7",
     "@types/babel__core": "^7.20.5",
     "babel-preset-solid": "^1.9.15",
-    "blobatar": "workspace:*",
+    "blobavatar": "workspace:*",
     "solid-js": "^1.0.0"
   },
   "keywords": [
-    "blobatar",
+    "blobavatar",
     "avatar",
     "identicon",
     "solid",
@@ -60,12 +60,12 @@
     "deterministic"
   ],
   "license": "MIT",
-  "author": "Alain",
+  "author": "Omkar Shirole",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Alain00/blobatar.git",
+    "url": "git+https://github.com/omkarshirole/blobavatar.git",
     "directory": "packages/solid"
   },
-  "homepage": "https://github.com/Alain00/blobatar#readme",
-  "bugs": "https://github.com/Alain00/blobatar/issues"
+  "homepage": "https://github.com/omkarshirole/blobavatar#readme",
+  "bugs": "https://github.com/omkarshirole/blobavatar/issues"
 }

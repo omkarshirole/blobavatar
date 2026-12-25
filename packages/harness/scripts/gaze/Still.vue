@@ -2,13 +2,13 @@
      composable must not start a driver on it. -->
 <script setup>
 import { ref } from "vue";
-import { Blobatar } from "@blobatar/vue";
-import { useGaze } from "@blobatar/vue/gaze";
+import { Blobavatar } from "@blobavatar/vue";
+import { useGaze } from "@blobavatar/vue/gaze";
 
 const blob = ref();
 useGaze(blob, { travel: 3, target: "pointer" });
 </script>
 
 <template>
-  <Blobatar ref="blob" name="alain@example.com" :size="200" />
+  <Blobavatar ref="blob" name="alain@example.com" :size="200" />
 </template>

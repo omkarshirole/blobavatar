@@ -16,11 +16,11 @@ import { cn } from "@/lib/utils";
  *
  * Two comment spellings, because the editor emits a URL as well as code: `#`
  * for that one, and `//` only where a scheme is not in front of it. Without the
- * lookbehind `https://blobatar.dev/…` is a comment to the rest of the line, and
+ * lookbehind `https://omkarshirole.github.io/blobavatar/…` is a comment to the rest of the line, and
  * the endpoint snippet renders as one long italic muted string.
  *
  * The property-name branch has to come *before* the general string one for the
- * same reason in miniature: `"eye.gap"` is a key and `"@blobatar/react"` is a
+ * same reason in miniature: `"eye.gap"` is a key and `"@blobavatar/react"` is a
  * string, and the only thing that separates them is the colon after. A single
  * string branch first would swallow both and there would be no second chance.
  */

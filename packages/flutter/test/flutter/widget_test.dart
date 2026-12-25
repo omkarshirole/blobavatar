@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:blobatar/blobatar.dart' as core;
-import 'package:blobatar/flutter.dart';
+import 'package:blobavatar/blobavatar.dart' as core;
+import 'package:blobavatar/flutter.dart';
 
 void main() {
   final TestWidgetsFlutterBinding binding =
@@ -11,11 +11,11 @@ void main() {
   testWidgets('renders a name at a pinned size', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: Center(child: Blobatar(name: 'alain', size: 48)),
+        home: Center(child: Blobavatar(name: 'alain', size: 48)),
       ),
     );
     final Finder figure = find.byWidgetPredicate(
-      (Widget w) => w is CustomPaint && w.painter is BlobatarPainter,
+      (Widget w) => w is CustomPaint && w.painter is BlobavatarPainter,
     );
     expect(figure, findsOneWidget);
     final Size layout = tester.getSize(figure);
@@ -27,17 +27,17 @@ void main() {
       (tester) async {
     expect(binding, isNotNull);
     // Exercise the painter's shouldRepaint contract directly.
-    final BlobatarPainter a =
-        BlobatarPainter(name: 'alain', options: const core.BlobatarOptions());
-    final BlobatarPainter same =
-        BlobatarPainter(name: 'alain', options: const core.BlobatarOptions());
-    final BlobatarPainter otherName =
-        BlobatarPainter(name: 'bob', options: const core.BlobatarOptions());
-    final BlobatarPainter otherHue = BlobatarPainter(
-        name: 'alain', options: const core.BlobatarOptions(hue: 200));
-    final BlobatarPainter otherBg = BlobatarPainter(
+    final BlobavatarPainter a =
+        BlobavatarPainter(name: 'alain', options: const core.BlobavatarOptions());
+    final BlobavatarPainter same =
+        BlobavatarPainter(name: 'alain', options: const core.BlobavatarOptions());
+    final BlobavatarPainter otherName =
+        BlobavatarPainter(name: 'bob', options: const core.BlobavatarOptions());
+    final BlobavatarPainter otherHue = BlobavatarPainter(
+        name: 'alain', options: const core.BlobavatarOptions(hue: 200));
+    final BlobavatarPainter otherBg = BlobavatarPainter(
         name: 'alain',
-        options: const core.BlobatarOptions(background: core.Backdrop.square));
+        options: const core.BlobavatarOptions(background: core.Backdrop.square));
 
     expect(a.shouldRepaint(same), isFalse, reason: 'identical config');
     expect(a.shouldRepaint(otherName), isTrue, reason: 'name change');
@@ -46,20 +46,20 @@ void main() {
   });
 
   testWidgets('option forwarding reaches the renderer exactly', (tester) async {
-    final core.BlobatarOptions opts = core.BlobatarOptions(
+    final core.BlobavatarOptions opts = core.BlobavatarOptions(
       hue: 210,
       tone: 0.5,
       normalize: false,
       traits: const {'shape': 0.99},
       background: core.Backdrop.squircle,
     );
-    final BlobatarPainter painter =
-        BlobatarPainter(name: 'alain', options: opts);
+    final BlobavatarPainter painter =
+        BlobavatarPainter(name: 'alain', options: opts);
     expect(painter.renderer.options, same(opts));
     expect(painter.renderer.hasBackdrop, isTrue);
     // The renderer resolved the same options: the squircle backdrop must be
     // present (hasBackdrop) and the layout must reflect the pinned shape.
-    final core.BlobatarLayout layout = core.layoutFor('alain', opts);
+    final core.BlobavatarLayout layout = core.layoutFor('alain', opts);
     expect(layout.shape, 'triangle');
   });
 
@@ -68,10 +68,10 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Center(
-            child: Blobatar(
+            child: Blobavatar(
               name: 'expression-${expression.name}',
               size: 48,
-              options: core.BlobatarOptions(expression: expression),
+              options: core.BlobavatarOptions(expression: expression),
             ),
           ),
         ),
@@ -79,10 +79,10 @@ void main() {
       final CustomPaint paint = tester.widget<CustomPaint>(
         find.byWidgetPredicate(
           (widget) =>
-              widget is CustomPaint && widget.painter is BlobatarPainter,
+              widget is CustomPaint && widget.painter is BlobavatarPainter,
         ),
       );
-      final painter = paint.painter! as BlobatarPainter;
+      final painter = paint.painter! as BlobavatarPainter;
       expect(painter.options.expression, expression, reason: expression.name);
     }
   });
@@ -92,7 +92,7 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         home: Center(
-          child: Blobatar(
+          child: Blobavatar(
               name: 'alain', size: 32, semanticLabel: 'Avatar of Alain'),
         ),
       ),

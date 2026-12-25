@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:blobatar/blobatar.dart';
+import 'package:blobavatar/blobavatar.dart';
 import 'package:test/test.dart';
 
 import 'helpers.dart';
@@ -9,12 +9,12 @@ final Map<String, Expression> _byName = {
   for (final expression in expressions) expression.name: expression,
 };
 
-BlobatarOptions _withExpression(
+BlobavatarOptions _withExpression(
   Map<String, dynamic> json,
   Expression expression,
 ) {
   final base = optionsFromJson(json);
-  return BlobatarOptions(
+  return BlobavatarOptions(
     palette: base.palette,
     hue: base.hue,
     tone: base.tone,
@@ -70,7 +70,7 @@ void main() {
       final seed = 'idle-$i';
       final (plainLayout, plainPalette) = partsFor(seed);
       final (idleLayout, idlePalette) =
-          partsFor(seed, const BlobatarOptions(expression: idle));
+          partsFor(seed, const BlobavatarOptions(expression: idle));
       expect(idleLayout.bodyPath().toPathData(),
           plainLayout.bodyPath().toPathData());
       expect(idleLayout.eyePaths().map((p) => p.toPathData()),
@@ -84,7 +84,7 @@ void main() {
     final base = layoutFor('seed-7');
     final posed = layoutFor(
       'seed-7',
-      const BlobatarOptions(expression: wink),
+      const BlobavatarOptions(expression: wink),
     );
     expect(posed.eyes[0].rx / base.eyes[0].rx, wink.pose.esx);
     expect(posed.eyes[1].rx / base.eyes[1].rx, wink.pose.esx + wink.pose.esx2);
@@ -103,7 +103,7 @@ void main() {
       for (var i = 0; i < 800; i++) {
         final layout = layoutFor(
           'expression-$i',
-          BlobatarOptions(expression: expression),
+          BlobavatarOptions(expression: expression),
         );
         final left = layout.eyes[0];
         final right = layout.eyes[1];
@@ -119,7 +119,7 @@ void main() {
       for (var i = 0; i < 100; i++) {
         final (_, colors) = partsFor(
           'tint-$i',
-          BlobatarOptions(expression: expression),
+          BlobavatarOptions(expression: expression),
         );
         expect(
           contrast(fromHex(colors[colorEye]!), fromHex(colors[colorHead]!)),

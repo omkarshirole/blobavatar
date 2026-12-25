@@ -49,12 +49,12 @@ export type ErrorCode = (typeof ERROR_CODES)[number];
 /**
  * Where the fix is written down.
  *
- * blobatar.dev rather than the deployment's own origin, and that is deliberate
+ * omkarshirole.github.io/blobavatar rather than the deployment's own origin, and that is deliberate
  * for the fork case: `apps/api` deploys on anybody's account, and a hint
  * pointing at a `workers.dev` subdomain that hosts no documentation helps
  * nobody. The docs are the same for every deployment because the endpoint is.
  */
-export const DOCS = "https://blobatar.dev/docs";
+export const DOCS = "https://omkarshirole.github.io/blobavatar/docs";
 
 /**
  * How to fix it, per code.
@@ -72,7 +72,7 @@ const HINTS: Record<ErrorCode, string> = {
   invalid_number: "Send a plain decimal number, with no units and no whitespace.",
   out_of_range: "Bring the value inside the range named in the message before sending it.",
   title_too_long:
-    "Shorten the title. It becomes the blobatar's accessible name, so it wants a name rather than a sentence.",
+    "Shorten the title. It becomes the blobavatar's accessible name, so it wants a name rather than a sentence.",
   name_empty: "Put a name after /avatar/, for example /avatar/alain.",
   name_has_slash: "Percent-encode the slash as %2F.",
   name_encoding:

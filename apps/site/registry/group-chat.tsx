@@ -6,7 +6,7 @@
  * Group chat is where "everyone has a picture" stops being cosmetic. Names in
  * a thread are read once and then skipped, so what actually carries who said
  * what is the thing in the left column, and in most products that thing is a
- * grey circle with a letter in it. A blobatar makes the column informative for
+ * grey circle with a letter in it. A blobavatar makes the column informative for
  * free: one prop per person, no upload flow, no default asset, and the same
  * handle produces the same creature in the sidebar, in the thread, and in the
  * mention autocomplete.
@@ -20,8 +20,8 @@
  */
 "use client";
 
-import { Blobatar } from "@blobatar/react";
-import type { BlobatarOptions } from "blobatar";
+import { Blobavatar } from "@blobavatar/react";
+import type { BlobavatarOptions } from "blobavatar";
 import { cn } from "@/lib/utils";
 
 export type ChatMessage = {
@@ -49,7 +49,7 @@ export type GroupChatProps = {
    * style is a property of the room, not of each message: two people drawn
    * under different rules read as two products.
    */
-  blobatar?: BlobatarOptions;
+  blobavatar?: BlobavatarOptions;
   className?: string;
 };
 
@@ -69,7 +69,7 @@ export function GroupChat({
   members,
   extra,
   typing,
-  blobatar,
+  blobavatar,
   className,
 }: GroupChatProps) {
   const runs = grouped(messages);
@@ -92,7 +92,7 @@ export function GroupChat({
           )}
 
           {/*
-            The facepile, and the ring is what makes it one. Blobatars are
+            The facepile, and the ring is what makes it one. Blobavatars are
             transparent-backdrop silhouettes, so two overlapping bare ones merge
             into a single unreadable blob; `background="circle"` plus a ring in
             the card's own colour is what separates each disc from the one
@@ -102,11 +102,11 @@ export function GroupChat({
           {members?.length ? (
             <div className="flex items-center" aria-hidden="true">
               {members.map(member => (
-                <Blobatar
+                <Blobavatar
                   key={member}
                   name={member}
                   background="circle"
-                  {...blobatar}
+                  {...blobavatar}
                   alt=""
                   className="ring-card -ml-2 size-7 rounded-full ring-2 first:ml-0"
                 />
@@ -135,12 +135,12 @@ export function GroupChat({
               table: a thread is a dozen faces, not a page of them, and the
               reaction lands on the one you are pointing at. It needs the
               library's stylesheet, imported once anywhere in your app:
-              `import "blobatar/motion.css"`. Without it the face is correct and
+              `import "blobavatar/motion.css"`. Without it the face is correct and
               simply does not move.
             */}
-            <Blobatar
+            <Blobavatar
               name={run[0]!.name}
-              {...blobatar}
+              {...blobavatar}
               animate="hover"
               title={`${run[0]!.title ?? run[0]!.name}`}
               className="size-10 shrink-0"
@@ -184,9 +184,9 @@ export function GroupChat({
               impression this row must not give: it is the same person, a
               moment earlier. Opacity is the whole difference.
             */}
-            <Blobatar
+            <Blobavatar
               name={typing}
-              {...blobatar}
+              {...blobavatar}
               alt=""
               className="size-10 shrink-0 opacity-50"
             />

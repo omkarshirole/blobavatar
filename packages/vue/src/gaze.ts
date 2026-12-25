@@ -1,5 +1,5 @@
 /**
- * `@blobatar/vue/gaze` — the pointer-driven gaze layer (§4.5), as a composable.
+ * `@blobavatar/vue/gaze` — the pointer-driven gaze layer (§4.5), as a composable.
  *
  * ## Why it takes the ref rather than handing one back
  *
@@ -10,24 +10,24 @@
  * and you get back the seams.
  *
  * What the ref holds is a *component* instance rather than an element, since
- * `<Blobatar>` is a component. `$el` is the element it rendered, and this reads
+ * `<Blobavatar>` is a component. `$el` is the element it rendered, and this reads
  * it for you — so the same call works whether the ref was put on the component
  * or on an `<svg>` of your own.
  *
  * ```vue
  * <script setup>
  * import { ref } from "vue";
- * import { Blobatar } from "@blobatar/vue";
- * import { useGaze } from "@blobatar/vue/gaze";
- * import "blobatar/motion.css";
- * import "blobatar/gaze.css";
+ * import { Blobavatar } from "@blobavatar/vue";
+ * import { useGaze } from "@blobavatar/vue/gaze";
+ * import "blobavatar/motion.css";
+ * import "blobavatar/gaze.css";
  *
  * const blob = ref();
  * useGaze(blob, { travel: 3, target: "pointer" });
  * </script>
  *
  * <template>
- *   <Blobatar ref="blob" name="alain@example.com" animate="always" :size="200" />
+ *   <Blobavatar ref="blob" name="alain@example.com" animate="always" :size="200" />
  * </template>
  * ```
  *
@@ -45,12 +45,12 @@
  * watchEffect(() => lookAt(watching.value ? "pointer" : "rest"));
  * ```
  *
- * A subpath rather than a prop, the same bargain `@blobatar/react/gaze` makes:
- * the driver is 1.2 kB and importing `Blobatar` links none of it.
+ * A subpath rather than a prop, the same bargain `@blobavatar/react/gaze` makes:
+ * the driver is 1.2 kB and importing `Blobavatar` links none of it.
  */
 
 import { onScopeDispose, watch, type Ref } from "vue";
-import { gaze, type Gaze, type GazeOptions, type GazeTarget } from "blobatar/gaze";
+import { gaze, type Gaze, type GazeOptions, type GazeTarget } from "blobavatar/gaze";
 
 export type { GazeTarget };
 
@@ -59,23 +59,23 @@ export type { GazeTarget };
  * `target` are the driver's own and are spelled its way: this builds one driver
  * per element and hands them over unchanged, so renaming any of them would be
  * the adapter inventing a second vocabulary for something a caller can already
- * read about in `blobatar/gaze`.
+ * read about in `blobavatar/gaze`.
  */
 export interface UseGazeOptions extends Pick<GazeOptions, "settle" | "snap" | "target"> {
   /**
    * The excursion, in viewBox units. Omit and the stylesheet owns it.
    *
-   * This is what opts a blobatar into the layer at all: `--mo-track-travel` is
+   * This is what opts a blobavatar into the layer at all: `--mo-track-travel` is
    * registered with an initial value of `0px`, so a page that loads
-   * `blobatar/gaze.css` and sets the excursion nowhere has a driver running and
-   * no eyes moving. The blobatar is 100 units across, so `3` is 3% of the face,
+   * `blobavatar/gaze.css` and sets the excursion nowhere has a driver running and
+   * no eyes moving. The blobavatar is 100 units across, so `3` is 3% of the face,
    * and about 1.5 to 4 reads well.
    *
    * **A rule on `.mo-eyes` beats this, not the other way round.** It is written
    * inline on the `<svg>` and reaches the eyes by inheritance, and a selector
    * matching that group directly is a declaration on the element itself, which
    * always wins over an inherited value. Set one or the other. CSS is the
-   * better route for a whole field of blobatars, since the property inherits,
+   * better route for a whole field of blobavatars, since the property inherits,
    * and for anything responsive.
    */
   travel?: number;
@@ -89,7 +89,7 @@ export interface UseGazeResult {
    *
    * The last thing asked for wins, whoever asked, so a component can declare
    * its usual `target` and still aim by hand in between — and a caret can be
-   * driven straight through here. Calling it before the blobatar has mounted is
+   * driven straight through here. Calling it before the blobavatar has mounted is
    * a queued request rather than a no-op.
    */
   lookAt: (target: GazeTarget) => void;
@@ -125,7 +125,7 @@ export function useGaze(el: Ref<Held>, options: UseGazeOptions = {}): UseGazeRes
    * mount, and a pre-flush watcher runs before the DOM it is watching for
    * exists — so with the default the first thing this would measure is nothing
    * at all. `immediate` covers the ref that was already filled when the
-   * composable ran, which is what happens when a blobatar is `v-if`'d back in.
+   * composable ran, which is what happens when a blobavatar is `v-if`'d back in.
    */
   watch(
     el,
@@ -139,7 +139,7 @@ export function useGaze(el: Ref<Held>, options: UseGazeOptions = {}): UseGazeRes
       const node =
         held && typeof held === "object" && "$el" in held ? (held as { $el: unknown }).$el : held;
 
-      /* A static blobatar is an `<img>`, and there is nothing in one to look
+      /* A static blobavatar is an `<img>`, and there is nothing in one to look
          with: no `.mo-eyes`, no stylesheet reaching inside, no eyes. `animate`
          is the caller's to change, so this is a mode rather than a mistake. */
       if (!(node instanceof SVGSVGElement)) return;

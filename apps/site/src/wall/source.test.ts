@@ -156,7 +156,7 @@ describe("claiming a cell", () => {
     source.claim(ORIGIN, placement);
 
     // The index is up to thirty seconds behind the write, so it still says 7 —
-    // and the body at 7 is the wall without this blobatar in it. Fetching it
+    // and the body at 7 is the wall without this blobavatar in it. Fetching it
     // would show somebody their own placement being undone.
     server({ versions: { "0_0": 7 }, cells: { "0_0": [{ index: 0, seed: "alain" }] } });
     await source.load([ORIGIN]);
@@ -188,7 +188,7 @@ describe("claiming a cell", () => {
     expect(source.wall().chunks.get("0_0")!.cells).toHaveLength(3);
   });
 
-  test("the first blobatar on an empty wall survives the same lag", async () => {
+  test("the first blobavatar on an empty wall survives the same lag", async () => {
     server({});
     const source = createSource();
     await source.load([ORIGIN]);

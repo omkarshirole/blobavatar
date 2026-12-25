@@ -4,7 +4,7 @@
  * One list, three consumers: the sidebar, the sections, and `showcase.test.ts`,
  * which checks each entry against `registry.json`. That last one is the reason
  * this is data rather than four hand-written sections. An item's name is its
- * URL (`blobatar.dev/r/<item>.json`) and it is also the argument in the install
+ * URL (`omkarshirole.github.io/blobavatar/r/<item>.json`) and it is also the argument in the install
  * command printed under its heading, so a rename that reached one of the two
  * would ship a page telling people to install something that 404s.
  *
@@ -81,15 +81,15 @@ export const SHOWCASE: Showcase[] = [
 ];
 
 /** The command under each heading, and in the README. One spelling, here. */
-export const addCommand = (item: string) => `npx shadcn@latest add @blobatar/${item}`;
+export const addCommand = (item: string) => `npx shadcn@latest add @blobavatar/${item}`;
 
 /**
  * What you run once, before any of the above.
  *
- * The namespace is a local alias for the registry URL, so `@blobatar/…` means
+ * The namespace is a local alias for the registry URL, so `@blobavatar/…` means
  * nothing in a project that has not been told what it points at. Written out
  * rather than derived from `registry.json`: the page cannot read that file at
  * runtime, and `registry.test.ts` pins the two together.
  */
 export const REGISTER_COMMAND =
-  "npx shadcn@latest registry add @blobatar=https://blobatar.dev/r/{name}.json";
+  "npx shadcn@latest registry add @blobavatar=https://omkarshirole.github.io/blobavatar/r/{name}.json";

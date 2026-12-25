@@ -1,12 +1,12 @@
 /**
- * `@blobatar/react-native`, the React Native and Expo adapter.
+ * `@blobavatar/react-native`, the React Native and Expo adapter.
  *
- * ## Why this one holds a component when `@blobatar/react` does not
+ * ## Why this one holds a component when `@blobavatar/react` does not
  *
- * `@blobatar/react` is an alias: the component still lives in `blobatar/react`
+ * `@blobavatar/react` is an alias: the component still lives in `blobavatar/react`
  * until v3, because that subpath shipped with consumers and core cannot depend
  * on a package that peer-depends on core (ADR-0009). Nothing analogous is true
- * here. There is no `blobatar/react-native` subpath and there never will be.
+ * here. There is no `blobavatar/react-native` subpath and there never will be.
  * ADR-0009 freezes core's optional peer list at `react` and `vue`, and the
  * moment a third adapter subpath appears the peer list resumes growing and the
  * reason for splitting is gone. So this package holds the real implementation
@@ -19,7 +19,7 @@
  * Native's `<Image>` does not decode SVG. The animated one hands `parts.inner`
  * to `dangerouslySetInnerHTML`, and there is no `innerHTML` here at all.
  *
- * `react-native-svg` ships an `SvgXml` that would parse `blobatar()`'s string
+ * `react-native-svg` ships an `SvgXml` that would parse `blobavatar()`'s string
  * at runtime, and that was the obvious shape and the wrong one: it puts an XML
  * parser between the renderer and the screen, which is a place the picture can
  * change, and ADR-0009 is explicit that an adapter adds no geometry of its own.
@@ -39,7 +39,7 @@
  * renders this adapter through a stub, so every runtime import of it is a
  * component this workspace can no longer test. `Animated` and `Easing` would
  * have bought a timing loop and a bezier that are together forty lines, at the
- * cost of the only instrument that checks this adapter draws the same blobatar
+ * cost of the only instrument that checks this adapter draws the same blobavatar
  * as every other one. `requestAnimationFrame` is a global on this platform and
  * needs no import, so that is what drives the morph.
  *
@@ -49,11 +49,11 @@
  */
 
 import { useEffect, useMemo, useRef } from "react";
-import { _marks, _posed, poseTransforms, type BlobatarOptions } from "blobatar/internal";
+import { _marks, _posed, poseTransforms, type BlobavatarOptions } from "blobavatar/internal";
 import { Circle, G, Path, type SvgProps } from "react-native-svg";
-import { Body, Frame, split, useMorph, type BlobatarProps } from "./parts";
+import { Body, Frame, split, useMorph, type BlobavatarProps } from "./parts";
 
-export type { BlobatarProps };
+export type { BlobavatarProps };
 
 function Still({
   seed,
@@ -65,7 +65,7 @@ function Still({
   seed: string;
   size: number;
   title?: string;
-  opts: Omit<BlobatarOptions, "animate" | "size">;
+  opts: Omit<BlobavatarOptions, "animate" | "size">;
   rest: SvgProps;
 }) {
   const dep = JSON.stringify([seed, opts]);
@@ -94,7 +94,7 @@ function Still({
         `transform` is the pose's body wrap and it is load-bearing rather than
         decorative. `expression.bake` returns a `translate(0 N)` for any pose
         that shifts the body, and drawing the marks without it puts every posed
-        blobatar in the wrong place. It is the only transform in the figure: an
+        blobavatar in the wrong place. It is the only transform in the figure: an
         eye's rotation is baked into the points of its path, not carried as an
         attribute.
       */}
@@ -108,9 +108,9 @@ function Still({
  *
  * A hook rather than a component, and it hands back a `step` instead of running
  * a loop, because there are two callers and only one of them owns the only
- * clock. `MorphingBlobatar` runs a frame loop while a morph is in flight and
- * stops. `AnimatedBlobatar` is already running one forever, and a second loop
- * beside it would be two `requestAnimationFrame` callbacks per blobatar per
+ * clock. `MorphingBlobavatar` runs a frame loop while a morph is in flight and
+ * stops. `AnimatedBlobavatar` is already running one forever, and a second loop
+ * beside it would be two `requestAnimationFrame` callbacks per blobavatar per
  * frame, setting state twice, to draw one picture.
  *
  * So the clock is the caller's and the bookkeeping is here. That is what keeps
@@ -133,7 +133,7 @@ function Morphing({
   seed: string;
   size: number;
   title?: string;
-  opts: Omit<BlobatarOptions, "animate" | "size">;
+  opts: Omit<BlobavatarOptions, "animate" | "size">;
   rest: SvgProps;
 }) {
   const dep = JSON.stringify([seed, opts]);
@@ -146,7 +146,7 @@ function Morphing({
   const first = useRef(true);
 
   useEffect(() => {
-    // Nothing to morph from on the way in. A blobatar that eased out of idle on
+    // Nothing to morph from on the way in. A blobavatar that eased out of idle on
     // mount would animate a whole grid of them on first paint, which is the
     // web's rule too: transitions do not run on an element's first style
     // resolution.
@@ -189,7 +189,7 @@ function Morphing({
 }
 
 /**
- * The animated blobatar: the idle layer, and the morph along with it.
+ * The animated blobavatar: the idle layer, and the morph along with it.
  *
  * Six levels of group, which is the same tree `motion.css` decorates, and every
  * level of it earns its place by having a different origin or a different
@@ -201,7 +201,7 @@ function Morphing({
  * one `useDerivedValue` evaluates every loop from it, and each group's
  * transform is a `useAnimatedProps` reading that. No React render happens per
  * frame, which is the entire point: a sidebar of agents all animating at once
- * is the case this is for, and a render per blobatar per frame is what makes
+ * is the case this is for, and a render per blobavatar per frame is what makes
  * that stutter.
  *
  * **The pose runs on the JS thread**, in `useMorph`, and that is deliberate
@@ -213,21 +213,21 @@ function Morphing({
  * seesaw reaches it as an extra translate on the outside rather than as a
  * parameter, which composes exactly. See `rockT`.
  */
-export function Blobatar(props: BlobatarProps) {
+export function Blobavatar(props: BlobavatarProps) {
   return <Still {...split(props)} />;
 }
 
 /**
- * A blobatar that animates the change from one `expression` to the next
+ * A blobavatar that animates the change from one `expression` to the next
  * instead of cutting to it.
  *
- * Identical to `Blobatar` in every other way, including its props, and a
+ * Identical to `Blobavatar` in every other way, including its props, and a
  * separate export rather than a `morph` prop for one measured reason: the
  * morph is about 1.1 kB gz of machinery, and a prop on a single component is
  * reachable from that component whether or not anybody passes it, so every
  * consumer would carry it. Two components means a bundler drops all of it for
  * an app that never names this one. `packages/harness/scripts/size.ts` gates
- * both numbers, and the row for `Blobatar` is what says the still path stayed
+ * both numbers, and the row for `Blobavatar` is what says the still path stayed
  * free.
  *
  * That is the same trade the roster makes by having expressions be values a
@@ -241,7 +241,7 @@ export function Blobatar(props: BlobatarProps) {
  * `test/morph.test.ts` there holds a frozen frame of it against the static
  * renderer at every pose.
  *
- * **Reduced motion is the caller's to honour**, by rendering `Blobatar`
+ * **Reduced motion is the caller's to honour**, by rendering `Blobavatar`
  * instead, and the header above says why this file cannot read the setting
  * itself. React Native exposes it as
  * `AccessibilityInfo.useReduceMotionEnabled()` in an app that already imports
@@ -249,20 +249,20 @@ export function Blobatar(props: BlobatarProps) {
  * Swapping components mid-morph lands on the target pose immediately, which is
  * what the stylesheet's `transition: none` does under `prefers-reduced-motion`.
  *
- * There is no morph on mount. A blobatar eases out of idle only once a
+ * There is no morph on mount. A blobavatar eases out of idle only once a
  * consumer changes its expression, which is the web's rule too: transitions do
  * not run on an element's first style resolution, and a grid of avatars
  * animating themselves into existence on first paint is not what either
  * platform does.
  */
-export function MorphingBlobatar(props: BlobatarProps) {
+export function MorphingBlobavatar(props: BlobavatarProps) {
   return <Morphing {...split(props)} />;
 }
 
 /**
- * A blobatar with its idle layer running: breathe, bob, blink, glance, and the
+ * A blobavatar with its idle layer running: breathe, bob, blink, glance, and the
  * tremor and seesaw two expressions carry. It morphs between expressions too,
- * so it is `MorphingBlobatar` with the ambient motion added rather than an
+ * so it is `MorphingBlobavatar` with the ambient motion added rather than an
  * alternative to it.
  *
  * A third export rather than a prop, on the same measured grounds as the
@@ -276,7 +276,7 @@ export function MorphingBlobatar(props: BlobatarProps) {
  * answer and the performance one, and `animate="hover"` is the recommended
  * default for a grid. There is no hover on a touch screen. `motion.css` already
  * says so itself, under `@media not ((hover: hover) and (pointer: fine))`,
- * where it pauses every loop and forces amplitude to zero unless the blobatar
+ * where it pauses every loop and forces amplitude to zero unless the blobavatar
  * was marked `always`. So the only mode this platform has is the always one,
  * and the question of *when* becomes the app's rather than the library's.
  *
@@ -286,18 +286,18 @@ export function MorphingBlobatar(props: BlobatarProps) {
  *
  * ```tsx
  * // a profile header, one large avatar
- * <AnimatedBlobatar name="ada" size={120} animate />
+ * <AnimatedBlobavatar name="ada" size={120} animate />
  *
  * // a grid: only what the list says is on screen
- * <AnimatedBlobatar name={u.id} size={44} animate={visible.has(u.id)} />
+ * <AnimatedBlobavatar name={u.id} size={44} animate={visible.has(u.id)} />
  *
  * // the OS setting, which this package cannot read itself
- * <AnimatedBlobatar name="ada" size={120} animate={!reduceMotion} />
+ * <AnimatedBlobavatar name="ada" size={120} animate={!reduceMotion} />
  * ```
  *
- * It defaults to false, so an `AnimatedBlobatar` nobody has told to animate is
- * a still blobatar. Turning it on and off ramps the amplitude over 400ms rather
- * than switching it, which is `.mo-root`'s own transition: a blobatar that
+ * It defaults to false, so an `AnimatedBlobavatar` nobody has told to animate is
+ * a still blobavatar. Turning it on and off ramps the amplitude over 400ms rather
+ * than switching it, which is `.mo-root`'s own transition: a blobavatar that
  * begins breathing at full depth mid-breath reads as a fault.
  *
  * ## What runs it
@@ -310,7 +310,7 @@ export function MorphingBlobatar(props: BlobatarProps) {
  * worklet, since a worklet cannot call core's `idleTransforms`. That last one
  * is the thing ADR-0009 exists to prevent.
  *
- * The trade it leaves is real and worth knowing: every animating blobatar
+ * The trade it leaves is real and worth knowing: every animating blobavatar
  * re-renders sixty times a second on the JS thread. `animate` being the
  * caller's is what makes that affordable, because the app is the only thing
  * that knows how many need to be live at once.

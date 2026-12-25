@@ -14,9 +14,9 @@
  *
  * To add a page: write `pages/<name>.tsx`, add an entry below. That is all.
  */
-import { VERSION } from "blobatar";
+import { VERSION } from "blobavatar";
 import type { ReactNode } from "react";
-import { GITHUB_PROFILE, ISSUES, NPM, REPO, X_PROFILE, absolute } from "./origin";
+import { GITHUB_PROFILE, ISSUES, REPO, absolute } from "./origin";
 import { SHOWCASE } from "./src/showcase";
 
 export type Page = {
@@ -71,7 +71,7 @@ export type Page = {
  * The identity behind the library, as one node every page can point at.
  *
  * A `Person`, not an `Organization`, and that is the substantive claim here
- * rather than a schema preference: blobatar is a library with one developer
+ * rather than a schema preference: blobavatar is a library with one developer
  * behind it. An `Organization` node would imply a company, and the readers
  * this file exists for — the ones deciding whether to depend on this — are
  * better served by the truth than by the type that scores higher.
@@ -91,10 +91,10 @@ export type Page = {
 const MAINTAINER = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": absolute("/#alain"),
-  name: "Alain",
+  "@id": absolute("/#omkar"),
+  name: "Omkar Shirole",
   url: GITHUB_PROFILE,
-  sameAs: [GITHUB_PROFILE, X_PROFILE],
+  sameAs: [GITHUB_PROFILE],
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -117,24 +117,23 @@ const MAINTAINER = {
 const APPLICATION = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "@id": absolute("/#blobatar"),
-  name: "blobatar",
+  "@id": absolute("/#blobavatar"),
+  name: "blobavatar",
   url: absolute("/"),
   description:
-    "Deterministic geometric blobatars from any string. A zero-dependency library for JavaScript, React, Vue, Svelte, Solid, Preact and React Native, plus an HTTP endpoint that renders one as SVG.",
+    "Deterministic geometric blobavatars from any string. A zero-dependency library for JavaScript, React, Vue, Svelte, Solid, Preact and React Native, plus an HTTP endpoint you can deploy that renders one as SVG.",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Any",
   softwareVersion: VERSION,
   license: "https://opensource.org/licenses/MIT",
   codeRepository: REPO,
-  downloadUrl: NPM,
   isAccessibleForFree: true,
   // Free, and stated as an offer because that is the field a machine reads to
   // find out. An omitted `offers` reads as "price unknown", not as "no price".
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  author: { "@id": absolute("/#alain") },
-  maintainer: { "@id": absolute("/#alain") },
-  sameAs: [REPO, NPM],
+  author: { "@id": absolute("/#omkar") },
+  maintainer: { "@id": absolute("/#omkar") },
+  sameAs: [REPO],
 };
 
 /**
@@ -160,15 +159,15 @@ export const PAGES: Page[] = [
     name: "index",
     route: "/",
     entry: "./pages/index.tsx",
-    title: "blobatar — deterministic geometric blobatars",
+    title: "blobavatar — deterministic geometric blobavatars",
     description:
-      "Deterministic geometric blobatars from any string. No dependencies, about 3.7 KB.",
-    ogTitle: "blobatar",
+      "Deterministic geometric blobavatars from any string. No dependencies, about 3.7 KB.",
+    ogTitle: "blobavatar",
     // The identity, on the page an agent or a crawler reaches first.
     schema: [APPLICATION, MAINTAINER],
     /*
      * The hero, the chat, the closing section and the wall's heading — every
-     * word on the page. Not the blobatars: the wall is a canvas, which
+     * word on the page. Not the blobavatars: the wall is a canvas, which
      * prerenders to an empty element by definition. See the note above `finish`
      * in `build.ts`.
      */
@@ -192,9 +191,9 @@ export const PAGES: Page[] = [
     name: "wall",
     route: "/wall",
     entry: "./pages/wall.tsx",
-    title: "blobatar wall — preview",
-    description: "Development preview of the blobatar wall, against fixture data.",
-    ogTitle: "blobatar wall",
+    title: "blobavatar wall — preview",
+    description: "Development preview of the blobavatar wall, against fixture data.",
+    ogTitle: "blobavatar wall",
     // Not in the sitemap: a fixture-backed development surface is not a page
     // anybody should be pointed at, and the wall's real home is the landing page.
     indexable: false,
@@ -204,20 +203,20 @@ export const PAGES: Page[] = [
     name: "editor",
     route: "/editor",
     entry: "./pages/editor.tsx",
-    title: "blobatar editor — tune one and take the code",
+    title: "blobavatar editor — tune one and take the code",
     description:
-      "Tune a blobatar by hand — silhouette, body, eyes, colour — and copy the trait overrides that reproduce it.",
-    ogTitle: "blobatar editor",
+      "Tune a blobavatar by hand — silhouette, body, eyes, colour — and copy the trait overrides that reproduce it.",
+    ogTitle: "blobavatar editor",
     ogDescription:
-      "Tune a blobatar by hand and copy the trait overrides that reproduce it.",
+      "Tune a blobavatar by hand and copy the trait overrides that reproduce it.",
     schema: [
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        name: "blobatar editor",
+        name: "blobavatar editor",
         url: absolute("/editor"),
         description:
-          "Tune a blobatar by hand — silhouette, body, eyes, colour — and copy the trait overrides that reproduce it.",
+          "Tune a blobavatar by hand — silhouette, body, eyes, colour — and copy the trait overrides that reproduce it.",
         applicationCategory: "DeveloperApplication",
         // It renders in the browser and talks to nothing. Stated because
         // "runs entirely client-side" is a real property of this tool.
@@ -225,8 +224,8 @@ export const PAGES: Page[] = [
         operatingSystem: "Any",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        isPartOf: { "@id": absolute("/#blobatar") },
-        author: { "@id": absolute("/#alain") },
+        isPartOf: { "@id": absolute("/#blobavatar") },
+        author: { "@id": absolute("/#omkar") },
       },
     ],
     /*
@@ -254,29 +253,29 @@ export const PAGES: Page[] = [
    *
    * Prerendered and deferred, like the landing page and for the same two
    * reasons. Every heading, blurb and install command is in the document for a
-   * reader that runs no JavaScript, and none of the forty-odd blobatars is:
+   * reader that runs no JavaScript, and none of the forty-odd blobavatars is:
    * each demo waits for the scroll. See `ShowcaseSection`.
    */
   {
     name: "components",
     route: "/components",
     entry: "./pages/components.tsx",
-    title: "blobatar components — avatar UI for shadcn",
+    title: "blobavatar components — avatar UI for shadcn",
     description:
-      "Ready-made interface built on blobatar: a presence avatar with unread and thinking states, an agent list, a user table and a group chat. Each one installs with the shadcn CLI.",
-    ogTitle: "blobatar components",
+      "Ready-made interface built on blobavatar: a presence avatar with unread and thinking states, an agent list, a user table and a group chat. Each one installs with the shadcn CLI.",
+    ogTitle: "blobavatar components",
     ogDescription:
       "A presence avatar, an agent list, a user table and a group chat, each installable with the shadcn CLI.",
     schema: [
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        name: "blobatar components",
+        name: "blobavatar components",
         url: absolute("/components"),
         description:
-          "Interface components built on blobatar, distributed as a shadcn registry.",
-        about: { "@id": absolute("/#blobatar") },
-        author: { "@id": absolute("/#alain") },
+          "Interface components built on blobavatar, distributed as a shadcn registry.",
+        about: { "@id": absolute("/#blobavatar") },
+        author: { "@id": absolute("/#omkar") },
         // The items, named rather than described. A reader arriving here
         // machine-first is looking for what is installable, and the answer is
         // a list of four names it can turn into URLs.
@@ -314,32 +313,32 @@ export const PAGES: Page[] = [
     name: "docs",
     route: "/docs",
     entry: "./pages/docs.tsx",
-    title: "blobatar docs — the avatar API and packages",
+    title: "blobavatar docs — the avatar API and packages",
     description:
-      "How to call the blobatar avatar endpoint, what parameters it takes, how errors come back, and which package to install. No key, no account.",
-    ogTitle: "blobatar docs",
-    ogDescription: "The blobatar avatar endpoint, its parameters, and the packages.",
+      "How to call the blobavatar avatar endpoint, what parameters it takes, how errors come back, and which package to install. No key, no account.",
+    ogTitle: "blobavatar docs",
+    ogDescription: "The blobavatar avatar endpoint, its parameters, and the packages.",
     schema: [
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        name: "blobatar for developers",
-        headline: "blobatar for developers",
+        name: "blobavatar for developers",
+        headline: "blobavatar for developers",
         url: absolute("/docs"),
         description:
-          "Reference for the blobatar avatar endpoint: the route, its parameters, caching, error codes, and the packages that render the same blobatars in-process.",
-        about: { "@id": absolute("/#blobatar") },
-        author: { "@id": absolute("/#alain") },
+          "Reference for the blobavatar avatar endpoint: the route, its parameters, caching, error codes, and the packages that render the same blobavatars in-process.",
+        about: { "@id": absolute("/#blobavatar") },
+        author: { "@id": absolute("/#omkar") },
         // The spec is the thing this page describes in prose. Named so that a
         // reader arriving here machine-first can leave with the machine copy.
         mainEntity: {
           "@type": "WebAPI",
-          name: "blobatar avatar endpoint",
+          name: "blobavatar avatar endpoint",
           url: absolute("/docs#endpoint"),
           description:
             "GET /avatar/<name> renders a deterministic geometric avatar as SVG. No authentication.",
           documentation: absolute("/openapi.json"),
-          provider: { "@id": absolute("/#alain") },
+          provider: { "@id": absolute("/#omkar") },
         },
       },
     ],
@@ -354,19 +353,19 @@ export const PAGES: Page[] = [
     name: "about",
     route: "/about",
     entry: "./pages/about.tsx",
-    title: "About blobatar — deterministic avatars, MIT licensed",
+    title: "About blobavatar — deterministic avatars, MIT licensed",
     description:
-      "What blobatar is, what it guarantees about determinism, stability and contrast, and who maintains it.",
-    ogTitle: "About blobatar",
+      "What blobavatar is, what it guarantees about determinism, stability and contrast, and who maintains it.",
+    ogTitle: "About blobavatar",
     schema: [
       {
         "@context": "https://schema.org",
         "@type": "AboutPage",
-        name: "About blobatar",
+        name: "About blobavatar",
         url: absolute("/about"),
-        description: "What blobatar is, what it guarantees about determinism, stability and contrast, and who maintains it.",
-        about: { "@id": absolute("/#blobatar") },
-        author: { "@id": absolute("/#alain") },
+        description: "What blobavatar is, what it guarantees about determinism, stability and contrast, and who maintains it.",
+        about: { "@id": absolute("/#blobavatar") },
+        author: { "@id": absolute("/#omkar") },
       },
     ],
     prerender: async () => {
@@ -380,19 +379,19 @@ export const PAGES: Page[] = [
     name: "contact",
     route: "/contact",
     entry: "./pages/contact.tsx",
-    title: "Contact blobatar",
+    title: "Contact blobavatar",
     description:
-      "How to reach blobatar: issues and pull requests on GitHub, and an email address for security reports, wall removals and anything that should not be public.",
-    ogTitle: "Contact blobatar",
+      "How to reach blobavatar: issues and pull requests on GitHub, and private reports for security.",
+    ogTitle: "Contact blobavatar",
     schema: [
       {
         "@context": "https://schema.org",
         "@type": "ContactPage",
-        name: "Contact blobatar",
+        name: "Contact blobavatar",
         url: absolute("/contact"),
-        description: "How to reach blobatar: GitHub issues for bugs and features, and email for security reports and wall removals.",
-        about: { "@id": absolute("/#blobatar") },
-        author: { "@id": absolute("/#alain") },
+        description: "How to reach blobavatar: GitHub issues for bugs and features, and private reports for security.",
+        about: { "@id": absolute("/#blobavatar") },
+        author: { "@id": absolute("/#omkar") },
       },
     ],
     prerender: async () => {
@@ -406,19 +405,19 @@ export const PAGES: Page[] = [
     name: "privacy",
     route: "/privacy",
     entry: "./pages/privacy.tsx",
-    title: "Privacy — what blobatar.dev stores",
+    title: "Privacy — what blobavatar stores",
     description:
-      "blobatar has no accounts and no profiles. What the site, the avatar endpoint and the wall each store, how long, and how to have a placement removed.",
-    ogTitle: "Privacy at blobatar.dev",
+      "blobavatar has no accounts and no profiles. What the site and the wall store: only what your own browser keeps.",
+    ogTitle: "Privacy at blobavatar",
     schema: [
       {
         "@context": "https://schema.org",
         "@type": "PrivacyPolicy",
-        name: "Privacy at blobatar.dev",
+        name: "Privacy at blobavatar",
         url: absolute("/privacy"),
-        description: "What the site, the avatar endpoint and the wall each store, how long they keep it, and how to have a placement removed.",
-        about: { "@id": absolute("/#blobatar") },
-        author: { "@id": absolute("/#alain") },
+        description: "What the site and the wall store: only what your own browser keeps.",
+        about: { "@id": absolute("/#blobavatar") },
+        author: { "@id": absolute("/#omkar") },
       },
     ],
     prerender: async () => {
@@ -449,9 +448,9 @@ export const PAGES: Page[] = [
     name: "404",
     route: "/404",
     entry: "./pages/404.tsx",
-    title: "Not found — blobatar",
+    title: "Not found — blobavatar",
     description:
-      "No page at this URL. Every page on blobatar.dev, and the three machine-readable files that describe the site and its avatar endpoint.",
+      "No page at this URL. Every page on the site, and the three machine-readable files that describe it.",
     ogTitle: "Not found",
     indexable: false,
     prerender: async () => {

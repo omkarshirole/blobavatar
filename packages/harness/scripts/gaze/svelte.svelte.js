@@ -1,5 +1,5 @@
 /**
- * `@blobatar/svelte/gaze`, mounted for `checks.js`.
+ * `@blobavatar/svelte/gaze`, mounted for `checks.js`.
  *
  * The component lives in `Host.svelte` so that `{@attach eyes}` goes through
  * the Svelte compiler rather than being hand-written as the symbol-keyed prop
@@ -9,7 +9,7 @@
  */
 
 import { mount as mountComponent, unmount } from "svelte";
-import { gaze } from "@blobatar/svelte/gaze";
+import { gaze } from "@blobavatar/svelte/gaze";
 import Host from "./Host.svelte";
 import Still from "./Still.svelte";
 import { settle } from "./checks.js";

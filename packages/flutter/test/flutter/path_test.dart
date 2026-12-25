@@ -2,8 +2,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:blobatar/blobatar.dart';
-import 'package:blobatar/src/flutter/path.dart';
+import 'package:blobavatar/blobavatar.dart';
+import 'package:blobavatar/src/flutter/path.dart';
 
 /// The `BlobPath` -> `ui.Path` bridge is a mechanical 1:1 walk of the core's
 /// segments, which are the same segments the parity fixture matches against

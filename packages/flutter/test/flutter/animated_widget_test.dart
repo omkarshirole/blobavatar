@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:blobatar/blobatar.dart' as core;
-import 'package:blobatar/flutter.dart';
+import 'package:blobavatar/blobavatar.dart' as core;
+import 'package:blobavatar/flutter.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -13,20 +13,20 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         home: Center(
-          child: AnimatedBlobatar(
+          child: AnimatedBlobavatar(
             name: 'alain',
             size: 100,
-            animation: BlobatarAnimation.always,
+            animation: BlobavatarAnimation.always,
           ),
         ),
       ),
     );
-    final AnimatedBlobatarPainter painter = _painter(tester);
-    final AnimatedBlobatarFrame first = painter.currentFrame;
+    final AnimatedBlobavatarPainter painter = _painter(tester);
+    final AnimatedBlobavatarFrame first = painter.currentFrame;
     expect(first.amplitude, 1);
 
     await tester.pump(const Duration(milliseconds: 137));
-    final AnimatedBlobatarFrame next = _painter(tester).currentFrame;
+    final AnimatedBlobavatarFrame next = _painter(tester).currentFrame;
     expect(next.motion.breathe, isNot(first.motion.breathe));
     expect(next.motion.bob, isNot(first.motion.bob));
   });
@@ -36,7 +36,7 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         home: Center(
-          child: AnimatedBlobatar(name: 'ada', size: 100),
+          child: AnimatedBlobavatar(name: 'ada', size: 100),
         ),
       ),
     );
@@ -49,7 +49,7 @@ void main() {
         find.byWidgetPredicate(
           (Widget widget) =>
               widget is CustomPaint &&
-              widget.painter is AnimatedBlobatarPainter,
+              widget.painter is AnimatedBlobavatarPainter,
         ),
       ),
     );
@@ -71,11 +71,11 @@ void main() {
     final GlobalKey<_HarnessState> key = GlobalKey<_HarnessState>();
     await tester.pumpWidget(MaterialApp(home: _Harness(key: key)));
 
-    final AnimatedBlobatarRenderer renderer = _painter(tester).renderer;
+    final AnimatedBlobavatarRenderer renderer = _painter(tester).renderer;
     key.currentState!.setExpression(core.happy);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 150));
-    final AnimatedBlobatarFrame halfwayFrame = _painter(tester).currentFrame;
+    final AnimatedBlobavatarFrame halfwayFrame = _painter(tester).currentFrame;
     final double progress = core.expressionEnterEase(0.5);
     final core.Pose halfway = halfwayFrame.pose;
     _expectPoseClose(
@@ -108,7 +108,7 @@ void main() {
 
     key.currentState!.setExpression(core.sad);
     await tester.pump();
-    final AnimatedBlobatarFrame interrupted = _painter(tester).currentFrame;
+    final AnimatedBlobavatarFrame interrupted = _painter(tester).currentFrame;
     _expectPoseClose(interrupted.pose, halfway);
     expect(interrupted.headColor, halfwayFrame.headColor);
     expect(interrupted.eyeColor, halfwayFrame.eyeColor);
@@ -125,7 +125,7 @@ void main() {
   testWidgets('unrelated rebuilds reuse the resolved renderer', (tester) async {
     final GlobalKey<_HarnessState> key = GlobalKey<_HarnessState>();
     await tester.pumpWidget(MaterialApp(home: _Harness(key: key)));
-    final AnimatedBlobatarRenderer before = _painter(tester).renderer;
+    final AnimatedBlobavatarRenderer before = _painter(tester).renderer;
 
     key.currentState!.changeLabel();
     await tester.pump();
@@ -142,11 +142,11 @@ void main() {
       const MaterialApp(
         home: MediaQuery(
           data: MediaQueryData(disableAnimations: true),
-          child: AnimatedBlobatar(
+          child: AnimatedBlobavatar(
             name: 'alain',
             size: 80,
-            animation: BlobatarAnimation.always,
-            options: core.BlobatarOptions(expression: core.thinking),
+            animation: BlobavatarAnimation.always,
+            options: core.BlobavatarOptions(expression: core.thinking),
           ),
         ),
       ),
@@ -154,31 +154,31 @@ void main() {
     expect(
         find.byWidgetPredicate(
           (Widget widget) =>
-              widget is CustomPaint && widget.painter is BlobatarPainter,
+              widget is CustomPaint && widget.painter is BlobavatarPainter,
         ),
         findsOneWidget);
     expect(
         find.byWidgetPredicate(
           (Widget widget) =>
               widget is CustomPaint &&
-              widget.painter is AnimatedBlobatarPainter,
+              widget.painter is AnimatedBlobavatarPainter,
         ),
         findsNothing);
 
     await tester.pumpWidget(
       const MaterialApp(
-        home: AnimatedBlobatar(
+        home: AnimatedBlobavatar(
           name: 'alain',
           size: 80,
           active: false,
-          animation: BlobatarAnimation.always,
+          animation: BlobavatarAnimation.always,
         ),
       ),
     );
     expect(
         find.byWidgetPredicate(
           (Widget widget) =>
-              widget is CustomPaint && widget.painter is BlobatarPainter,
+              widget is CustomPaint && widget.painter is BlobavatarPainter,
         ),
         findsOneWidget);
   });
@@ -191,10 +191,10 @@ void main() {
       const MaterialApp(
         home: TickerMode(
           enabled: false,
-          child: AnimatedBlobatar(
+          child: AnimatedBlobavatar(
             name: 'alain',
             size: 80,
-            animation: BlobatarAnimation.always,
+            animation: BlobavatarAnimation.always,
           ),
         ),
       ),
@@ -203,10 +203,10 @@ void main() {
 
     await tester.pumpWidget(
       const MaterialApp(
-        home: AnimatedBlobatar(
+        home: AnimatedBlobavatar(
           name: 'alain',
           size: 80,
-          animation: BlobatarAnimation.always,
+          animation: BlobavatarAnimation.always,
         ),
       ),
     );
@@ -219,14 +219,14 @@ void main() {
   });
 }
 
-AnimatedBlobatarPainter _painter(WidgetTester tester) {
+AnimatedBlobavatarPainter _painter(WidgetTester tester) {
   final CustomPaint paint = tester.widget<CustomPaint>(
     find.byWidgetPredicate(
       (Widget widget) =>
-          widget is CustomPaint && widget.painter is AnimatedBlobatarPainter,
+          widget is CustomPaint && widget.painter is AnimatedBlobavatarPainter,
     ),
   );
-  return paint.painter! as AnimatedBlobatarPainter;
+  return paint.painter! as AnimatedBlobavatarPainter;
 }
 
 ui.Color _uiColor(String hex) => ui.Color(
@@ -263,12 +263,12 @@ class _HarnessState extends State<_Harness> {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: AnimatedBlobatar(
+      child: AnimatedBlobavatar(
         name: name,
         size: 100,
         semanticLabel: label,
-        animation: BlobatarAnimation.always,
-        options: core.BlobatarOptions(expression: expression),
+        animation: BlobavatarAnimation.always,
+        options: core.BlobavatarOptions(expression: expression),
       ),
     );
   }

@@ -1,15 +1,15 @@
 import { expect, test } from "bun:test";
-import { blobatar } from "blobatar/blob";
+import { blobavatar } from "blobavatar/blob";
 import worker from "./index";
 
 // The standalone entry. With no site behind it, the question this answers is
 // what a deployment of `apps/api` does off the avatar path.
 
-const ORIGIN = "https://blobatar-api.example.workers.dev";
+const ORIGIN = "https://blobavatar-api.example.workers.dev";
 const fetchIt = (path: string) => worker.fetch(new Request(ORIGIN + path));
 
 test("/avatar/ reaches the renderer", async () => {
-  expect(await fetchIt("/avatar/alain").text()).toBe(blobatar("alain"));
+  expect(await fetchIt("/avatar/alain").text()).toBe(blobavatar("alain"));
 });
 
 test("the root documents the endpoint", async () => {

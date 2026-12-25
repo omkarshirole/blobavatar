@@ -1,7 +1,7 @@
 import 'package:test/test.dart';
 
-import 'package:blobatar/src/hash.dart';
-import 'package:blobatar/src/traits.dart';
+import 'package:blobavatar/src/hash.dart';
+import 'package:blobavatar/src/traits.dart';
 
 const List<String> keys = [
   'shape',

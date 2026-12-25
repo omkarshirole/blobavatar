@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
-  blobatar,
+  blobavatar,
   traits,
   type Animate,
-  type BlobatarOptions,
-} from "blobatar";
-import { layout } from "blobatar/blob";
+  type BlobavatarOptions,
+} from "blobavatar";
+import { layout } from "blobavatar/blob";
 import {
   happy,
   idle,
@@ -22,20 +22,20 @@ import {
   unsure,
   wink,
   type Expression,
-} from "blobatar/expression";
-import { Blobatar } from "@blobatar/react";
+} from "blobavatar/expression";
+import { Blobavatar } from "@blobavatar/react";
 import { CANDIDATES } from "./candidates";
 import { track, type Gate, type TrackOptions, type TrackStats } from "./pointer";
 /* Not a control, because it is not a taste question: below it the pointer is
    something an eye can follow, above it the target has teleported. Imported so
    the harness is judging the shipped threshold and not one of its own. */
-import { SNAP } from "blobatar/gaze";
+import { SNAP } from "blobavatar/gaze";
 import { cull, type Cull } from "./offscreen";
 
 /**
  * The tuning harness.
  *
- * The point is the grid, not the single blobatar. Numeric ranges can only be
+ * The point is the grid, not the single blobavatar. Numeric ranges can only be
  * judged in aggregate — you are looking for clusters, dead zones and outliers,
  * which are invisible when you inspect one seed at a time. The shape filter
  * exists because the rarer silhouettes would otherwise appear a handful of
@@ -72,7 +72,7 @@ const SPHERE_TILT = 1.39;
 const SPHERE_DIFF = 0.45;
 
 /**
- * Blobatar 2's silhouettes, including `all` for an unfiltered grid.
+ * Blobavatar 2's silhouettes, including `all` for an unfiltered grid.
  */
 const SHAPES = [
   "all", "round", "organic", "boxy", "capsule", "nub",
@@ -173,9 +173,9 @@ export function App() {
    *   400      6fps       5fps        5fps
    *
    * **The cliff is the idle layers, not the gaze layer.** Four hundred animated
-   * blobatars are already at 6fps with gaze switched off; turning it on costs
+   * blobavatars are already at 6fps with gaze switched off; turning it on costs
    * another 10-20%. Which is `animate.ts`'s own ruling arriving with a number
-   * attached: `"hover"` animates one blobatar at a time and that file calls it
+   * attached: `"hover"` animates one blobavatar at a time and that file calls it
    * "both the aesthetic answer and the performance one". A field on `always` is
    * exactly the thing the library declines to do by default.
    *
@@ -190,7 +190,7 @@ export function App() {
   const [shown, setShown] = useState(200);
   const [culling, setCulling] = useState<Cull>("unhovered");
 
-  const opts: BlobatarOptions = useMemo(
+  const opts: BlobavatarOptions = useMemo(
     () => ({
       background: bg === "default" ? undefined : bg === "none" ? false : bg,
       hue: hue === "" ? undefined : hue,
@@ -209,7 +209,7 @@ export function App() {
   //
   // The plain grid does not, any more: `null` hands the column count to
   // `auto-fill` at the chosen cell size, so `size` changes how big the
-  // blobatars are and `shown` changes how many there are, instead of one number
+  // blobavatars are and `shown` changes how many there are, instead of one number
   // silently deciding both.
   const cols = trio ? 4 : pair ? COLS / 2 : null;
   const count = trio ? 8 : pair ? (COLS / 2) * ROWS : shown;
@@ -231,7 +231,7 @@ export function App() {
   }, [prefix, page, shape, count]);
 
   const stats = useMemo(() => {
-    const sizes = seeds.map((s) => blobatar(s, opts).length);
+    const sizes = seeds.map((s) => blobavatar(s, opts).length);
     return {
       min: Math.min(...sizes),
       max: Math.max(...sizes),
@@ -241,7 +241,7 @@ export function App() {
 
   /*
    * Gaze needs the inline-SVG branch, because that is the only one that emits
-   * `.mo-root` at all — the string API renders a static blobatar with no motion
+   * `.mo-root` at all — the string API renders a static blobavatar with no motion
    * classes for the driver to find. It is *not* gated on `animate="always"`
    * though, and the `hover` combination is the more interesting of the two: a
    * field where nothing breathes until you arrive but everything watches you
@@ -267,7 +267,7 @@ export function App() {
    *
    * ## Why the target is drawn rather than invisible
    *
-   * Because the thing being judged is whether four hundred blobatars are all
+   * Because the thing being judged is whether four hundred blobavatars are all
    * looking at the *same* place, and that is a question about convergence that
    * the eyes alone cannot answer: a field aimed 40px off reads exactly like a
    * field aimed correctly until you have something to check it against. The
@@ -317,7 +317,7 @@ export function App() {
     /*
      * The report arrives per frame and is only read by a human, so it is
      * buffered and sampled rather than pushed into React state directly. 400
-     * blobatars at 60fps is 24,000 renders a second otherwise, which would make
+     * blobavatars at 60fps is 24,000 renders a second otherwise, which would make
      * the readout the most expensive thing on the page and the number it shows a
      * lie about everything else.
      */
@@ -344,7 +344,7 @@ export function App() {
   // fires `resize` or `scroll`, so nothing re-measures. The symptom is gaze
   // that looks *almost* right with the pointer far away, where the direction to
   // a centre 100px off is nearly the direction to the real one, and falls apart
-  // as it gets close, where that offset is the whole vector, with the blobatar
+  // as it gets close, where that offset is the whole vector, with the blobavatar
   // nearest a *stale* centre freezing at rest because the driver thinks the
   // pointer is on top of it.
   useEffect(() => {
@@ -364,7 +364,7 @@ export function App() {
    *
    * Its own observer rather than a second job for the gaze driver's, because the
    * two answer different questions about different elements: the driver culls
-   * *writes* to blobatars it is tracking, this culls *animations* on cells, and
+   * *writes* to blobavatars it is tracking, this culls *animations* on cells, and
    * it has to work with gaze switched off, which is where the cliff actually is.
    */
   const cullRef = useRef<ReturnType<typeof cull> | null>(null);
@@ -387,7 +387,7 @@ export function App() {
     // most of what slow motion is for.
     <main className={slow ? "mo-slow" : undefined}>
       <header>
-        <h1>blobatar</h1>
+        <h1>blobavatar</h1>
         <div className="controls">
           <label>
             shape
@@ -440,19 +440,19 @@ export function App() {
             {/*
               All three cull the *idle* layers, which is where the cliff is, and
               they are not the same size. `pause unhovered` is the default and
-              the only one that reaches a resting page: 200 blobatars sit at
+              the only one that reaches a resting page: 200 blobavatars sit at
               ~18fps doing nothing at all, because `animate="hover"` pauses
               nothing — it gates amplitude, not animation — and pausing them
               properly puts that back to 60.
 
               The two offscreen options are much smaller and only bite once the
               grid is taller than the window: at 64px cells a 1440x900 viewport
-              holds about two hundred blobatars, so below that count there is
+              holds about two hundred blobavatars, so below that count there is
               nothing offscreen and neither can do a thing. Measurements and the
               rest of the argument are in `offscreen.ts`.
 
               None of them is inert in `animate="always"` by accident: `unhovered`
-              excludes `.mo-always` on purpose, because a blobatar told to move
+              excludes `.mo-always` on purpose, because a blobavatar told to move
               regardless of the pointer is one this must not stop.
             */}
             offscreen
@@ -649,9 +649,9 @@ export function App() {
             {/*
               Its own dial rather than riding `amount`, because it is the cue with
               the identity risk. The seeded lean reaches 12° and carries who the
-              blobatar is; `motion.css` puts the idle wrap's tilt peak at 2.4° and
+              blobavatar is; `motion.css` puts the idle wrap's tilt peak at 2.4° and
               says an animated tilt approaching the lean stops decorating the
-              blobatar and starts overwriting it. This slider is where that line
+              blobavatar and starts overwriting it. This slider is where that line
               gets found.
             */}
             tilt {tilt.toFixed(1)}°
@@ -676,7 +676,7 @@ export function App() {
           <button onClick={() => setPage((p) => p + 1)}>→</button>
         </div>
         <p className="stats">
-          {seeds.length} blobatars · svg {stats.min}–{stats.max} bytes (avg{" "}
+          {seeds.length} blobavatars · svg {stats.min}–{stats.max} bytes (avg{" "}
           {stats.avg}){hue !== "" && ` · hue ${hue}°`}
           {/*
             The cost half of the question, and it reports two numbers because one
@@ -735,7 +735,7 @@ export function App() {
         // Inert without it, so "render" is genuinely the grid as it was.
         data-cull={animate && culling ? culling : undefined}
         // `--mo-track-travel` is declared once here and inherits into every
-        // blobatar, so retuning the excursion is one style write rather than
+        // blobavatar, so retuning the excursion is one style write rather than
         // four hundred. The driver only ever writes the direction.
         style={
           {
@@ -769,7 +769,7 @@ export function App() {
             >
               {trio.map(([label, e]) => (
                 <span key={label}>
-                  <Blobatar
+                  <Blobavatar
                     name={seed}
                     animate="always"
                     {...opts}
@@ -795,7 +795,7 @@ export function App() {
                 <span
                   key={i}
                   dangerouslySetInnerHTML={{
-                    __html: blobatar(seed, { ...opts, expression: e }),
+                    __html: blobavatar(seed, { ...opts, expression: e }),
                   }}
                 />
               ))}
@@ -809,7 +809,7 @@ export function App() {
               title={seed}
               onClick={() => setFocus(seed)}
             >
-              <Blobatar name={seed} animate={animate} {...opts} />
+              <Blobavatar name={seed} animate={animate} {...opts} />
             </button>
           ) : (
             <button
@@ -817,7 +817,7 @@ export function App() {
               className="cell"
               title={seed}
               onClick={() => setFocus(seed)}
-              dangerouslySetInnerHTML={{ __html: blobatar(seed, opts) }}
+              dangerouslySetInnerHTML={{ __html: blobavatar(seed, opts) }}
             />
           ),
         )}
@@ -893,7 +893,7 @@ export function App() {
           <div className="card" onClick={(e) => e.stopPropagation()}>
             {/*
               Animated at "always" whenever animation is on at all. A modal has
-              no grid to sweep, so "hover" would mean the blobatar you opened to
+              no grid to sweep, so "hover" would mean the blobavatar you opened to
               look at sits perfectly still — and the whole point of opening it
               is to watch the motion at a size where it is legible.
             */}
@@ -901,7 +901,7 @@ export function App() {
               <div className="big trio">
                 {trio.map(([label, e]) => (
                   <span key={label}>
-                    <Blobatar
+                    <Blobavatar
                       name={focus}
                       animate="always"
                       {...opts}
@@ -917,35 +917,35 @@ export function App() {
                   <span
                     key={i}
                     dangerouslySetInnerHTML={{
-                      __html: blobatar(focus, { ...opts, expression: e }),
+                      __html: blobavatar(focus, { ...opts, expression: e }),
                     }}
                   />
                 ))}
               </div>
             ) : animate ? (
               <div className="big">
-                <Blobatar name={focus} animate="always" {...opts} />
+                <Blobavatar name={focus} animate="always" {...opts} />
               </div>
             ) : (
               <div
                 className="big"
-                dangerouslySetInnerHTML={{ __html: blobatar(focus, opts) }}
+                dangerouslySetInnerHTML={{ __html: blobavatar(focus, opts) }}
               />
             )}
             <div className="meta">
               <strong>{focus}</strong>
               <span>
-                {blobatar(focus, opts).length} bytes ·{" "}
+                {blobavatar(focus, opts).length} bytes ·{" "}
                 {silhouetteOf(focus)}
               </span>
               <div className="swatches">
                 {[
-                  ...new Set(blobatar(focus, opts).match(/#[0-9a-f]{6}/g) ?? []),
+                  ...new Set(blobavatar(focus, opts).match(/#[0-9a-f]{6}/g) ?? []),
                 ].map((c) => (
                   <span key={c} style={{ background: c }} title={c} />
                 ))}
               </div>
-              <textarea readOnly value={blobatar(focus, opts)} />
+              <textarea readOnly value={blobavatar(focus, opts)} />
             </div>
           </div>
         </div>

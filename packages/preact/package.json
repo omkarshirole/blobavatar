@@ -1,7 +1,7 @@
 {
-  "name": "@blobatar/preact",
+  "name": "@blobavatar/preact",
   "version": "2.8.0",
-  "description": "Preact adapter for blobatar — deterministic geometric avatars.",
+  "description": "Preact adapter for blobavatar — deterministic geometric avatars.",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -35,15 +35,15 @@
     "prepack": "bun run build"
   },
   "peerDependencies": {
-    "blobatar": "2.x",
+    "blobavatar": "2.x",
     "preact": ">=10"
   },
   "devDependencies": {
-    "blobatar": "workspace:*",
+    "blobavatar": "workspace:*",
     "preact": "^10.0.0"
   },
   "keywords": [
-    "blobatar",
+    "blobavatar",
     "avatar",
     "identicon",
     "preact",
@@ -51,12 +51,12 @@
     "deterministic"
   ],
   "license": "MIT",
-  "author": "Alain",
+  "author": "Omkar Shirole",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Alain00/blobatar.git",
+    "url": "git+https://github.com/omkarshirole/blobavatar.git",
     "directory": "packages/preact"
   },
-  "homepage": "https://github.com/Alain00/blobatar#readme",
-  "bugs": "https://github.com/Alain00/blobatar/issues"
+  "homepage": "https://github.com/omkarshirole/blobavatar#readme",
+  "bugs": "https://github.com/omkarshirole/blobavatar/issues"
 }

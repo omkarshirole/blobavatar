@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Blobatar } from "@blobatar/react";
+import { Blobavatar } from "@blobavatar/react";
 import { PoseTile } from "@/components/ui/pose-tile";
 import { Turnstile } from "@/components/Turnstile";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,7 @@ import type { Cell } from "@/wall/geometry";
  * The placement panel: a docked sheet, and an arrow to the cell it is about.
  *
  * This replaced a popover anchored to the cell, and the reason is what a
- * popover has to compete with. The wall is hundreds of blobatars; a card
+ * popover has to compete with. The wall is hundreds of blobavatars; a card
  * floating over them is one more thing on a busy surface, and it has to shout
  * to be read. Dimming the wall instead ends the competition rather than winning
  * it — the scrim lives in `WallCanvas`, between the canvas and the one cell
@@ -128,7 +128,7 @@ export function WallPanel({
    *
    * `position: fixed; bottom: 0` is a promise about the *layout* viewport, and
    * the keyboard does not shrink that one — so the bottom of this sheet, and
-   * the button that leaves the blobatar, sit underneath the keyboard on iOS.
+   * the button that leaves the blobavatar, sit underneath the keyboard on iOS.
    * The visual viewport is the only thing that knows where the visible bottom
    * actually is, so the sheet is lifted by the difference.
    *
@@ -186,7 +186,7 @@ export function WallPanel({
    * one — a fixed offset makes the short one look like a mistake.
    *
    * It stops `GAP` short of the cell centre and the head is drawn on the
-   * tangent there, so the arrow points *at* the blobatar rather than into it.
+   * tangent there, so the arrow points *at* the blobavatar rather than into it.
    */
   const paint = useCallback((at: At | null) => {
     const curve = curveRef.current;
@@ -214,7 +214,7 @@ export function WallPanel({
      * How far short of the cell the arrow stops.
      *
      * Wider when the approach is from below, because that is where the cell's
-     * name plate hangs — the canvas draws it under the blobatar — and an
+     * name plate hangs — the canvas draws it under the blobavatar — and an
      * arrowhead landing on it strikes the name through. From the side there is
      * nothing there to clear.
      */
@@ -321,7 +321,7 @@ export function WallPanel({
       <div
         ref={panelRef}
         role="dialog"
-        aria-label="Leave a blobatar here"
+        aria-label="Leave a blobavatar here"
         className={cn(
           "fixed z-30 flex flex-col gap-4",
           // Docked right and vertically centred on a wide screen; a sheet on a
@@ -423,7 +423,7 @@ export function WallPanel({
             <span className="text-muted pl-2 font-mono text-sm">{face}</span>
           </p>
           {/*
-            All fourteen in a strip, as blobatars of the name being typed rather
+            All fourteen in a strip, as blobavatars of the name being typed rather
             than as a list of words. This is the only place on the page that
             shows the library's actual argument — one string, fourteen faces,
             all of them changing together as you type — so it is the control
@@ -491,7 +491,7 @@ export function WallPanel({
           A round trip that can take a Turnstile verification with it is long
           enough that "leaving it" as static text reads as a button that did
           nothing — which is exactly how somebody ends up clicking twice. So the
-          waiting state is the blobatar being placed, small, wearing `thinking`
+          waiting state is the blobavatar being placed, small, wearing `thinking`
           and animating on its own: the thing you are sending, visibly thinking
           about it. It is also the only spinner on the site that is made of the
           library.
@@ -499,7 +499,7 @@ export function WallPanel({
           Both states are stacked in one grid cell rather than swapped, so the
           button does not change width mid-request and walk out from under the
           pointer. `disabled` while sending, but the dimming is reserved for the
-          nothing-typed case — a 40%-opacity blobatar mid-think reads as broken.
+          nothing-typed case — a 40%-opacity blobavatar mid-think reads as broken.
         */}
         <button
           type="button"
@@ -527,7 +527,7 @@ export function WallPanel({
               sending ? "opacity-100" : "opacity-0",
             )}
           >
-            <Blobatar
+            <Blobavatar
               name={seed}
               expression={FACES.thinking}
               animate="always"

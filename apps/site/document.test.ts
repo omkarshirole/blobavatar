@@ -93,7 +93,7 @@ describe("the homepage identity", () => {
 
   test("declares the library as a free SoftwareApplication", () => {
     const app = typed("SoftwareApplication");
-    expect(app.name).toBe("blobatar");
+    expect(app.name).toBe("blobavatar");
     expect(app.url).toBe(`${ORIGIN}/`);
     expect(app.description.length).toBeGreaterThan(50);
     expect(app.offers.price).toBe("0");
@@ -104,10 +104,10 @@ describe("the homepage identity", () => {
 
   test("declares the maintainer as a person, reachable without an address", () => {
     const person = typed("Person");
-    expect(person["@id"]).toBe(`${ORIGIN}/#alain`);
-    expect(person.name).toBe("Alain");
+    expect(person["@id"]).toBe(`${ORIGIN}/#omkar`);
+    expect(person.name).toBe("Omkar Shirole");
     expect(person.contactPoint[0].url).toContain("/issues");
-    expect(person.sameAs.length).toBeGreaterThan(1);
+    expect(person.sameAs.length).toBeGreaterThan(0);
   });
 
   test("points the application at that one person rather than a copy", () => {

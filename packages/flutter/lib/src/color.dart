@@ -1,9 +1,9 @@
 /// Palette construction.
 ///
-/// Dart port of `packages/blobatar/src/color.ts` at blobatar 2.4.0.
+/// Dart port of `packages/blobavatar/src/color.ts` at blobavatar 2.4.0.
 ///
 /// Hue is the only value the seed controls. Lightness and chroma are authored
-/// constants, which is what makes every blobatar look like it came from the
+/// constants, which is what makes every blobavatar look like it came from the
 /// same designer rather than from a random number generator.
 ///
 /// Colors are resolved to hex rather than emitted as `oklch()`. Doing the
@@ -28,7 +28,7 @@ class Oklch {
   String toString() => 'Oklch($l, $c, $h)';
 }
 
-/// Every color slot a blobatar has.
+/// Every color slot a blobavatar has.
 const String colorBg = 'bg';
 const String colorHead = 'head';
 const String colorEye = 'eye';
@@ -166,7 +166,7 @@ String toHex(Oklch color) {
 /// It exists because the tint has to start from the colors that are actually
 /// on screen, not from the ramp that produced them: a palette override of
 /// `head` or `eye` means a hot pair derived from the ramp instead would tint
-/// toward a color the blobatar never wore.
+/// toward a color the blobavatar never wore.
 Oklch fromHex(String hex) {
   final int n = int.parse(hex.substring(1), radix: 16);
   double decode(int v) {
@@ -241,7 +241,7 @@ String fadeHex(String a, String b, double t) {
 /// Where a tinting pose is heading.
 ///
 /// Four numbers rather than an authored color, because the endpoint has to be
-/// derived per seed. A [Tint] says *which way*, and the blobatar's own palette
+/// derived per seed. A [Tint] says *which way*, and the blobavatar's own palette
 /// says where that lands.
 class Tint {
   /// Hue the body arrives at, in degrees. Reached outright, not approached.
@@ -265,7 +265,7 @@ const Tint hot = Tint(27, 0.58, 0.6, 0.18);
 
 /// The rest of the targets. `pull` is the dial that keeps them apart as much
 /// as `h` is: [blush] travels only 0.4 of the way and lands pale — a shy
-/// blobatar that goes as red as an angry one is an angry one.
+/// blobavatar that goes as red as an angry one is an angry one.
 const Tint rose = Tint(358, 0.72, 0.55, 0.16);
 const Tint blush = Tint(12, 0.84, 0.4, 0.1);
 const Tint bile = Tint(142, 0.66, 0.6, 0.13);
@@ -285,12 +285,12 @@ const double _tintFloor = 4.55;
 /// The palette a tinting pose heads toward, given the one it is tinting from.
 ///
 /// Derived per seed rather than being a single authored color, and the reason
-/// is polarity: blobatar flips its eye between near-black and near-white
+/// is polarity: blobavatar flips its eye between near-black and near-white
 /// depending on the body's lightness, and no fixed red clears 4.5:1 against
 /// both.
 ///
 /// The tinted body meets its target **partway** rather than landing on it, so
-/// a pale blobatar stays recognisably pale and an ink one recognisably dark
+/// a pale blobavatar stays recognisably pale and an ink one recognisably dark
 /// while both have somewhere to go. The eye endpoint is then pushed until
 /// **every point along the mix** clears the floor, not merely both ends.
 (String, String) tinted(String head, String eye, Tint t) {
@@ -369,7 +369,7 @@ _Tone _toneAt(double v) =>
 /// the ratio it must clear against it.
 ///
 /// The floor can only relate colors that are in the palette, and the surface
-/// never is: blobatar ships with its backdrop off, so the body sits directly
+/// never is: blobavatar ships with its backdrop off, so the body sits directly
 /// on whatever the page provides.
 const Oklch darkSurface = Oklch(0.145, 0, 0); // ~= #0a0a0b
 const double surfaceFloor = 1.5;
@@ -437,7 +437,7 @@ Oklch plateGrey(String hex) {
 
 /// The palette in OKLCh, before hex encoding.
 ///
-/// [bg] is a caller's plate color (`BlobatarOptions.backgroundColor`), as
+/// [bg] is a caller's plate color (`BlobavatarOptions.backgroundColor`), as
 /// `#rgb`/`#rrggbb`. It stands in for the authored `bg` *before* the floors
 /// run, so the body is pushed off the plate that is actually drawn. It comes
 /// back as its stand-in grey (see [plateGrey]); [palette] paints the hex.

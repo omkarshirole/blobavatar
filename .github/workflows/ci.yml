@@ -46,7 +46,7 @@ jobs:
         run: flutter test test/flutter
 
       - name: API documentation
-        run: dart doc --output /tmp/blobatar-docs
+        run: dart doc --output /tmp/blobavatar-docs
 
       - name: Resolve example
         working-directory: packages/flutter/example
@@ -87,18 +87,18 @@ jobs:
       # a local gate that is a subset of CI is a gate that goes green on code
       # CI rejects.
       - name: Typecheck
-        run: bunx turbo run typecheck --filter=blobatar
+        run: bunx turbo run typecheck --filter=blobavatar
 
       - name: Tests
-        run: bunx turbo run test --filter=blobatar
+        run: bunx turbo run test --filter=blobavatar
 
       # The cross-adapter equivalence check lives in its own private package
       # because no single adapter can own it. It imports each adapter by
       # package name, so this builds them and resolves through their real
-      # `exports` maps — the run that caught `@blobatar/react` shipping
-      # `export{a as Blobatar}` with no `a`.
+      # `exports` maps — the run that caught `@blobavatar/react` shipping
+      # `export{a as Blobavatar}` with no `a`.
       - name: Adapter drift harness
-        run: bunx turbo run test --filter=@blobatar/harness
+        run: bunx turbo run test --filter=@blobavatar/harness
 
       # Both gates, and they measure different things — core's reads its own
       # source, the harness's resolves every package by name through its built
@@ -116,12 +116,12 @@ jobs:
           google-chrome --version
           firefox --version
 
-      # `--filter=blobatar`, because that is where `scripts/probe-compose.ts`
+      # `--filter=blobavatar`, because that is where `scripts/probe-compose.ts`
       # lives. Filtered to the harness by the split, where there is no `probe`
       # script — turbo runs zero tasks and exits 0, so the one check that can
       # see a CSS-versus-geometry divergence has been silently passing since.
       - name: Composition gate
-        run: bunx turbo run probe --filter=blobatar
+        run: bunx turbo run probe --filter=blobavatar
 
       - name: Build
         run: bunx turbo run build
@@ -129,35 +129,35 @@ jobs:
       # Links the built package under Node, through its own `exports` map. This
       # is the step that catches a dist that is broken for everyone outside Bun.
       - name: Smoke the built package
-        run: bunx turbo run smoke --filter=blobatar
+        run: bunx turbo run smoke --filter=blobavatar
 
       # The other publishable: tests, bin build, and a smoke that spawns the
       # built bin under Node against the real library and both generations.
       - name: CLI checks
-        run: bun --filter @blobatar/cli check
+        run: bun --filter @blobavatar/cli check
 
       # Every publishable package, not just core — a broken `files` or
       # `exports` in an adapter should fail here rather than at publish. A new
       # adapter with no line here is a package whose tarball nothing has ever
-      # opened, which for `@blobatar/svelte` is the whole artifact: it ships
+      # opened, which for `@blobavatar/svelte` is the whole artifact: it ships
       # source, so `files` is the only thing deciding what a consumer receives
       # and there is no build step that would have noticed a gap (ADR-0010).
       - name: Pack
         run: |
-          npm pack --workspace blobatar --pack-destination /tmp
-          npm pack --workspace @blobatar/react --pack-destination /tmp
-          npm pack --workspace @blobatar/vue --pack-destination /tmp
-          npm pack --workspace @blobatar/svelte --pack-destination /tmp
-          npm pack --workspace @blobatar/solid --pack-destination /tmp
-          npm pack --workspace @blobatar/preact --pack-destination /tmp
-          npm pack --workspace @blobatar/angular --pack-destination /tmp
-          npm pack --workspace blobatar-codemod --pack-destination /tmp
-          npm pack --workspace @blobatar/cli --pack-destination /tmp
+          npm pack --workspace blobavatar --pack-destination /tmp
+          npm pack --workspace @blobavatar/react --pack-destination /tmp
+          npm pack --workspace @blobavatar/vue --pack-destination /tmp
+          npm pack --workspace @blobavatar/svelte --pack-destination /tmp
+          npm pack --workspace @blobavatar/solid --pack-destination /tmp
+          npm pack --workspace @blobavatar/preact --pack-destination /tmp
+          npm pack --workspace @blobavatar/angular --pack-destination /tmp
+          npm pack --workspace blobavatar-codemod --pack-destination /tmp
+          npm pack --workspace @blobavatar/cli --pack-destination /tmp
 
       - uses: actions/upload-artifact@v4
         with:
           name: tarball
-          path: /tmp/*blobatar*.tgz
+          path: /tmp/*blobavatar*.tgz
           retention-days: 7
 
   apps:
@@ -172,14 +172,14 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # The apps resolve `blobatar/*` to source through tsconfig paths, so this
+      # The apps resolve `blobavatar/*` to source through tsconfig paths, so this
       # builds the library from source as a side effect — which is the point: it
       # is the check that an alias and the package's `exports` have not drifted
       # apart into two different libraries.
       - name: Build the site
         run: bun run build:site
 
-      # `apps/api` is the exception to the alias above: it has no `blobatar/*`
+      # `apps/api` is the exception to the alias above: it has no `blobavatar/*`
       # paths, so anything reaching it resolves the library through `exports`
       # and needs a dist first. That is deliberate — it is the endpoint anyone
       # can deploy, and it should be tested against what they will install.
@@ -188,15 +188,15 @@ jobs:
       # Worker imports the endpoint from `apps/api/src`, so the site's tests
       # cross into that unaliased resolution too.
       - name: Build the library
-        run: bunx turbo run build --filter=blobatar
+        run: bunx turbo run build --filter=blobavatar
 
       - name: Site tests
         run: bunx turbo run test --filter=site
 
       - name: Endpoint tests, against the built package
-        run: bunx turbo run test --filter=blobatar-api
+        run: bunx turbo run test --filter=blobavatar-api
 
-      # Bundles `blobatar` the way a deploy does: through the workspace symlink
+      # Bundles `blobavatar` the way a deploy does: through the workspace symlink
       # and therefore through the real `exports` map, not the tsconfig alias to
       # source that `build:site` above uses. Breaking an export path fails here
       # rather than in production.

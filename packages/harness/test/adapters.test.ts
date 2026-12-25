@@ -11,11 +11,11 @@ import { renderToString as renderSolid } from "solid-js/web";
 import { render as renderPreact } from "preact-render-to-string";
 import { h as preactH } from "preact";
 import { render as renderSvelte } from "svelte/server";
-import { Blobatar as React_ } from "@blobatar/react";
-import { Blobatar as Vue_ } from "@blobatar/vue";
-import { Blobatar as Solid_ } from "@blobatar/solid";
-import { Blobatar as Preact_ } from "@blobatar/preact";
-import { Blobatar as Svelte_ } from "@blobatar/svelte";
+import { Blobavatar as React_ } from "@blobavatar/react";
+import { Blobavatar as Vue_ } from "@blobavatar/vue";
+import { Blobavatar as Solid_ } from "@blobavatar/solid";
+import { Blobavatar as Preact_ } from "@blobavatar/preact";
+import { Blobavatar as Svelte_ } from "@blobavatar/svelte";
 // Before anything Angular: the adapter ships partially compiled (ng-packagr's
 // library format), and outside an Angular CLI build it is the JIT compiler that
 // links it, along with the host component `angular` below declares.
@@ -23,22 +23,22 @@ import "@angular/compiler";
 import { Component, provideExperimentalZonelessChangeDetection } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { provideServerRendering, renderApplication } from "@angular/platform-server";
-import { Blobatar as Angular_ } from "@blobatar/angular";
+import { Blobavatar as Angular_ } from "@blobavatar/angular";
 import { CASES } from "./cases";
 
 /**
  * The adapters must agree.
  *
- * Imported by package name, not by relative path into `blobatar/src`. That is
+ * Imported by package name, not by relative path into `blobavatar/src`. That is
  * the difference this file gained when it moved out of the library: it now
  * resolves each adapter through its own published `exports` map and its built
  * `dist`, so a broken export path or a build that drops the component fails
  * here rather than in a consumer's install. Nothing in this package aliases
- * `blobatar/*` back to source, deliberately — see `tsconfig.json`.
+ * `blobavatar/*` back to source, deliberately — see `tsconfig.json`.
  *
  * An adapter owns the outer element and nothing else — it adds no geometry and
  * no defaults of its own — so two adapters handed the same name and the same
- * options have to produce the same blobatar. That is the whole contract, and
+ * options have to produce the same blobavatar. That is the whole contract, and
  * it is not self-enforcing: Vue's runtime props table can inject values the
  * caller never passed (a type list containing `Boolean` casts an omitted prop
  * to `false`), which is a way for an adapter to change the picture while
@@ -50,7 +50,7 @@ import { CASES } from "./cases";
 
 /**
  * Three differences between the two SSR renderers that are not differences in
- * the blobatar, normalized away so a real one cannot hide behind them:
+ * the blobavatar, normalized away so a real one cannot hide behind them:
  *
  * - Quote escaping. React writes `&#x27;`, Vue writes `&#39;`; neither survives
  *   the parse.
@@ -83,11 +83,11 @@ const vue = async (props: Record<string, unknown>) =>
  * a marker comment around every `{@html}`, and an empty `class` where a template
  * had none. Those are artifacts of how each framework resynchronizes markup it
  * later hydrates — the same category as Vue's `<!---->` above — and none of them
- * is part of the blobatar.
+ * is part of the blobavatar.
  *
  * Every comment goes, not an enumerated list of them: a comment is never part of
  * the picture, and matching the exact anchors would make this the place a
- * framework upgrade breaks rather than the place a blobatar regression shows.
+ * framework upgrade breaks rather than the place a blobavatar regression shows.
  */
 const artifacts = (s: string) =>
   s
@@ -106,7 +106,7 @@ const svelte = (props: Record<string, unknown>) =>
 
 /**
  * Angular renders a whole application, not a component, so this bootstraps one
- * whose only template is the `<blobatar>` with each passed prop bound — and
+ * whose only template is the `<blobavatar>` with each passed prop bound — and
  * only the passed ones, so an omitted input stays omitted exactly as it does in
  * the other renderers.
  *
@@ -124,7 +124,7 @@ const angular = async (props: Record<string, unknown>) => {
     selector: "app-root",
     standalone: true,
     imports: [Angular_],
-    template: `<blobatar ${bindings} />`,
+    template: `<blobavatar ${bindings} />`,
   })(
     class {
       p = props;
@@ -141,7 +141,7 @@ const angular = async (props: Record<string, unknown>) => {
       ),
     { document: "<app-root></app-root>" },
   );
-  const inner = html.match(/<blobatar\b[^>]*>([\s\S]*)<\/blobatar>/)?.[1] ?? "";
+  const inner = html.match(/<blobavatar\b[^>]*>([\s\S]*)<\/blobavatar>/)?.[1] ?? "";
   const svg = inner.replace(/<span style="display: contents;">([\s\S]*)<\/span>/, "$1");
   // Only from the root `<g>` on: that subtree is core's string, which React
   // passes through verbatim, while the backdrop before it is an element React
@@ -154,7 +154,7 @@ const angular = async (props: Record<string, unknown>) => {
   );
 };
 
-/** The blobatar itself, out of whichever element carried it. */
+/** The blobavatar itself, out of whichever element carried it. */
 const picture = (markup: string) => {
   const src = markup.match(/src="([^"]*)"/);
   return src ? decodeURIComponent(src[1]!) : markup;
@@ -168,8 +168,8 @@ const attr = (markup: string, name: string) =>
  *
  * Every assertion below compares one adapter against another, and two adapters
  * that both render nothing agree perfectly. That is not a hypothetical: the
- * first build of `@blobatar/react` in this workspace emitted
- * `export{a as Blobatar}` with no `a`, and PR #9's Preact adapter returned a
+ * first build of `@blobavatar/react` in this workspace emitted
+ * `export{a as Blobavatar}` with no `a`, and PR #9's Preact adapter returned a
  * raw DOM node from a function component, which Preact dropped silently for an
  * empty string — with a clean typecheck and a green test suite in both cases.
  *
@@ -192,17 +192,17 @@ type Render = (p: Record<string, unknown>) => string | Promise<string>;
  * an all-pairs comparison would fail in n places and name none of them.
  */
 const ADAPTERS: [string, Render][] = [
-  ["@blobatar/react", react],
-  ["@blobatar/vue", vue],
-  ["@blobatar/solid", solid],
-  ["@blobatar/preact", preact],
-  ["@blobatar/svelte", svelte],
-  ["@blobatar/angular", angular],
+  ["@blobavatar/react", react],
+  ["@blobavatar/vue", vue],
+  ["@blobavatar/solid", solid],
+  ["@blobavatar/preact", preact],
+  ["@blobavatar/svelte", svelte],
+  ["@blobavatar/angular", angular],
 ];
 
-const OTHERS = ADAPTERS.filter(([name]) => name !== "@blobatar/react");
+const OTHERS = ADAPTERS.filter(([name]) => name !== "@blobavatar/react");
 
-describe("every adapter renders a blobatar at all", () => {
+describe("every adapter renders a blobavatar at all", () => {
   for (const [name, render] of ADAPTERS) {
     test(`${name}: static`, async () => {
       const markup = await render({ name: "alain" });
@@ -245,7 +245,7 @@ const WEB_ONLY: [string, Record<string, unknown>][] = [
   ],
 ];
 
-describe("the adapters render the same blobatar", () => {
+describe("the adapters render the same blobavatar", () => {
   for (const [what, props] of [...CASES, ...WEB_ONLY]) {
     for (const [name, render] of OTHERS) {
       test(`static: ${what} — ${name}`, async () => {
@@ -269,10 +269,10 @@ describe("attrs the caller passes win, in both modes", () => {
   const OVERRIDE = { name: "alain", size: 48, width: 96, height: 96, role: "presentation" };
 
   // Not Angular, which has nothing to spread: a component keeps its host
-  // element, so an attribute the caller writes lands on `<blobatar>` itself and
+  // element, so an attribute the caller writes lands on `<blobavatar>` itself and
   // never reaches the `<img>` or `<svg>` inside. Binding `[width]` there is a
   // template error (NG0303), not an override.
-  const SPREADING = OTHERS.filter(([name]) => name !== "@blobatar/angular");
+  const SPREADING = OTHERS.filter(([name]) => name !== "@blobavatar/angular");
 
   for (const [name, render] of SPREADING) {
     test(`static — ${name}`, async () => {
@@ -301,7 +301,7 @@ describe("the adapter injects no option the caller did not pass", () => {
    *
    * Vue's props table can hand `setup` a value for a prop nobody passed — any
    * type list containing `Boolean` casts an omitted prop to `false` — and the
-   * adapter forwards that into `BlobatarOptions` as though the caller had
+   * adapter forwards that into `BlobavatarOptions` as though the caller had
    * asked for it. Today `background: false` happens to match what the `blob`
    * style already defaults to, so it renders identically and every comparison
    * above stays green. It would stop being invisible the moment a style ships

@@ -3,11 +3,11 @@
  *
  * Runs the generation-2 TypeScript implementation at a pinned release and
  * writes the cross-language fixture the Dart package checks itself against.
- * The source of truth is the tree at `BLOBATAR_TS_SRC` (default: a v2.4.0
+ * The source of truth is the tree at `BLOBAVATAR_TS_SRC` (default: a v2.4.0
  * checkout), never the Dart port's own output. The fixture's `meta` object and
  * `packages/flutter/README.md` document the schema and comparison rules.
  *
- *   BLOBATAR_TS_SRC=/tmp/blobatar-v240/packages/blobatar/src \
+ *   BLOBAVATAR_TS_SRC=/tmp/blobavatar-v240/packages/blobavatar/src \
  *     bun tools/export-reference-vectors.ts
  */
 
@@ -16,18 +16,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const SRC =
-  process.env.BLOBATAR_TS_SRC ??
-  "/tmp/blobatar-v240/packages/blobatar/src";
+  process.env.BLOBAVATAR_TS_SRC ??
+  "/tmp/blobavatar-v240/packages/blobavatar/src";
 
 const { normalizeSeed, seedState, stream } = await import(`${SRC}/hash.ts`);
 const { traits } = await import(`${SRC}/traits.ts`);
 const { ramp, toHex } = await import(`${SRC}/color.ts`);
-const { _layout } = await import(`${SRC}/blobatar.ts`);
+const { _layout } = await import(`${SRC}/blobavatar.ts`);
 const { superellipse } = await import(`${SRC}/shape.ts`);
 const expressionModule = await import(`${SRC}/expression.ts`);
 
 const OUT =
-  process.env.BLOBATAR_VECTORS_OUT ??
+  process.env.BLOBAVATAR_VECTORS_OUT ??
   "packages/flutter/test/fixtures/reference-vectors.json";
 
 /** The trait keys gen-2's layout reads, hand-written like test/keys.ts. */
@@ -167,7 +167,7 @@ function main() {
       version: "2.4.0",
       generation: "gen2",
       exportedWith,
-      sourceDir: "v2.4.0:packages/blobatar/src",
+      sourceDir: "v2.4.0:packages/blobavatar/src",
       caseCount: cases.length,
       expressionCaseCount: EXPRESSION_NAMES.length * EXPRESSION_CASES.length,
       shapeCounts: Object.fromEntries(
