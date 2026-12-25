@@ -56,8 +56,11 @@ const OUT = "dist";
  * which uses none of it. That is the actual cost of the fidelity decision, and
  * the way out if it ever matters is a stylesheet per entrypoint rather than a
  * lower ceiling.
+ *
+ * And to 85 KB, for the four components added in 2.10 (stack, card, picker and
+ * the testimonial wall with its modal).
  */
-const CSS_CEILING = 80_000;
+const CSS_CEILING = 85_000;
 const UNCOMPILED = ["@theme", "@apply", "@tailwind"];
 
 await rm(OUT, { recursive: true, force: true });

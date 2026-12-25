@@ -195,7 +195,7 @@ as ordinary dependencies — a copied-in generator would be pinned to whichever
 generation you took it from, and the whole point is that a name renders the same
 picture everywhere.
 
-Eight more items are interface built out of that avatar, each one a composition
+Nine more items are interface built out of that avatar, each one a composition
 you own after installing it:
 
 ```sh
@@ -207,6 +207,7 @@ npx shadcn@latest add @blobavatar/agent-list
 npx shadcn@latest add @blobavatar/user-table
 npx shadcn@latest add @blobavatar/password-field
 npx shadcn@latest add @blobavatar/group-chat
+npx shadcn@latest add @blobavatar/testimonial-wall
 ```
 
 `presence-avatar` is a face with a presence dot and an unread badge, animated,
@@ -219,7 +220,8 @@ built on it. `user-table` is a table of people with a static blobavatar per row.
 `password-field` is a password input with a face that watches the caret while
 you type and goes sleepy when you reveal what you typed, which is the one item
 built on `blobavatar/gaze`. `group-chat` is a thread with consecutive messages
-grouped under one face. All eight are rendered, with the command that installs
+grouped under one face. `testimonial-wall` is rows of people drifting past, each
+one opening their quote. All nine are rendered, with the command that installs
 each, at [omkarshirole.github.io/blobavatar/components](https://omkarshirole.github.io/blobavatar/components).
 
 ### Anywhere else

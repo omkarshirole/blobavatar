@@ -212,6 +212,28 @@
           "target": "components/ui/password-field.tsx"
         }
       ]
+    },
+    {
+      "name": "testimonial-wall",
+      "type": "registry:ui",
+      "title": "Testimonial wall",
+      "description": "Rows of people drifting past, each one opening their quote. The faces come from the names, so there are no photos to collect.",
+      "author": "Omkar Shirole <https://omkarshirole.github.io/blobavatar>",
+      "categories": [
+        "avatar"
+      ],
+      "dependencies": [
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-2.10.0.tgz",
+        "https://github.com/omkarshirole/blobavatar/releases/download/v2.10.0/blobavatar-react-2.10.0.tgz"
+      ],
+      "docs": "The face animates. Import the library's stylesheet once, anywhere in your app: `import \"blobavatar/motion.css\"`.",
+      "files": [
+        {
+          "path": "registry/testimonial-wall.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/testimonial-wall.tsx"
+        }
+      ]
     }
   ]
 }

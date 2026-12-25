@@ -26,7 +26,8 @@ export type ShowcaseItem =
   | "agent-list"
   | "user-table"
   | "group-chat"
-  | "password-field";
+  | "password-field"
+  | "testimonial-wall";
 
 export type Showcase = {
   /** The registry item name. The URL, the anchor, and the install argument. */
@@ -98,6 +99,12 @@ export const SHOWCASE: Showcase[] = [
     title: "Group chat",
     blurb:
       "Names in a thread are read once and then skipped. What actually carries who said what is the left column, and in most products that column is a grey circle with a letter in it.",
+  },
+  {
+    item: "testimonial-wall",
+    title: "Testimonial wall",
+    blurb:
+      "What people said, as faces drifting past. Point at a row and it waits, press a face and it speaks. Nobody has to send you a photo. The people here are placeholders.",
   },
 ];
 

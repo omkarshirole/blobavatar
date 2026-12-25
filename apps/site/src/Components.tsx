@@ -30,6 +30,7 @@ import { Install } from "@/components/ui/install";
 import { PasswordField } from "@/components/ui/password-field";
 import { PresenceAvatar, type PresenceState } from "@/components/ui/presence-avatar";
 import { ProfileCard } from "@/components/ui/profile-card";
+import { TestimonialWall, type Testimonial } from "@/components/ui/testimonial-wall";
 import { UserTable, type User } from "@/components/ui/user-table";
 import { SiteFooter, SiteHeader } from "@/components/SiteNav";
 import { useNearViewport } from "@/lib/near-viewport";
@@ -52,6 +53,7 @@ const DEMOS: Record<ShowcaseItem, () => ReactNode> = {
   "user-table": UserTableDemo,
   "password-field": PasswordFieldDemo,
   "group-chat": GroupChatDemo,
+  "testimonial-wall": TestimonialWallDemo,
 };
 
 export function Components() {
@@ -63,7 +65,7 @@ export function Components() {
         Components
       </h1>
       <p className="text-muted mt-5 max-w-2xl text-xl leading-snug">
-        Eight pieces of interface built on blobavatar, each one a shadcn registry
+        Nine pieces of interface built on blobavatar, each one a shadcn registry
         item. The generator stays in the packages, so the faces keep their
         guarantee; what gets copied into your project is the composition, which
         is the part you will want to edit.
@@ -292,6 +294,23 @@ function ProfileCardDemo() {
       />
     </div>
   );
+}
+
+/** Plainly made up: a gallery on a public site must not look like it has reviews. */
+const SAID: Testimonial[] = [
+  { name: "Laura", role: "Placeholder person", quote: "I have had this face since I typed my name." },
+  { name: "Tobias", role: "Sample text", quote: "Your customer's actual words go here." },
+  { name: "Svea", role: "Not a real reviewer", quote: "I was generated from four letters and I feel great." },
+  { name: "Ivan", role: "Example entry", quote: "Swap me for someone who has used your product." },
+  { name: "Noor", role: "Lorem, mostly", quote: "Nobody asked me for a photo. Lovely." },
+  { name: "Mira", role: "Demo data", quote: "Press Escape and I go back to drifting." },
+  { name: "Kenji", role: "Stand-in", quote: "Same name, same face, on every page." },
+  { name: "Amara", role: "Here for the layout", quote: "I mostly check that long quotes wrap nicely over a second line, and a third one on a phone." },
+  { name: "Leo", role: "Also made up", quote: "I am three letters long and very round about it." },
+];
+
+function TestimonialWallDemo() {
+  return <TestimonialWall testimonials={SAID} />;
 }
 
 function AvatarPickerDemo() {
